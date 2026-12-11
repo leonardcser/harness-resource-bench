@@ -30,7 +30,13 @@ ROOT = Path(__file__).resolve().parent
 def commit():
     """The commit of this code, if it has no changes. Else None."""
     git = ["git", "-C", str(ROOT)]
-    if subprocess.check_output([*git, "status", "--porcelain", "."], text=True):
+    status = subprocess.run(
+        [*git, "status", "--porcelain", "."],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if status.returncode or status.stdout:
         return None
     return subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
 
