@@ -147,9 +147,7 @@ def build(tag, dockerfile, binary=None):
             check=True,
             stdout=subprocess.DEVNULL,
         )
-    return json.loads(subprocess.check_output(["podman", "image", "inspect", tag]))[0][
-        "Id"
-    ]
+    return image_id(tag)
 
 
 def run(tag, *command):
@@ -166,7 +164,33 @@ def installed_bytes(tag, dirs):
 def prepare(targets, cache, local=None):
     """Build an image for each (agent, version) in `targets` and record what it
     installed. `local` is an (agent, path) pair. The binary at path replaces the
-    release of that agent."""
+    release of that agent. The images the builds replace go."""
+    before = {tag: image_id(tag) for tag in [BASE, *(image(a, v) for a, v in targets)]}
+    try:
+        return build_all(targets, cache, local)
+    finally:
+        discard(before)
+
+
+def image_id(tag):
+    found = subprocess.run(
+        ["podman", "image", "inspect", "--format", "{{.Id}}", tag],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    return found.stdout.strip() if found.returncode == 0 else None
+
+
+def discard(before):
+    """Remove each image a tag named in `before` and no longer names,
+    children before parents. One still in use stays."""
+    for tag, old in reversed(before.items()):
+        if old and old != image_id(tag):
+            subprocess.run(["podman", "rmi", old], check=False, capture_output=True)
+
+
+def build_all(targets, cache, local):
     base_id = build(BASE, BASE_DOCKERFILE)
     dirs = {"full": INSTALL_DIRS, "partial": PARTIAL_INSTALL_DIRS}
     base_bytes = {
@@ -183,27 +207,27 @@ def prepare(targets, cache, local=None):
             else "RUN " + spec.install_command(cache.url())
         )
         dockerfile = AGENT_DOCKERFILE.format(base=BASE, install=install)
-        image_id = build(image(agent, version), dockerfile, binary)
-        reported = run(image_id, spec.executable, "--version")
+        built_id = build(image(agent, version), dockerfile, binary)
+        reported = run(built_id, spec.executable, "--version")
         if not re.search(rf"(?<![\d.]){re.escape(version)}(?![\d.])", reported):
             raise RuntimeError(f"Expected {agent} {version}, got {reported}")
         path = run(
-            image_id, "sh", "-c", f'readlink -f "$(command -v {spec.executable})"'
+            built_id, "sh", "-c", f'readlink -f "$(command -v {spec.executable})"'
         )
         record = {
             "agent": agent,
             "version": version,
             "measured_version": reported,
-            "executable_sha256": run(image_id, "sha256sum", path).split()[0],
-            "install_bytes": installed_bytes(image_id, dirs[spec.tier])
+            "executable_sha256": run(built_id, "sha256sum", path).split()[0],
+            "install_bytes": installed_bytes(built_id, dirs[spec.tier])
             - base_bytes[spec.tier],
             "install_dirs": dirs[spec.tier],
-            "image_id": image_id,
+            "image_id": built_id,
             "install_command": install,
             "installer_sha256": None if binary else cache.installer_sha256(agent),
             "dockerfile_sha256": hashlib.sha256(dockerfile.encode()).hexdigest(),
         }
         for name, command in spec.install.get("probes", {}).items():
-            record[name] = run(image_id, *shlex.split(command))
+            record[name] = run(built_id, *shlex.split(command))
         records.append(record)
     return base_id, records
