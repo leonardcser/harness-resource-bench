@@ -34,7 +34,7 @@ PI_TELEMETRY = "0"
 
 [[files]]
 path = ".pi/agent/settings.json"
-json = { defaultProjectTrust = "always", defaultProvider = "mock", defaultModel = "mock-model" }
+json = { defaultProjectTrust = "always", defaultProvider = "mock", defaultModel = "mock-model", radiusIntroShown = true }
 
 [[files]]
 path = ".pi/agent/models.json"
