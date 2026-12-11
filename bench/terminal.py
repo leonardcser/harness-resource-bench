@@ -256,11 +256,10 @@ class Terminal:
     def text(self):
         return ANSI.sub(b"", self.tail).decode("utf-8", "replace")
 
-    def screen(self):
-        """The pane as tmux draws it, with recent scrollback."""
+    def screen(self, history=SCREEN_HISTORY):
+        """The pane as tmux draws it, optionally with recent scrollback."""
         return subprocess.check_output(
-            [*self.tmux, "capture-pane", "-p", "-t", self.target]
-            + ["-S", str(-SCREEN_HISTORY)],
+            [*self.tmux, "capture-pane", "-p", "-t", self.target, "-S", str(-history)],
             text=True,
             errors="replace",
         )
@@ -326,7 +325,7 @@ class Terminal:
         self.typed = 0
         self.check()
         deadline = time.monotonic() + timeout
-        while token in self.screen():
+        while token in self.screen(history=0):
             if time.monotonic() > deadline:
                 raise TimeoutError("Agent editor kept the probe; see terminal.log")
             self.stop_event.wait(0.1)
