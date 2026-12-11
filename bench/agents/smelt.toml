@@ -1,5 +1,5 @@
 name = "smelt"
-version = "0.8.1"
+version = "0.10.0"
 executable = "smelt"
 
 summaries = [
@@ -15,7 +15,7 @@ command = "curl -fsSL ${installers}/smelt.sh | SMELT_VERSION=v${version} sh"
 path = ".config/smelt/init.lua"
 text = '''
 smelt.provider.register("mock", { type = "openai-compatible", api_base = "${url}/v1", api_key_env = "MOCK_KEY", models = { { name = "mock-model", context_window = ${context_window}, max_tokens = ${max_tokens}, supports_reasoning = true } } })
-smelt.defaults.set({ model = "mock/mock-model", mode = "yolo" })
+smelt.settings.defaults = { model = "mock/mock-model", mode = "yolo" }
 smelt.settings.autoupgrade = "off"
 '''
 

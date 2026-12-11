@@ -1,74 +1,74 @@
 {
 	"schemaVersion": 1,
-	"version": "1.6.1",
-	"sourceCommit": "ef4a1cfcca62b77ad3558337ff3e1c7f6beeadfe",
-	"publishedAt": "2026-11-25T13:41:15.172Z",
+	"version": "1.9.1",
+	"sourceCommit": "85d8aa1104042064da11f68c1f77cbd931dbb769",
+	"publishedAt": "2026-12-10T21:52:22.597Z",
 	"packages": [
 		{
 			"name": "@earendil-works/pi-agent-core",
-			"version": "1.6.1",
-			"tarball": "https://registry.npmjs.org/@earendil-works/pi-agent-core/-/pi-agent-core-1.6.1.tgz",
-			"integrity": "sha512-1pkZKTaO1sSY0xVw/W45ULLQRg0rOOt6oJdeTG06upAeIq1UGHA0o+MR9UN6efPi7yW48uVinlFId7fwQilxvg=="
+			"version": "1.9.1",
+			"tarball": "https://registry.npmjs.org/@earendil-works/pi-agent-core/-/pi-agent-core-1.9.1.tgz",
+			"integrity": "sha512-CYdxI3X4+q3SBQ4ry/hybpkTr/7SO+EwcWBYgd1pfxfsjazum/u580A/qVU80TC70urepi/h/BmEc0xKy8p6Bw=="
 		},
 		{
 			"name": "@earendil-works/pi-ai",
-			"version": "1.6.1",
-			"tarball": "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.6.1.tgz",
-			"integrity": "sha512-EyorgVyA2s4MxNl7YOapzOpdxrc8HUgxHEIOo8QRMK35P7PCOsSiWzMLf6ixKl3/obkg7I3wGJWHq+FdbUz43g=="
+			"version": "1.9.1",
+			"tarball": "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.9.1.tgz",
+			"integrity": "sha512-FggSmghKAXQ6eV+Miyh92BND/T8/4ovgffeQfdylMNHtu9Rfw06ziRUtPhByNKPGKnOphytIyrHzFZZl6pkLdQ=="
 		},
 		{
 			"name": "@earendil-works/chord",
-			"version": "1.6.1",
-			"tarball": "https://registry.npmjs.org/@earendil-works/chord/-/chord-1.6.1.tgz",
-			"integrity": "sha512-uoMFLrKMAOnfHhGdOuJgKyYsfn160djhs+sYJbW5zQ0qgVbkFQXaUEs8YdFcaTpYsASoL5AvIGvRVC2TUD7gXw=="
+			"version": "1.9.1",
+			"tarball": "https://registry.npmjs.org/@earendil-works/chord/-/chord-1.9.1.tgz",
+			"integrity": "sha512-lnKKkVTbUOTk4O/rJt2RTDd0RHL8LUd5BloPrWUNCVPpN/uf+iUZzIfwugcGo2YkmPPlg4C/tiAXa93XWH2JnQ=="
 		},
 		{
 			"name": "@earendil-works/pi-codemode",
-			"version": "1.6.1",
-			"tarball": "https://registry.npmjs.org/@earendil-works/pi-codemode/-/pi-codemode-1.6.1.tgz",
-			"integrity": "sha512-xogcFe38Ek/9cabCz6sP52FjUKtuNDwLmqeM1aQiwOF5rg7jZ//FRpnMeYyhvRyod2UYhhf/ojfg6rRdXi0peQ=="
+			"version": "1.9.1",
+			"tarball": "https://registry.npmjs.org/@earendil-works/pi-codemode/-/pi-codemode-1.9.1.tgz",
+			"integrity": "sha512-hl5xmJAuHgJFcn/5L3TXqu3ylsJDyskHrwGEQXDt9YLE7PB6764hwUrkjyrc9XaD30Cs/bO+rwy99fFlW3Fg8w=="
 		},
 		{
 			"name": "@earendil-works/pi-coding-agent",
-			"version": "1.6.1",
-			"tarball": "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-1.6.1.tgz",
-			"integrity": "sha512-+VSb95N4PB+G7TLceg7wkbJT31BEeIBnUT9500g9a1rOsCx78CUw1YFGtLcRhS6jj8pdfm0fFwrakrMLu6lVAQ=="
+			"version": "1.9.1",
+			"tarball": "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-1.9.1.tgz",
+			"integrity": "sha512-IAzHs+gTRro5W8vYKXeiP2MX6XgfjcTdTO/bflQQRRdlYz5j3cQHAS1wpJne1/kBCOyTxnGMxqmk5DpQHZkmLw=="
 		},
 		{
 			"name": "@earendil-works/pi-durable",
-			"version": "1.6.1",
-			"tarball": "https://registry.npmjs.org/@earendil-works/pi-durable/-/pi-durable-1.6.1.tgz",
-			"integrity": "sha512-hhKQg7FDsp25+pvIodqYZEEYTqKA/lBvHYJqHwwqb/zIc0hHq45HK6hQ7BnMHIyjsI7ev9P8qLCQlwxiFblm8A=="
+			"version": "1.9.1",
+			"tarball": "https://registry.npmjs.org/@earendil-works/pi-durable/-/pi-durable-1.9.1.tgz",
+			"integrity": "sha512-O6miezd1GCO+7y3JDNTBqKhINDqFp2/3VuCpUNw/kRxJpblCeV0WmunzE101+bZvFiQPmKGffYGQxVkmS17YGA=="
 		},
 		{
 			"name": "@earendil-works/pi-env",
-			"version": "1.6.1",
-			"tarball": "https://registry.npmjs.org/@earendil-works/pi-env/-/pi-env-1.6.1.tgz",
-			"integrity": "sha512-FUnNhlE8qE8PNu2OMpL6ncVS3ZFeD0CQmosiDb5HKwiX9l8Z8PdWnh4HnP2ROwjNQHpftPyD1Zj5WxoaGt09eg=="
+			"version": "1.9.1",
+			"tarball": "https://registry.npmjs.org/@earendil-works/pi-env/-/pi-env-1.9.1.tgz",
+			"integrity": "sha512-pKd9b8enXrCKCknjyK/MBMug+0hrU14ajnI0HWO0aFAaeFXYvU8Zphc7ej7gnXvxIV1IxqeAxwh57BD4kWcBaw=="
 		},
 		{
 			"name": "@earendil-works/pi-mcp",
-			"version": "1.6.1",
-			"tarball": "https://registry.npmjs.org/@earendil-works/pi-mcp/-/pi-mcp-1.6.1.tgz",
-			"integrity": "sha512-qGdAuqMsXjvOURevlc5alxPO1tRthTumFiSHU+QtNfCQpFIEMaec3RZC3mdjqLxRTKHjPBkJXzYPBGdB8bf1Zg=="
+			"version": "1.9.1",
+			"tarball": "https://registry.npmjs.org/@earendil-works/pi-mcp/-/pi-mcp-1.9.1.tgz",
+			"integrity": "sha512-Qn0CeWLMIGk6OZwZMiQQ7VOdZH81NkMvqVrHCmSVhmmZERbBTgc8xbSKQI/5Kb2/zbkjvRbn+yNReKP7Sr9/Kw=="
 		},
 		{
 			"name": "@earendil-works/pi-schema",
-			"version": "1.6.1",
-			"tarball": "https://registry.npmjs.org/@earendil-works/pi-schema/-/pi-schema-1.6.1.tgz",
-			"integrity": "sha512-Q/6W4IiDdIQUochCuvXFpglTByNTFTuMYvMqXjcRiOnxOl/3mQYLAZpZTpBSRWiS4WgeV7NyH/8dQp6ipYZeNg=="
+			"version": "1.9.1",
+			"tarball": "https://registry.npmjs.org/@earendil-works/pi-schema/-/pi-schema-1.9.1.tgz",
+			"integrity": "sha512-ytlBmE+JpuitEl0Hx41mMIt1h5T9yqBd89uF8Q4KLpvibXOa58VSGEBV6X6b3WNQ2lcLZ9fENT7Yt0upiTpzCg=="
 		},
 		{
 			"name": "@earendil-works/pi-telemetry",
-			"version": "1.6.1",
-			"tarball": "https://registry.npmjs.org/@earendil-works/pi-telemetry/-/pi-telemetry-1.6.1.tgz",
-			"integrity": "sha512-3gyjVQlVrPwEq7ZCea8++prMwUkuNXM3v/mzTJ9knJAhqrYLxSVAjYzA1iC3KLq8ismmSQIcnFp++qTwQwNToA=="
+			"version": "1.9.1",
+			"tarball": "https://registry.npmjs.org/@earendil-works/pi-telemetry/-/pi-telemetry-1.9.1.tgz",
+			"integrity": "sha512-9uywDQ+U8pa9HXTTVKHPZkOpNFMQDstflmORF+jCCWLmquYcxkXnm70HgmAvCYStoN8VF7ktvJv99+Bso2ne7g=="
 		},
 		{
 			"name": "@earendil-works/pi-tui",
-			"version": "1.6.1",
-			"tarball": "https://registry.npmjs.org/@earendil-works/pi-tui/-/pi-tui-1.6.1.tgz",
-			"integrity": "sha512-6WQPbhuoQKCIiu5Jp4S/cFdeqdm4SbAXlgCytsY/4ycR1sqHY4nB8xPTfGUucn61hVnN7hkOzI1CWNmE8UDQ3A=="
+			"version": "1.9.1",
+			"tarball": "https://registry.npmjs.org/@earendil-works/pi-tui/-/pi-tui-1.9.1.tgz",
+			"integrity": "sha512-PPIjHWi/jsI1yqQYK+gCmozDvixuDB5A2tqP9kYI/xQp8wJnDYfDzVhtJ62pJSUknRrR/xPpdHJuGYwes2q/iA=="
 		}
 	]
 }

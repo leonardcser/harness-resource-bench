@@ -1,5 +1,5 @@
 name = "pi"
-version = "1.6.1"
+version = "1.9.1"
 executable = "pi"
 
 summaries = [
