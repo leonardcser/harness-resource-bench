@@ -1,9 +1,6 @@
 name = "omp"
 version = "19.5.0"
 executable = "omp"
-# omp refuses an edit of lines that it has not shown under the file's current
-# tag.
-edit_retries = ["a straight retry now succeeds"]
 side_requests = ["Ephemeral side-channel turn; reuses current conversation context."]
 
 summaries = [
@@ -43,7 +40,7 @@ name = "read"
 arguments = { i = "Run the ${kind} fixture", path = "${path}" }
 [tools.edit]
 name = "edit"
-arguments = { i = "Run the ${kind} fixture", input = "${hashline_patch}" }
+arguments = { i = "Run the ${kind} fixture", input = "@@:open ${path}\n@@:find\n${old}\n@@:rep\n${new}" }
 [tools.write]
 name = "write"
 arguments = { i = "Run the ${kind} fixture", path = "${path}", content = "${output}" }
