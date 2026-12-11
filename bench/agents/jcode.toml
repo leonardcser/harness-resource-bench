@@ -1,0 +1,17 @@
+name = "jcode"
+version = "1.6.0"
+executable = "jcode"
+tier = "partial"
+
+[install]
+command = "arch=$(uname -m); \\\ncase \"$arch\" in x86_64|aarch64) ;; *) exit 1 ;; esac; \\\nmkdir -p /opt/jcode && \\\ncurl -fsSL https://github.com/1jehuang/jcode/releases/download/v${version}/jcode-linux-$arch.tar.gz | \\\ntar -xz -C /opt/jcode && \\\nprintf '#!/bin/sh\\nexec /opt/jcode/jcode-linux-%s \"${@}\"\\n' \"$arch\" > /usr/local/bin/jcode && chmod 755 /usr/local/bin/jcode\n"
+
+[commands]
+headless = ["jcode", "--provider", "openai", "--model", "gpt-5.4", "run"]
+tui = ["jcode", "--provider", "openai", "--model", "gpt-5.4"]
+
+[environment]
+OPENAI_API_KEY = "${key}"
+JCODE_OPENAI_API_BASE = "${url}/v1"
+JCODE_NO_TELEMETRY = "1"
+JCODE_NO_AUTO_UPDATE = "1"

@@ -1,0 +1,19 @@
+name = "mistral-vibe"
+version = "3.2.3"
+executable = "vibe"
+tier = "partial"
+first_startup_key = "Z"
+
+[install]
+command = ["apt-get update && apt-get install -y --no-install-recommends python3-venv && rm -rf /var/lib/apt/lists/*", "python3 -m venv /opt/vibe && /opt/vibe/bin/pip install --no-cache-dir mistral-vibe==${version} && ln -s /opt/vibe/bin/vibe /usr/local/bin/vibe"]
+
+[commands]
+headless = ["vibe", "--prompt"]
+tui = ["vibe", "--trust"]
+
+[environment]
+SUITE_API_KEY = "${key}"
+
+[[files]]
+path = ".vibe/config.toml"
+text = "active_model = \"suite\"\nenable_otel = false\n\n[[providers]]\nname = \"suite\"\napi_base = \"${url}/v1\"\napi_key_env_var = \"SUITE_API_KEY\"\n\n[[models]]\nname = \"mock-model\"\nprovider = \"suite\"\nalias = \"suite\"\n"

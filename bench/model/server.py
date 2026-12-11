@@ -23,14 +23,15 @@ from model.requests import (
     strings,
     summary,
 )
-from workload import final_answer, steps
+from workload import PROBE_ID, final_answer, steps
 
 
 class Model:
     """Serves the work of one case to `agent`, at `rate` tokens per second."""
 
-    def __init__(self, agent, rate, calls):
+    def __init__(self, agent, rate, calls, probe=False):
         self.agent, self.rate, self.calls = agent, rate, calls
+        self.probe = probe
         # The host directory that the agent sees as /workspace.
         self.workspace = None
         self.lock = threading.Lock()
@@ -72,6 +73,8 @@ class Model:
         return self.server.server_port
 
     def close(self):
+        if self.probe:
+            self.ready.set()
         self.server.shutdown()
         self.server.server_close()
 
@@ -203,6 +206,13 @@ class Model:
                         data = zlib.decompress(data)
                     body = json.loads(data)
                     tokens = len(data) // 4
+                    gemini = model.probe and re.fullmatch(
+                        r"/v1(?:beta)?/models/[^/]+:(countTokens|(?:streamGenerate|generate)Content)",
+                        self.path,
+                    )
+                    if gemini and gemini[1] == "countTokens":
+                        self.json_response({"totalTokens": max(1, tokens)})
+                        return
                     if self.path.endswith("/count_tokens"):
                         self.json_response({"input_tokens": max(1, tokens)})
                         return
@@ -221,6 +231,20 @@ class Model:
                     with model.lock:
                         self.request_id = f"bench_{model.request_sequence:08d}"
                         model.request_sequence += 1
+                    if model.probe and any(
+                        PROBE_ID in text
+                        for text in strings(
+                            body.get("contents", []) if gemini else history(body)
+                        )
+                    ):
+                        with model.lock:
+                            if model.first_request is None:
+                                model.first_request = time.time()
+                        model.received.set()
+                        # The partial case samples memory while inference is pending.
+                        model.ready.wait(60)
+                        self.close_connection = True
+                        return
                     matches = [
                         int(m)
                         for s in strings(history(body))

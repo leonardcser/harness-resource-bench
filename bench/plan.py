@@ -2,9 +2,17 @@
 
 import random
 
+from agents import AGENTS
 from workload import SEED, transcript
 
-QUESTIONS = ("startup", "start-memory", "task", "long-session", "new-sessions", "idle")
+QUESTIONS = (
+    "startup",
+    "start-memory",
+    "task",
+    "long-session",
+    "new-sessions",
+    "idle",
+)
 # The order of the questions in a run. start-memory empties the file cache, so
 # it runs last: the next case would read its files again and pay for them.
 RUN_ORDER = (*(q for q in QUESTIONS if q != "start-memory"), "start-memory")
@@ -40,11 +48,11 @@ def plan(selected, smoke=False):
         for agent in selected:
             common = {"agent": agent, "repeat": repeat}
             launch = dict(common, rate=0, turns=0, calls=0, checkpoints=[])
-            block += [
-                dict(launch, question="startup", frontend="tui"),
-                dict(launch, question="start-memory", frontend="headless"),
-            ]
-            if repeat >= REPETITIONS:
+            spec = AGENTS[agent]
+            if "tui" in spec.commands:
+                block.append(dict(launch, question="startup", frontend="tui"))
+            block.append(dict(launch, question="start-memory", frontend="headless"))
+            if spec.tier == "partial" or repeat >= REPETITIONS:
                 continue
             task = dict(common, question="task", turns=1, calls=calls, checkpoints=[1])
             block += [

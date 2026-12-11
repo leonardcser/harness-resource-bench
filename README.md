@@ -10,9 +10,11 @@
   <a href="https://leonardcser.github.io/harness-lab/resources/"><strong>See the results</strong></a>
 </p>
 
-Every agent gets the same scripted work from a local mock model, at a pinned
-version in its own container. The host measures the container from outside:
-Claude Code, codex, fx, omp, opencode, pi and smelt, side by side.
+Every harness uses a local mock model, at a pinned version in its own
+container. The host measures the container from outside. Claude Code, Codex,
+fx, omp, OpenCode, pi, and smelt run the full coding workload. The partial tier
+measures startup, time to the first request, memory at start, install size,
+and time to quit from the startup screen.
 
 | Measure      | Question                                       |
 | ------------ | ---------------------------------------------- |
@@ -27,8 +29,10 @@ Claude Code, codex, fx, omp, opencode, pi and smelt, side by side.
 On a fresh Ubuntu VM with 6 CPUs or more:
 
 ```sh
-cd bench && ./setup.sh        # once; then log out and in again
-uv run bench.py run omp       # one agent; leave out the name for all
+cd bench && ./setup.sh           # once; then log out and in again
+uv run bench.py run               # full harnesses only
+uv run bench.py run --partial     # partial harnesses only
+uv run bench.py run omp           # one harness, at its configured tier
 ```
 
 ## Docs

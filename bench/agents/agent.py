@@ -76,7 +76,7 @@ class Agent:
     executable: str
     install: dict  # `installer`, `command`, and more `files` and `probes`.
     commands: dict  # `headless`, `tui` and `tui_prompt`: the start of the command.
-    tools: dict
+    tools: dict = field(default_factory=dict)
     files: list = field(default_factory=list)
     environment: dict = field(default_factory=dict)
     summaries: list = field(default_factory=list)
@@ -85,6 +85,11 @@ class Agent:
     reset: str = "/new"
     background_setup: str = ""
     server: bool = False
+    tier: str = "full"
+    stdin: bool = False  # Headless prompt is read from stdin rather than argv.
+    # Override a probe key if the TUI already draws it in its banner.
+    startup_key: str | None = None
+    first_startup_key: str | None = None
     placeholders: dict = field(default_factory=dict)
     checkpoint_results: Callable | None = None
 
@@ -100,6 +105,13 @@ class Agent:
             data["placeholders"] = getattr(hooks, "PLACEHOLDERS", {})
             data["checkpoint_results"] = getattr(hooks, "checkpoint_results", None)
         agent = cls(**data)
+        if agent.tier not in ("full", "partial"):
+            raise ValueError(f"{path}: tier must be full or partial")
+        if "headless" not in agent.commands or (
+            agent.tier == "full"
+            and ("tui" not in agent.commands or "shell" not in agent.tools)
+        ):
+            raise ValueError(f"{path}: missing commands or tools for {agent.tier} tier")
         allowed = {
             "install": (agent.install, {"installers", "version"}),
             "files": (agent.files, CONFIG_VALUES),
@@ -126,7 +138,12 @@ class Agent:
         """The files that the installer cache freezes, as name: url."""
         version = {"version": self.version}.__getitem__
         files = self.install.get("files", {})
-        return {self.name + ".sh": self.install["installer"]} | {
+        script = (
+            {self.name + ".sh": self.install["installer"]}
+            if "installer" in self.install
+            else {}
+        )
+        return script | {
             render(name, version): render(url, version) for name, url in files.items()
         }
 
@@ -159,7 +176,17 @@ class Agent:
     def command(self, frontend, prompt):
         """The command that starts the agent, with `prompt` after its flags."""
         if frontend == "headless":
-            return [*self.commands["headless"], *prompt]
+            args = self.commands["headless"]
+            if self.stdin and prompt:
+                return [
+                    "bash",
+                    "-c",
+                    'prompt=$1; shift; exec "$@" <<< "$prompt"',
+                    "stdin",
+                    *prompt,
+                    *args,
+                ]
+            return [*args, *prompt]
         flags = self.commands.get("tui_prompt", []) if prompt else []
         return [*self.commands["tui"], *flags, *prompt]
 

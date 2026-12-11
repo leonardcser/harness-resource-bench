@@ -1,0 +1,19 @@
+name = "kimi-code"
+version = "2.10.0"
+executable = "kimi"
+tier = "partial"
+
+[install]
+installer = "https://code.kimi.com/kimi-code/install.sh"
+command = "curl -fsSL ${installers}/kimi-code.sh | KIMI_NO_MODIFY_PATH=1 KIMI_INSTALL_DIR=/opt/kimi-code bash -s -- --version ${version} && ln -s /opt/kimi-code/bin/kimi /usr/local/bin/kimi"
+
+[commands]
+headless = ["kimi", "--prompt"]
+tui = ["kimi", "--model", "suite"]
+
+[environment]
+KIMI_CODE_TRUST_WORKSPACE = "1"
+
+[[files]]
+path = ".kimi-code/config.toml"
+text = "default_model = \"suite\"\n\n[providers.suite]\ntype = \"openai\"\nbase_url = \"${url}/v1\"\napi_key = \"${key}\"\n\n[models.suite]\nprovider = \"suite\"\nmodel = \"mock-model\"\nmax_context_size = ${context_window}\ncapabilities = [\"tool_use\"]\n"

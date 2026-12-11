@@ -25,7 +25,8 @@ Do all the work on one branch.
    git clone https://github.com/leonardcser/harness-resource-bench.git  # once
    cd harness-resource-bench && git checkout BRANCH
    cd bench && ./setup.sh  # once; then log out and in again
-   uv run bench.py run     # makes results/ID
+   uv run bench.py run             # refresh the full comparison
+   uv run bench.py run --partial   # refresh the partial comparison instead
    ```
 
 3. **Publish:** on your machine, copy the run and read it:
@@ -36,9 +37,9 @@ Do all the work on one branch.
 
    Commit `manifest.json`, `summary.json` and `profile.json` as
    `feat(results): publish run ID`. Then, in harness lab, copy them to
-   `data/bench/ID/`, compare the run with the previous one, and update
-   `web/src/bench/findings.ts`, and `web/src/bench/agents/AGENT.ts` for new
-   versions.
+   `data/bench/ID/` for a full run or `data/bench-partial/ID/` for a partial run.
+   Publish the tiers separately. For a full run, compare it with the previous
+   one and update the findings and harness reviews.
 
 4. **Land:** fast-forward `main` to the branch and push.
 

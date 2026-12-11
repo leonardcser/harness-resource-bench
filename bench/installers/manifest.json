@@ -84,6 +84,68 @@
           "bytes": 3135
         }
       }
+    },
+    "autolith": {
+      "version": "0.76.0",
+      "files": {}
+    },
+    "cline": {
+      "version": "3.0.76",
+      "files": {}
+    },
+    "crush": {
+      "version": "1.0.0",
+      "files": {}
+    },
+    "deepagents": {
+      "version": "0.2.20",
+      "files": {}
+    },
+    "deepseek-harness": {
+      "version": "0.2.2-rc.5",
+      "files": {}
+    },
+    "droid": {
+      "version": "1.32.3",
+      "files": {}
+    },
+    "goose": {
+      "version": "1.63.0",
+      "files": {}
+    },
+    "jcode": {
+      "version": "1.6.0",
+      "files": {}
+    },
+    "kilocode": {
+      "version": "7.8.40",
+      "files": {}
+    },
+    "kimi-code": {
+      "version": "2.10.0",
+      "files": {
+        "kimi-code.sh": {
+          "url": "https://code.kimi.com/kimi-code/install.sh",
+          "sha256": "270a86f2d2304529b6d8a3783fca9534874ebaeecb6cfcc1aebcdb6ce20ae1d7",
+          "bytes": 19407
+        }
+      }
+    },
+    "mimo-code": {
+      "version": "0.1.18",
+      "files": {}
+    },
+    "mistral-vibe": {
+      "version": "3.2.3",
+      "files": {}
+    },
+    "qwen-code": {
+      "version": "0.29.9",
+      "files": {}
+    },
+    "antigravity-cli": {
+      "version": "1.5.29",
+      "files": {}
     }
   }
 }

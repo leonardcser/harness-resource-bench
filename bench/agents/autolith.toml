@@ -1,0 +1,32 @@
+name = "autolith"
+version = "0.76.0"
+executable = "autolith"
+tier = "partial"
+first_startup_key = "Z"
+
+[install]
+# The Lisp cores embed absolute dependency paths. Build both outside the mounted HOME.
+command = '''
+apt-get update && apt-get install -y --no-install-recommends bubblewrap && rm -rf /var/lib/apt/lists/* && \
+arch=$(uname -m) && \
+mkdir -p /opt/autolith && \
+curl -fsSL "https://github.com/lambda-symbolics/autolith/releases/download/v${version}/autolith-v${version}-$arch-linux.tar.gz" | \
+tar -xz --strip-components=1 -C /opt/autolith && \
+printf '#!/bin/sh\nexport XDG_DATA_HOME=/opt/autolith-data XDG_CACHE_HOME=/opt/autolith-cache AUTOLITH_NO_UPDATE_CHECK=1\nexec /opt/autolith/bin/autolith "$@"\n' > /usr/local/bin/autolith && \
+chmod 755 /usr/local/bin/autolith && \
+autolith --version && \
+chown -R 1000:1000 /opt/autolith-data /opt/autolith-cache
+'''
+
+[commands]
+headless = ["autolith", "--provider", "suite", "--model", "mock-model", "run-job", "--output", "/home/bench/bench-reply.sexp", "--prompt"]
+tui = ["autolith", "--provider", "suite", "--model", "mock-model"]
+
+[environment]
+AUTOLITH_SUITE_API_KEY = "${key}"
+AUTOLITH_ONBOARDING = "off"
+AUTOLITH_BOOT_LINGER = "off"
+
+[[files]]
+path = ".config/autolith/init.lisp"
+text = "(register-openai-compatible-provider\n :name \"suite\"\n :endpoint \"${url}/v1/chat/completions\"\n :models '(\"mock-model\")\n :api-key-environment-variable \"AUTOLITH_SUITE_API_KEY\")\n"

@@ -15,6 +15,8 @@ PROFILE = json.loads(PROFILE_PATH.read_text())
 # Streamed bytes per delta. Four bytes is one reference token.
 CHUNK_BYTES = 32
 PROMPT = "BENCH_TURN_{turn:06d}: inspect the fixture, apply the requested update, and explain the result."
+PROBE_ID = "BENCH_QUICK_PROBE"
+PROBE_PROMPT = f"{PROBE_ID}: Please reply with a short greeting. Do not use tools."
 # Where the agent finds the read-only output that shell commands print, and the
 # sources that it reads, searches, edits and writes.
 FIXTURES = "/workspace/fixtures"

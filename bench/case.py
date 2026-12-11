@@ -27,7 +27,7 @@ from measure import (
 )
 from model import Model
 from terminal import FIRST_PROBE, PROBE, Terminal
-from workload import PROMPT, digest, files, marker, steps
+from workload import PROBE_PROMPT, PROMPT, digest, files, marker, steps
 
 SETTLE_SECONDS = 2
 # Cases that end by quitting the TUI and timing the exit, after one task and
@@ -108,22 +108,23 @@ def entry(question, frontend, args, server=False):
         if server:
             return ["python3", "/tmp/warm.py", *args], ("launch.py", "warm.py")
         return launched(args)
+    mark_exec = 'printf "\\033]777;BENCH_EXEC=%s\\a" "$EPOCHREALTIME"; '
     if question == "start-memory":
-        command = 'python3 /tmp/evict.py && exec "$@" </dev/null'
+        command = "python3 /tmp/evict.py || exit; " + mark_exec + 'exec "$@" </dev/null'
         return ["bash", "-c", command, "cold", *args], ("evict.py",)
     if frontend == "headless":
         # The shell keeps the cgroup alive after the agent exits and reports its status.
         # It marks the wall clock just before it starts the agent, with a builtin, so
         # no extra process runs in the measured cgroup.
         command = (
-            'printf "\\033]777;BENCH_EXEC=%s\\a" "$EPOCHREALTIME"; "$@" </dev/null;'
+            mark_exec + '"$@" </dev/null;'
             ' rc=$?; printf "\\nBENCH_EXIT_%s\\n" "$rc"; read -r _; exit "$rc"'
         )
         return ["bash", "-c", command, "supervisor", *args], ()
     return args, ()
 
 
-def launch_once(root, image_id, env, agent, model, log):
+def launch_once(root, image_id, env, agent, model, log, first_probe, probe):
     """Launch the agent in its TUI for the first time, wait until it is done
     with its setup, and quit, as on an earlier day. Its files stay in the HOME
     and workspace in `root`, and the page cache keeps what it read. Return its
@@ -135,13 +136,15 @@ def launch_once(root, image_id, env, agent, model, log):
     try:
         terminal = Terminal(container, log)
         try:
-            readiness = terminal.input_ready(token=FIRST_PROBE)
-            terminal.erase(FIRST_PROBE)
+            readiness = terminal.input_ready(token=first_probe)
+            if agent.tier == "partial":
+                log.with_name("first-launch-screen.txt").write_text(terminal.screen(0))
+            terminal.erase(first_probe)
             terminal.settle()
-            # Only the next launch types PROBE, so any here is the agent's own,
-            # and would pass for the echo of the next probe
-            if PROBE in terminal.text():
-                raise RuntimeError(f"Agent draws {PROBE} itself; see first-launch.log")
+            # Only the next launch types this key. If the agent draws it on its
+            # own, it could pass for the echo of the next probe.
+            if probe in terminal.text():
+                raise RuntimeError(f"Agent draws {probe} itself; see first-launch.log")
             if agent.background_setup:
                 appears(home / agent.background_setup)
             files_settled(home)
@@ -243,8 +246,12 @@ def execute(case, folder, image_id, smoke=False):
     folder.mkdir(parents=True, exist_ok=True)
     question = case["question"]
     agent = AGENTS[case["agent"]]
-    model = Model(agent, case["rate"], case["calls"])
-    # The model holds the first workload request until the sampler runs.
+    partial = agent.tier == "partial"
+    probe = agent.startup_key or PROBE
+    first_probe = agent.first_startup_key or FIRST_PROBE
+    if probe == first_probe:
+        raise ValueError("startup_key must differ from the first-launch probe")
+    model = Model(agent, case["rate"], case["calls"], probe=partial)
     model.ready.clear()
     sampler = connections = None
     result = {
@@ -273,9 +280,18 @@ def execute(case, folder, image_id, smoke=False):
             model.workspace = root / "workspace"
             env = agent.configure(home, f"http://127.0.0.1:{model.port}")
             log = folder / "first-launch.log"
-            result.update(launch_once(root, image_id, env, agent, model, log))
+            if "tui" in agent.commands and (not partial or question == "startup"):
+                result.update(
+                    launch_once(
+                        root, image_id, env, agent, model, log, first_probe, probe
+                    )
+                )
             before = disk(home)
-            prompt = [] if question == "startup" else [PROMPT.format(turn=0)]
+            prompt = (
+                []
+                if question == "startup"
+                else [PROBE_PROMPT if partial else PROMPT.format(turn=0)]
+            )
             args = agent.command(case["frontend"], prompt)
             container = create(
                 root,
@@ -298,12 +314,12 @@ def execute(case, folder, image_id, smoke=False):
             terminal = Terminal(container, folder / "terminal.log")
             resources.callback(terminal.close)
             if question == "startup":
-                readiness = terminal.input_ready()
-                # Only the first launch typed FIRST_PROBE, so any here is the
-                # agent's own, and could have passed for the echo of that probe
-                if FIRST_PROBE in terminal.text():
+                readiness = terminal.input_ready(token=probe)
+                # Only the first launch typed this key. If the agent draws
+                # it here, it could have passed for the first probe's echo.
+                if first_probe in terminal.text():
                     raise RuntimeError(
-                        f"Agent draws {FIRST_PROBE} itself; see terminal.log"
+                        f"Agent draws {first_probe} itself; see terminal.log"
                     )
                 (folder / "startup-screen.txt").write_text(readiness.pop("screen"))
                 result.update(readiness)
@@ -311,8 +327,10 @@ def execute(case, folder, image_id, smoke=False):
                 # The agent takes in all of the probe before the deletes, so
                 # that they do not come in one burst with it, like a paste.
                 settle(cgroup_for(pid))
-                terminal.erase(PROBE)
+                terminal.erase(probe)
                 result["quit_seconds"] = quit_seconds(terminal, container, pid, agent)
+                if partial and (model.error or model.events):
+                    raise RuntimeError(model.error or "Startup sent a workload request")
                 result["status"] = "ok"
                 return result
             pid = container_pid(container, terminal)
@@ -329,6 +347,12 @@ def execute(case, folder, image_id, smoke=False):
             result["settle_seconds"] = settle(cgroup_for(pid))
             if question == "start-memory":
                 # The agent waits for its first reply; the model never sends it.
+                if partial:
+                    if terminal.exec_time is None or model.first_request is None:
+                        raise RuntimeError("Missing headless request timing")
+                    result["first_request_seconds"] = (
+                        model.first_request - terminal.exec_time
+                    )
                 result.update(pss(cgroup_for(pid)), status="ok")
                 return result
             sampler = Sampler(cgroup_for(pid))

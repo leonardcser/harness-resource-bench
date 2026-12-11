@@ -56,8 +56,9 @@
 - Each launch stops with an error if the agent draws the key of the other
   launch, which it never got. A key that the agent draws itself would pass for
   an echo.
-- `first_request_seconds`: the time from the exec to the first request with the
-  task. Headless startup is this time, with the flags.
+- `first_request_seconds`: time from exec until the mock model receives the
+  prompt. Full records it in the headless coding task. Partial records it in
+  `start-memory`, with a cold file cache. Neither times a model reply.
 
 **Quit**
 

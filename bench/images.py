@@ -28,6 +28,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \\
 """
 # Install size is what the install adds to these directories.
 INSTALL_DIRS = ("/root", "/usr/local", "/opt")
+# Short-tier recipes also install system dependencies, such as Node.js.
+PARTIAL_INSTALL_DIRS = ("/root", "/usr", "/opt", "/etc", "/var/lib/dpkg")
 AGENT_DOCKERFILE = """\
 FROM {base}
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
@@ -111,7 +113,9 @@ class InstallerCache:
         self.manifest["agents"][agent] = {"version": version, "files": records}
 
     def installer_sha256(self, agent):
-        return self.manifest["agents"][agent]["files"][agent + ".sh"]["sha256"]
+        return (
+            self.manifest["agents"][agent]["files"].get(agent + ".sh", {}).get("sha256")
+        )
 
     def url(self):
         return f"http://127.0.0.1:{self.server.server_port}"
@@ -154,8 +158,8 @@ def run(tag, *command):
     ).strip()
 
 
-def installed_bytes(tag):
-    output = run(tag, "du", "-sk", "--total", *INSTALL_DIRS)
+def installed_bytes(tag, dirs):
+    output = run(tag, "du", "-sk", "--total", *dirs)
     return int(output.splitlines()[-1].split()[0]) * 1024
 
 
@@ -164,7 +168,11 @@ def prepare(targets, cache, local=None):
     installed. `local` is an (agent, path) pair. The binary at path replaces the
     release of that agent."""
     base_id = build(BASE, BASE_DOCKERFILE)
-    base_bytes = installed_bytes(base_id)
+    dirs = {"full": INSTALL_DIRS, "partial": PARTIAL_INSTALL_DIRS}
+    base_bytes = {
+        tier: installed_bytes(base_id, dirs[tier])
+        for tier in {AGENTS[agent].tier for agent, _ in targets}
+    }
     records = []
     for agent, version in targets:
         spec = AGENTS[agent]
@@ -187,7 +195,9 @@ def prepare(targets, cache, local=None):
             "version": version,
             "measured_version": reported,
             "executable_sha256": run(image_id, "sha256sum", path).split()[0],
-            "install_bytes": installed_bytes(image_id) - base_bytes,
+            "install_bytes": installed_bytes(image_id, dirs[spec.tier])
+            - base_bytes[spec.tier],
+            "install_dirs": dirs[spec.tier],
             "image_id": image_id,
             "install_command": install,
             "installer_sha256": None if binary else cache.installer_sha256(agent),

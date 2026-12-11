@@ -1,0 +1,20 @@
+name = "crush"
+version = "1.0.0"
+executable = "crush"
+tier = "partial"
+
+[install]
+command = ["apt-get update && apt-get install -y --no-install-recommends nodejs npm && rm -rf /var/lib/apt/lists/*", "npm install --no-audit --no-fund -g @charmland/crush@${version} && npm cache clean --force"]
+
+[commands]
+headless = ["crush", "run", "--quiet"]
+tui = ["crush"]
+
+[environment]
+CRUSH_DISABLE_PROVIDER_AUTO_UPDATE = "1"
+CRUSH_DISABLE_METRICS = "1"
+CRUSH_DISABLE_DEFAULT_PROVIDERS = "1"
+
+[[files]]
+path = ".config/crush/crush.json"
+json = { "models" = { "large" = { "model" = "mock-model", "provider" = "suite" }, "small" = { "model" = "mock-model", "provider" = "suite" } }, "providers" = { "suite" = { "name" = "Suite", "type" = "openai-compat", "base_url" = "${url}/v1", "api_key" = "${key}", "models" = [{ "id" = "mock-model", "name" = "mock-model", "context_window" = "${context_window}", "default_max_tokens" = "${max_tokens}" }] } } }

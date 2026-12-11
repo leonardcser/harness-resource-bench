@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Resource benchmark of coding agents. Run containers only on the measurement host.
 
-bench.py run [AGENT ...] [--recipe PATH] [--local-binary AGENT=PATH]
-bench.py check [AGENT ...] [--recipe PATH] [--local-binary AGENT=PATH]
+bench.py run [--partial | AGENT ...] [--recipe PATH] [--local-binary AGENT=PATH]
+bench.py check [--partial | AGENT ...] [--recipe PATH] [--local-binary AGENT=PATH]
 bench.py transcript > transcript.json
 
 README.md explains the commands.
@@ -45,7 +45,12 @@ def folder(selected):
     """A new folder for a run: `results/DATE`, or `results/DATE-AGENTS` for some
     agents."""
     name = time.strftime("%Y-%m-%d")
-    if len(selected) != len(AGENTS):
+    tiers = {AGENTS[agent].tier for agent in selected}
+    if len(tiers) == 1 and set(selected) == {
+        name for name, agent in AGENTS.items() if agent.tier in tiers
+    }:
+        name += f"-{next(iter(tiers))}"
+    elif len(selected) != len(AGENTS):
         name += "-" + "-".join(selected)
     out, number = RESULTS / name, 2
     while out.exists():
@@ -65,14 +70,16 @@ def build(selected, local, fetch):
     return {"base_image_id": base_id, "agents": {r["agent"]: r for r in records}}
 
 
-def run(out, selected, images, smoke, commit):
+def run(out, selected, images, smoke, commit, allow_unmeasured=False):
     """Every case of the plan, one at a time, into `out`, which holds no run. A run
-    is one session: a measured case that fails stops it, and the setup check
-    runs all its cases, then names the failed ones. `commit` is from `commit()`."""
+    is one session. Full measurements stop at the first failed case. Partial
+    measurements finish the plan so an unavailable metric cannot hide the
+    other results. `commit` is from `commit()`."""
     cases = plan(selected, smoke)
     config = {
         "smoke": smoke,
         "versions": {agent: AGENTS[agent].version for agent in selected},
+        "tiers": {agent: AGENTS[agent].tier for agent in selected},
         "images": images,
         "seed": SEED,
         "cpus": host.AGENT_CPUS,
@@ -92,7 +99,8 @@ def run(out, selected, images, smoke, commit):
     shutil.copyfile(PROFILE_PATH, out / "profile.json")
     host.stay_on_harness_core()
     failed = []
-    for case in ([] if smoke else warmups(selected)) + cases:
+    full = [agent for agent in selected if AGENTS[agent].tier == "full"]
+    for case in ([] if smoke else warmups(full)) + cases:
         print(f"START {case['id']}", flush=True)
         image_id = images["agents"][case["agent"]]["image_id"]
         path = out / "cases" / case["id"]
@@ -103,17 +111,17 @@ def run(out, selected, images, smoke, commit):
         )
         report(out)
         if result["status"] != "ok":
-            if not smoke:
+            if not smoke and full:
                 raise RuntimeError(f"Invalid sample; investigate: {path}")
             failed.append(case["id"])
-    if failed:
+    if failed and smoke and (full or not allow_unmeasured):
         raise RuntimeError(f"Setup check failed: {', '.join(failed)}")
-    if not replay(out):
+    if not replay(out) and not failed:
         raise RuntimeError("Validation failed; inspect summary.json")
-    print(f"DONE {out}", flush=True)
+    print(f"DONE {out} ({len(failed)} failed)", flush=True)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
@@ -124,7 +132,15 @@ def main():
     )
     for bench in (run_parser, check_parser):
         bench.add_argument(
-            "agents", nargs="*", metavar="AGENT", help=f"default: {' '.join(AGENTS)}"
+            "agents",
+            nargs="*",
+            metavar="AGENT",
+            help="measure named agents at their configured tiers",
+        )
+        bench.add_argument(
+            "--partial",
+            action="store_true",
+            help="select partial agents instead of the default full agents",
         )
         bench.add_argument(
             "--recipe",
@@ -137,15 +153,22 @@ def main():
             help="install a local build of an agent that ships as one binary",
         )
     commands.add_parser("transcript", help="print the work that the model sends")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.command == "transcript":
         print(json.dumps(work()))
         return
+    if args.partial and (args.agents or args.recipe):
+        parser.error("--partial cannot be combined with agent names or --recipe")
     custom = [register(args.recipe).name] if args.recipe else []
     unknown = set(args.agents) - AGENTS.keys()
     if unknown:
         parser.error(f"unknown agents {sorted(unknown)}; known: {' '.join(AGENTS)}")
-    selected = [*args.agents, *custom] or list(AGENTS)
+    tier = "partial" if args.partial else "full"
+    selected = list(dict.fromkeys([*args.agents, *custom])) or [
+        name for name, agent in AGENTS.items() if agent.tier == tier
+    ]
+    if not selected:
+        parser.error(f"no {tier} agents configured")
     local = None
     if args.local_binary:
         agent, _, path = args.local_binary.partition("=")
@@ -168,7 +191,7 @@ def main():
             return
         out = folder(selected)
         print(f"RUN {out}", flush=True)
-        run(out / "smoke", smoke=True, **bench)
+        run(out / "smoke", smoke=True, allow_unmeasured=True, **bench)
         run(out, smoke=False, **bench)
 
 

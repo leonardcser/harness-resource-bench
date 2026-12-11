@@ -1,8 +1,8 @@
 # Benchmark
 
-Seven coding agents get the same scripted work: smelt, pi, omp, codex, Claude
-Code, opencode and fx. The benchmark measures what each costs the machine:
-startup time, memory, CPU time, session data on disk and install size.
+Each recipe sets a measurement tier. The full tier (smelt, pi, omp, codex,
+Claude Code, opencode and fx) measures a scripted coding workload. The partial
+tier measures launch and install costs without running the coding workload.
 
 ## How it works
 
@@ -41,11 +41,19 @@ from real sessions. To see it: `uv run bench.py transcript > transcript.json`.
 | Idle            | `idle`         | CPU and memory over 5 minutes without input, after a task                                |
 | Quit            | -              | Time to quit the TUI at the end of `startup`, `task` and `long-session`                  |
 
-- Every case starts in a HOME that a first launch used, as on a user's machine.
-  The HOME is on disk, in `/var/tmp`, not in a tmpfs.
-- TUI cases also measure the CPU time that the terminal (tmux) spends.
-- Every case runs 3 times. Startup and memory at start run 10 times. Results
-  show the median and the range.
+**Full:** Cases reuse a HOME from a first TUI launch. Coding TUI cases also
+measure the terminal's CPU time. Startup and memory at start run 10 times;
+other cases run 3 times.
+
+**Partial:** The `startup` case records first launch, later launch, and time
+from `/quit` until exit when the recipe specifies a TUI command. The
+`start-memory` case records both headless time to first request and memory at
+start with a cold file cache. The mock holds back the reply, so no tool calls
+run. Both cases repeat 10 times. Install size includes disk used by system
+dependencies under `/root`, `/usr`, `/opt`, `/etc`, and `/var/lib/dpkg`.
+The results show first-launch writes separately when measured.
+
+Results show the median and range. HOME is on disk in `/var/tmp`.
 
 ## Run it
 
@@ -58,26 +66,34 @@ Published runs come from [the benchmark VM](docs/vm.md). Elsewhere, use an idle
 machine.
 
 ```sh
-uv run bench.py run          # all agents, about 8.5 hours
-uv run bench.py run omp      # one agent
-uv run bench.py check omp    # build and run the setup check only
+uv run bench.py run               # seven full harnesses, about 8.5 hours
+uv run bench.py run --partial     # partial harnesses only
+uv run bench.py run omp           # one harness at its configured tier
+uv run bench.py check --partial   # setup checks for the partial harnesses
 ```
+
+`run` and `check` select full harnesses by default. `--partial` selects
+partial harnesses instead; it cannot be combined with names or `--recipe`.
+Naming a harness uses its recipe's configured tier.
 
 `run` does three steps:
 
 1. **Build:** it builds one image per agent, at the version of its recipe, with
    the official installer frozen in `installers/`.
-2. **Check:** it runs one short case per question (`smoke/`), which uses every
-   tool kind. It stops if a check fails.
+2. **Check:** it runs a small setup check for the selected tier (`smoke/`). For
+   the full tier this exercises every tool kind and stops the run if a check
+   fails. Partial runs record setup failures but still attempt the measurements.
 3. **Measure:** it runs all cases, then replays the terminal logs.
 
 Good to know:
 
-- **Output:** `results/DATE`, or `results/DATE-AGENTS` for some agents. `check`
-  writes to `results/check`, in place of the previous check.
+- **Output:** `results/DATE` for both tiers, `results/DATE-TIER` for a single
+  tier, or `results/DATE-AGENTS` for some agents. `check` writes to
+  `results/check`, in place of the previous check.
 - **One session:** a run has no resume, so all its cases come from one session.
-  A measured case that fails stops the run, which stays in its folder. The setup
-  check runs all its cases, then names the failed ones.
+  A measured case that fails stops a Full run. Partial runs finish the plan and
+  report failed cases without including them in the metric summaries. The
+  standalone setup check runs all its cases, then names the failed ones.
 - **Code:** if `bench/` has no changes, `run` records the commit. Only such a
   run can be published.
 - **Installers:** `installers/` holds each agent's official installer, frozen at
@@ -123,7 +139,7 @@ On a fresh Ubuntu VM with 6 CPUs or more:
 ```sh
 git checkout COMMIT       # the "commit" in results/ID/manifest.json
 cd bench && ./setup.sh    # once; then log out and in again
-uv run bench.py run
+uv run bench.py run       # use --partial or explicit names to match the run
 ```
 
 The commit holds the code, versions and installers of run ID. Your machine gives

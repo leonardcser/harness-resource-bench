@@ -1,0 +1,23 @@
+name = "qwen-code"
+version = "0.29.9"
+executable = "qwen"
+tier = "partial"
+stdin = true
+# The welcome screen prints the default startup probe key.
+startup_key = "Z"
+
+[install]
+command = ["apt-get update && apt-get install -y --no-install-recommends nodejs npm && rm -rf /var/lib/apt/lists/*", "npm install --no-audit --no-fund -g @qwen-code/qwen-code@${version} && npm cache clean --force"]
+
+[commands]
+headless = ["qwen", "--model", "mock-model"]
+tui = ["qwen", "--model", "mock-model"]
+
+[environment]
+OPENAI_API_KEY = "${key}"
+OPENAI_BASE_URL = "${url}/v1"
+OPENAI_MODEL = "mock-model"
+
+[[files]]
+path = ".qwen/settings.json"
+json = { "security" = { "auth" = { "selectedType" = "openai" } }, "privacy" = { "usageStatisticsEnabled" = false } }

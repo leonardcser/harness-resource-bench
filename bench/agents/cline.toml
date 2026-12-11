@@ -1,0 +1,19 @@
+name = "cline"
+version = "3.0.76"
+executable = "cline"
+tier = "partial"
+
+[install]
+command = ["apt-get update && apt-get install -y --no-install-recommends nodejs npm && rm -rf /var/lib/apt/lists/*", "npm install --no-audit --no-fund -g cline@${version} && npm cache clean --force"]
+
+[commands]
+headless = ["cline", "--provider", "openai-compatible", "--model", "mock-model"]
+tui = ["cline", "--tui", "--provider", "openai-compatible", "--model", "mock-model"]
+
+[environment]
+CLINE_TELEMETRY_DISABLED = "1"
+CLINE_PROVIDER_SETTINGS_PATH = "/home/bench/.cline/data/settings/providers.json"
+
+[[files]]
+path = ".cline/data/settings/providers.json"
+json = { version = 1, lastUsedProvider = "openai-compatible", modes = {}, providers = { openai-compatible = { updatedAt = "2000-01-01T00:00:00.000Z", tokenSource = "manual", settings = { provider = "openai-compatible", model = "mock-model", apiKey = "${key}", baseUrl = "${url}/v1" } } } }
