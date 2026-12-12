@@ -25,8 +25,8 @@ Do all the work on one branch.
    git clone https://github.com/leonardcser/harness-resource-bench.git  # once
    cd harness-resource-bench && git checkout BRANCH
    cd bench && ./setup.sh  # once; then log out and in again
-   uv run bench.py run             # refresh the full comparison
-   uv run bench.py run --partial   # refresh the partial comparison instead
+   uv run bench.py run          # quick measurements for every harness
+   uv run bench.py run --full   # independent coding workload, run manually
    ```
 
 3. **Publish:** on your machine, copy the run and read it:
@@ -37,8 +37,8 @@ Do all the work on one branch.
 
    Commit `manifest.json`, `summary.json` and `profile.json` as
    `feat(results): publish run ID`. Then, in harness lab, copy them to
-   `data/bench/ID/` for a full run or `data/bench-partial/ID/` for a partial run.
-   Publish the tiers separately. For a full run, compare it with the previous
+   `data/bench/ID/` for a full run or `data/bench-quick/ID/` for a quick run.
+   Publish the profiles separately. For a full run, compare it with the previous
    one and update the findings and harness reviews.
 
 4. **Land:** fast-forward `main` to the branch and push.
@@ -73,7 +73,7 @@ commits of a run.
 
 3. On the VM, do the [recipes](#recipes) that trace the agent: idle, install
    size, startup and CPU time. `bench.py check AGENT` helps to troubleshoot.
-4. After the run, check each cell of `web/src/bench/agents/AGENT.ts` in harness
+4. After the run, check each cell of `web/src/harnesses/reviews/AGENT.ts` in harness
    lab against the release notes and docs. The session and first-launch recipes
    read the run. If neither a recipe nor the source explains a change, leave its
    cause out. Link the source at the new versions.

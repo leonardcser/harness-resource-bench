@@ -27,9 +27,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \\
     && rm -rf /var/lib/apt/lists/*
 """
 # Install size is what the install adds to these directories.
-INSTALL_DIRS = ("/root", "/usr/local", "/opt")
-# Short-tier recipes also install system dependencies, such as Node.js.
-PARTIAL_INSTALL_DIRS = ("/root", "/usr", "/opt", "/etc", "/var/lib/dpkg")
+INSTALL_DIRS = ("/root", "/usr", "/opt", "/etc", "/var/lib/dpkg")
 AGENT_DOCKERFILE = """\
 FROM {base}
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
@@ -192,11 +190,7 @@ def discard(before):
 
 def build_all(targets, cache, local):
     base_id = build(BASE, BASE_DOCKERFILE)
-    dirs = {"full": INSTALL_DIRS, "partial": PARTIAL_INSTALL_DIRS}
-    base_bytes = {
-        tier: installed_bytes(base_id, dirs[tier])
-        for tier in {AGENTS[agent].tier for agent, _ in targets}
-    }
+    base_bytes = installed_bytes(base_id, INSTALL_DIRS)
     records = []
     for agent, version in targets:
         spec = AGENTS[agent]
@@ -219,9 +213,8 @@ def build_all(targets, cache, local):
             "version": version,
             "measured_version": reported,
             "executable_sha256": run(built_id, "sha256sum", path).split()[0],
-            "install_bytes": installed_bytes(built_id, dirs[spec.tier])
-            - base_bytes[spec.tier],
-            "install_dirs": dirs[spec.tier],
+            "install_bytes": installed_bytes(built_id, INSTALL_DIRS) - base_bytes,
+            "install_dirs": INSTALL_DIRS,
             "image_id": built_id,
             "install_command": install,
             "installer_sha256": None if binary else cache.installer_sha256(agent),

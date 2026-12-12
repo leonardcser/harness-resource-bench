@@ -1,8 +1,8 @@
 # Benchmark
 
-Each recipe sets a measurement tier. The full tier (smelt, pi, omp, codex,
-Claude Code, opencode and fx) measures a scripted coding workload. The partial
-tier measures launch and install costs without running the coding workload.
+The quick profile measures startup and install costs for every harness.
+The full profile measures only scripted coding workloads for recipes with
+full support (smelt, pi, omp, codex, Claude Code, opencode and fx).
 
 ## How it works
 
@@ -32,26 +32,23 @@ from real sessions. To see it: `uv run bench.py transcript > transcript.json`.
 | Name            | Case id        | What it measures                                                                         |
 | --------------- | -------------- | ---------------------------------------------------------------------------------------- |
 | Startup         | `startup`      | Time from exec until a typed key shows in the TUI, at the first and a warm launch        |
-| Headless start  | `task`         | Time from exec until the first request with the task, headless, with flags               |
+| Headless start  | `start-memory`, `start-warm` | Time from exec until the first request, cold and warm file cache          |
 | Memory at start | `start-memory` | Memory (PSS) once the agent settles after its first request, headless, cold file cache   |
-| Install size    | -              | Bytes that the install adds under `/root`, `/usr/local` and `/opt`                       |
+| Install size    | -              | Bytes added under `/root`, `/usr`, `/opt`, `/etc` and `/var/lib/dpkg`                   |
 | Coding task     | `task`         | CPU and memory of a task with 24 tool calls, headless at 60 tokens/s, TUI at 30 to 1,000 |
 | Long session    | `long-session` | Memory, CPU per turn and session data over 64 turns                                      |
 | New sessions    | `new-sessions` | Memory over 16 sessions in one process                                                   |
 | Idle            | `idle`         | CPU and memory over 5 minutes without input, after a task                                |
 | Quit            | -              | Time to quit the TUI at the end of `startup`, `task` and `long-session`                  |
 
-**Full:** Cases reuse a HOME from a first TUI launch. Coding TUI cases also
-measure the terminal's CPU time. Startup and memory at start run 10 times;
-other cases run 3 times.
+**Quick:** Each harness gets 10 cold and warm headless pairs, with fresh
+configured homes and the same short prompt. The cold launch primes the file
+cache for the warm launch. The mock holds the first request for the memory
+sample. Where a TUI is available, 10 startup cases also time first launch,
+later launch and quit. A failed measurement does not invalidate other checks.
 
-**Partial:** The `startup` case records first launch, later launch, and time
-from `/quit` until exit when the recipe specifies a TUI command. The
-`start-memory` case records both headless time to first request and memory at
-start with a cold file cache. The mock holds back the reply, so no tool calls
-run. Both cases repeat 10 times. Install size includes disk used by system
-dependencies under `/root`, `/usr`, `/opt`, `/etc`, and `/var/lib/dpkg`.
-The results show first-launch writes separately when measured.
+**Full:** Workload cases reuse a HOME from a first TUI launch and repeat 3
+times. Coding TUI cases also measure the terminal's CPU time.
 
 Results show the median and range. HOME is on disk in `/var/tmp`.
 
@@ -66,34 +63,31 @@ Published runs come from [the benchmark VM](docs/vm.md). Elsewhere, use an idle
 machine.
 
 ```sh
-uv run bench.py run               # seven full harnesses, about 8.5 hours
-uv run bench.py run --partial     # partial harnesses only
-uv run bench.py run omp           # one harness at its configured tier
-uv run bench.py check --partial   # setup checks for the partial harnesses
+uv run bench.py run          # quick, all harnesses
+uv run bench.py run --full   # manual workload, seven harnesses
+uv run bench.py run omp      # quick, one harness
+uv run bench.py check --full omp  # check one workload recipe
 ```
 
-`run` and `check` select full harnesses by default. `--partial` selects
-partial harnesses instead; it cannot be combined with names or `--recipe`.
-Naming a harness uses its recipe's configured tier.
+`run` and `check` select quick by default. `--full` requires recipes with
+full support. Agent names restrict either profile.
 
 `run` does three steps:
 
 1. **Build:** it builds one image per agent, at the version of its recipe, with
    the official installer frozen in `installers/`.
-2. **Check:** it runs a small setup check for the selected tier (`smoke/`). For
-   the full tier this exercises every tool kind and stops the run if a check
-   fails. Partial runs record setup failures but still attempt the measurements.
+2. **Check:** it runs a small setup check for the selected profile (`smoke/`).
+   For full runs this exercises every tool kind and stops the run if a check
+   fails. Quick runs record setup failures but still attempt the measurements.
 3. **Measure:** it runs all cases, then replays the terminal logs.
 
 Good to know:
 
-- **Output:** `results/DATE` for both tiers, `results/DATE-TIER` for a single
-  tier, or `results/DATE-AGENTS` for some agents. `check` writes to
-  `results/check`, in place of the previous check.
-- **One session:** a run has no resume, so all its cases come from one session.
-  A measured case that fails stops a Full run. Partial runs finish the plan and
-  report failed cases without including them in the metric summaries. The
-  standalone setup check runs all its cases, then names the failed ones.
+- **Output:** `results/DATE-quick` or `results/DATE-full`, with names appended
+  for a subset. `check` replaces `results/check`.
+- **One session:** a run has no resume. A failed workload stops a full run.
+  Quick skips further repeats of a failed measurement and continues with
+  independent measurements. Only complete sets of repeats count.
 - **Code:** if `bench/` has no changes, `run` records the commit. Only such a
   run can be published.
 - **Installers:** `installers/` holds each agent's official installer, frozen at
@@ -139,7 +133,7 @@ On a fresh Ubuntu VM with 6 CPUs or more:
 ```sh
 git checkout COMMIT       # the "commit" in results/ID/manifest.json
 cd bench && ./setup.sh    # once; then log out and in again
-uv run bench.py run       # use --partial or explicit names to match the run
+uv run bench.py run       # use --full or explicit names to match the run
 ```
 
 The commit holds the code, versions and installers of run ID. Your machine gives

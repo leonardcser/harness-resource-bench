@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Resource benchmark of coding agents. Run containers only on the measurement host.
 
-bench.py run [--partial | AGENT ...] [--recipe PATH] [--local-binary AGENT=PATH]
-bench.py check [--partial | AGENT ...] [--recipe PATH] [--local-binary AGENT=PATH]
+bench.py run [--full] [AGENT ...] [--recipe PATH] [--local-binary AGENT=PATH]
+bench.py check [--full] [AGENT ...] [--recipe PATH] [--local-binary AGENT=PATH]
 bench.py transcript > transcript.json
 
 README.md explains the commands.
@@ -41,17 +41,11 @@ def commit():
     return subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
 
 
-def folder(selected):
-    """A new folder for a run: `results/DATE`, or `results/DATE-AGENTS` for some
-    agents."""
-    name = time.strftime("%Y-%m-%d")
-    tiers = {AGENTS[agent].tier for agent in selected}
-    if len(tiers) == 1 and set(selected) == {
-        name for name, agent in AGENTS.items() if agent.tier in tiers
-    }:
-        name += f"-{next(iter(tiers))}"
-    elif len(selected) != len(AGENTS):
-        name += "-" + "-".join(selected)
+def folder(profile, subset):
+    """A new folder for the profile, with the agent names for a subset."""
+    name = time.strftime("%Y-%m-%d") + "-" + profile
+    if subset:
+        name += "-" + "-".join(subset)
     out, number = RESULTS / name, 2
     while out.exists():
         out, number = RESULTS / f"{name}-{number}", number + 1
@@ -70,16 +64,18 @@ def build(selected, local, fetch):
     return {"base_image_id": base_id, "agents": {r["agent"]: r for r in records}}
 
 
-def run(out, selected, images, smoke, commit, allow_unmeasured=False):
-    """Every case of the plan, one at a time, into `out`, which holds no run. A run
-    is one session. Full measurements stop at the first failed case. Partial
-    measurements finish the plan so an unavailable metric cannot hide the
-    other results. `commit` is from `commit()`."""
-    cases = plan(selected, smoke)
+def eligible_agents(full):
+    return [name for name, spec in AGENTS.items() if not full or spec.tier == "full"]
+
+
+def run(out, selected, images, smoke, commit, full=False, allow_unmeasured=False):
+    """Measure one profile in one session. Only full runs require every case."""
+    cases = plan(selected, smoke, full=full)
     config = {
         "smoke": smoke,
+        "profile": "full" if full else "quick",
+        "subset": set(selected) != set(eligible_agents(full)),
         "versions": {agent: AGENTS[agent].version for agent in selected},
-        "tiers": {agent: AGENTS[agent].tier for agent in selected},
         "images": images,
         "seed": SEED,
         "cpus": host.AGENT_CPUS,
@@ -99,12 +95,23 @@ def run(out, selected, images, smoke, commit, allow_unmeasured=False):
     shutil.copyfile(PROFILE_PATH, out / "profile.json")
     host.stay_on_harness_core()
     failed = []
-    full = [agent for agent in selected if AGENTS[agent].tier == "full"]
-    for case in ([] if smoke else warmups(full)) + cases:
-        print(f"START {case['id']}", flush=True)
-        image_id = images["agents"][case["agent"]]["image_id"]
+    practice = warmups(selected) if full and not smoke else []
+    unavailable = set()
+    for case in practice + cases:
+        agent, question = case["agent"], case["question"]
         path = out / "cases" / case["id"]
-        result = execute(case, path, image_id, smoke)
+        if (agent, question) in unavailable:
+            # A partial sample cannot give a median. Don't repeat failed probes.
+            result = {"status": "skipped", "error": "Earlier launch failed"}
+            path.mkdir(parents=True)
+            save(path / "result.json", result)
+        else:
+            print(f"START {case['id']}", flush=True)
+            result = execute(case, path, images["agents"][agent]["image_id"], smoke)
+            if not full and result["status"] != "ok":
+                unavailable.add((agent, question))
+                if question == "start-memory":
+                    unavailable.add((agent, "start-warm"))
         print(
             f"{result['status'].upper()} {case['id']} {result.get('error', '')}",
             flush=True,
@@ -116,7 +123,8 @@ def run(out, selected, images, smoke, commit, allow_unmeasured=False):
             failed.append(case["id"])
     if failed and smoke and (full or not allow_unmeasured):
         raise RuntimeError(f"Setup check failed: {', '.join(failed)}")
-    if not replay(out) and not failed:
+    complete = replay(out) if full else report(out)
+    if not complete and not failed:
         raise RuntimeError("Validation failed; inspect summary.json")
     print(f"DONE {out} ({len(failed)} failed)", flush=True)
 
@@ -135,12 +143,12 @@ def main(argv=None):
             "agents",
             nargs="*",
             metavar="AGENT",
-            help="measure named agents at their configured tiers",
+            help="restrict the profile to named agents",
         )
         bench.add_argument(
-            "--partial",
+            "--full",
             action="store_true",
-            help="select partial agents instead of the default full agents",
+            help="run the long coding workload instead of quick launch checks",
         )
         bench.add_argument(
             "--recipe",
@@ -157,18 +165,17 @@ def main(argv=None):
     if args.command == "transcript":
         print(json.dumps(work()))
         return
-    if args.partial and (args.agents or args.recipe):
-        parser.error("--partial cannot be combined with agent names or --recipe")
     custom = [register(args.recipe).name] if args.recipe else []
     unknown = set(args.agents) - AGENTS.keys()
     if unknown:
         parser.error(f"unknown agents {sorted(unknown)}; known: {' '.join(AGENTS)}")
-    tier = "partial" if args.partial else "full"
-    selected = list(dict.fromkeys([*args.agents, *custom])) or [
-        name for name, agent in AGENTS.items() if agent.tier == tier
-    ]
+    eligible = eligible_agents(args.full)
+    subset = list(dict.fromkeys([*args.agents, *custom]))
+    if unsupported := set(subset) - set(eligible):
+        parser.error(f"quick only: {', '.join(sorted(unsupported))}")
+    selected = subset or eligible
     if not selected:
-        parser.error(f"no {tier} agents configured")
+        parser.error("no agents configured for this profile")
     local = None
     if args.local_binary:
         agent, _, path = args.local_binary.partition("=")
@@ -180,6 +187,7 @@ def main(argv=None):
         images = build(selected, local, fetch=args.command == "check")
         bench = {
             "selected": selected,
+            "full": args.full,
             "images": images,
             # A recipe outside the repository is not in the commit.
             "commit": commit() if args.command == "run" and not custom else None,
@@ -189,7 +197,7 @@ def main(argv=None):
             shutil.rmtree(out, ignore_errors=True)
             run(out, smoke=True, **bench)
             return
-        out = folder(selected)
+        out = folder("full" if args.full else "quick", subset)
         print(f"RUN {out}", flush=True)
         run(out / "smoke", smoke=True, allow_unmeasured=True, **bench)
         run(out, smoke=False, **bench)

@@ -57,8 +57,11 @@
   launch, which it never got. A key that the agent draws itself would pass for
   an echo.
 - `first_request_seconds`: time from exec until the mock model receives the
-  prompt. Full records it in the headless coding task. Partial records it in
-  `start-memory`, with a cold file cache. Neither times a model reply.
+  prompt. Quick pairs `start-memory` (evict clean file pages before timing)
+  with `start-warm` (reuse the cache just primed by the same agent). Each
+  gets a new container, a fresh configured HOME and the same short prompt.
+  The model never replies. PSS comes from the cold launch after CPU settles.
+  Full task timings use a different prompt and are not launch samples.
 
 **Quit**
 

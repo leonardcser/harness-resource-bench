@@ -138,9 +138,12 @@ def report(out):
     manifest = json.loads((out / "manifest.json").read_text())
     planned = manifest["config"]["plan"]
     runs, groups, remotes, canaries = [], {}, {}, []
+    incomplete = set()
     for case in planned:
+        key = tuple(case[k] for k in GROUP)
         path = out / "cases" / case["id"] / "result.json"
         if not path.exists():
+            incomplete.add(key)
             continue
         result = json.loads(path.read_text())
         runs.append(
@@ -153,8 +156,11 @@ def report(out):
         if "canary_seconds" in result:
             canaries.append(result["canary_seconds"])
         if result["status"] == "ok":
-            key = tuple(case[k] for k in GROUP)
             groups.setdefault(key, []).append(derived(result, case))
+        else:
+            incomplete.add(key)
+    for key in incomplete:
+        groups.pop(key, None)
     complete = len(runs) == len(planned) and all(r["status"] == "ok" for r in runs)
     save(
         out / "summary.json",

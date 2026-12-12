@@ -5,17 +5,8 @@ import random
 from agents import AGENTS
 from workload import SEED, transcript
 
-QUESTIONS = (
-    "startup",
-    "start-memory",
-    "task",
-    "long-session",
-    "new-sessions",
-    "idle",
-)
-# The order of the questions in a run. start-memory empties the file cache, so
-# it runs last: the next case would read its files again and pay for them.
-RUN_ORDER = (*(q for q in QUESTIONS if q != "start-memory"), "start-memory")
+QUICK = ("startup", "start-memory", "start-warm")
+RUN_ORDER = ("task", "long-session", "new-sessions", "idle")
 # A typical hosted model's streaming rate, in tokens per second.
 TUI_RATE = 60
 # Streaming rates for the coding task in the TUI, in tokens per second.
@@ -39,21 +30,35 @@ IDLE_SECONDS = 300
 IDLE_MARKS = (0, 30, 60, 120, 300)
 
 
-def plan(selected, smoke=False):
-    """Every case, short questions first. Each repeat shuffles the agents."""
+def launches(selected, smoke):
+    tui, headless = [], []
+    for repeat in range(1 if smoke else START_REPETITIONS):
+        agents = list(selected)
+        random.Random(SEED + repeat).shuffle(agents)
+        for agent in agents:
+            case = {
+                "agent": agent,
+                "repeat": repeat,
+                "rate": 0,
+                "turns": 0,
+                "calls": 0,
+                "checkpoints": [],
+            }
+            if "tui" in AGENTS[agent].commands:
+                tui.append(dict(case, question="startup", frontend="tui"))
+            # The cold launch primes the cache for the same agent's warm launch.
+            for question in ("start-memory", "start-warm"):
+                headless.append(dict(case, question=question, frontend="headless"))
+    return tui + headless
+
+
+def workload(selected, smoke):
     calls = SMOKE_CALLS if smoke else CODING_CALLS
     cases = []
-    for repeat in range(1 if smoke else START_REPETITIONS):
+    for repeat in range(1 if smoke else REPETITIONS):
         block = []
         for agent in selected:
             common = {"agent": agent, "repeat": repeat}
-            launch = dict(common, rate=0, turns=0, calls=0, checkpoints=[])
-            spec = AGENTS[agent]
-            if "tui" in spec.commands:
-                block.append(dict(launch, question="startup", frontend="tui"))
-            block.append(dict(launch, question="start-memory", frontend="headless"))
-            if spec.tier == "partial" or repeat >= REPETITIONS:
-                continue
             task = dict(common, question="task", turns=1, calls=calls, checkpoints=[1])
             block += [
                 dict(task, frontend="headless", rate=TUI_RATE),
@@ -99,6 +104,11 @@ def plan(selected, smoke=False):
             c["repeat"],
         )
     )
+    return cases
+
+
+def plan(selected, smoke=False, *, full=False):
+    cases = workload(selected, smoke) if full else launches(selected, smoke)
     for index, case in enumerate(cases):
         case["id"] = (
             f"{index:04d}-{case['agent']}-{case['question']}"

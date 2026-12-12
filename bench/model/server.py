@@ -241,7 +241,7 @@ class Model:
                             if model.first_request is None:
                                 model.first_request = time.time()
                         model.received.set()
-                        # The partial case samples memory while inference is pending.
+                        # Hold the first reply until the launch measurement ends.
                         model.ready.wait(60)
                         self.close_connection = True
                         return

@@ -11,10 +11,10 @@
 </p>
 
 Every harness uses a local mock model, at a pinned version in its own
-container. The host measures the container from outside. Claude Code, Codex,
-fx, omp, OpenCode, pi, and smelt run the full coding workload. The partial tier
-measures startup, time to the first request, memory at start, install size,
-and time to quit from the startup screen.
+container. The host measures the container from outside. The quick run measures
+install size, cold and warm headless startup, memory at start, and TUI startup
+and quit for every harness with a TUI. The independent full run measures coding
+workloads for Claude Code, Codex, fx, omp, OpenCode, pi and smelt.
 
 | Measure      | Question                                       |
 | ------------ | ---------------------------------------------- |
@@ -30,9 +30,9 @@ On a fresh Ubuntu VM with 6 CPUs or more:
 
 ```sh
 cd bench && ./setup.sh           # once; then log out and in again
-uv run bench.py run               # full harnesses only
-uv run bench.py run --partial     # partial harnesses only
-uv run bench.py run omp           # one harness, at its configured tier
+uv run bench.py run               # quick checks for all harnesses
+uv run bench.py run --full        # long workload for seven harnesses
+uv run bench.py run omp           # quick checks for one harness
 ```
 
 ## Docs

@@ -1,3 +1,4 @@
+import json
 import unittest
 from contextlib import nullcontext, redirect_stderr
 from io import StringIO
@@ -16,11 +17,10 @@ class StopBeforeBuild(Exception):
 class SelectionTest(unittest.TestCase):
     def test_run_and_check_select_the_requested_harnesses(self):
         full = [name for name, agent in AGENTS.items() if agent.tier == "full"]
-        partial = [name for name, agent in AGENTS.items() if agent.tier == "partial"]
         for command in ("run", "check"):
             for flags, expected in (
-                ([], full),
-                (["--partial"], partial),
+                ([], list(AGENTS)),
+                (["--full"], full),
                 (["qwen-code"], ["qwen-code"]),
             ):
                 with (
@@ -33,8 +33,8 @@ class SelectionTest(unittest.TestCase):
                     bench.main([command, *flags])
                 build.assert_called_once_with(expected, None, fetch=command == "check")
 
-    def test_partial_rejects_explicit_selection_before_touching_host(self):
-        for selection in (["qwen-code"], ["--recipe", "missing.toml"]):
+    def test_full_rejects_unsupported_agents_before_touching_host(self):
+        for selection in (["qwen-code"], ["omp", "qwen-code"]):
             errors = StringIO()
             with (
                 self.subTest(selection=selection),
@@ -42,16 +42,50 @@ class SelectionTest(unittest.TestCase):
                 redirect_stderr(errors),
                 self.assertRaises(SystemExit) as error,
             ):
-                bench.main(["run", "--partial", *selection])
+                bench.main(["run", "--full", *selection])
             self.assertEqual(error.exception.code, 2)
-            self.assertIn("--partial cannot be combined", errors.getvalue())
+            self.assertIn("quick only", errors.getvalue())
             check.assert_not_called()
 
 
 class RunFailureTest(unittest.TestCase):
-    def test_only_partial_measurements_continue_after_a_failed_case(self):
-        for agent, continues in (("qwen-code", True), ("omp", False)):
-            cases = [{"id": name, "agent": agent} for name in ("first", "next")]
+    def test_failed_cold_launch_leaves_warm_unmeasured(self):
+        agent = "omp"
+        images = {"agents": {agent: {"image_id": "image"}}}
+
+        def launch(case, path, *_):
+            path.mkdir(parents=True)
+            if case["question"] == "startup":
+                result = {"status": "ok", "checkpoints": [], "first_launch_dirs": {}}
+            else:
+                result = {"status": "failed"}
+            bench.save(path / "result.json", result)
+            return result
+
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(bench.host, "machine", return_value={}),
+            patch.object(bench.host, "stay_on_harness_core"),
+            patch.object(bench, "terminal_settings", return_value={}),
+            patch.object(bench, "execute", side_effect=launch),
+        ):
+            out = Path(tmp) / "run"
+            with self.assertRaisesRegex(RuntimeError, "Setup check failed"):
+                bench.run(out, [agent], images, smoke=True, commit=None)
+            summary = json.loads((out / "summary.json").read_text())
+            self.assertEqual(
+                [r["status"] for r in summary["runs"]], ["ok", "failed", "skipped"]
+            )
+            self.assertEqual([g["question"] for g in summary["groups"]], ["startup"])
+            self.assertEqual(summary["finished"], summary["planned"])
+
+    def test_only_quick_measurements_continue_after_a_failed_case(self):
+        agent = "omp"
+        for continues in (True, False):
+            cases = [
+                {"id": name, "agent": agent, "question": name}
+                for name in ("first", "next")
+            ]
             images = {"agents": {agent: {"image_id": "image"}}}
             with (
                 self.subTest(agent=agent),
@@ -74,5 +108,7 @@ class RunFailureTest(unittest.TestCase):
                     bench.run(out, [agent], images, smoke=False, commit=None)
                 else:
                     with self.assertRaisesRegex(RuntimeError, "Invalid sample"):
-                        bench.run(out, [agent], images, smoke=False, commit=None)
+                        bench.run(
+                            out, [agent], images, smoke=False, commit=None, full=True
+                        )
                 self.assertEqual(execute.call_count, 2 if continues else 1)

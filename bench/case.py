@@ -26,6 +26,7 @@ from measure import (
     write_samples,
 )
 from model import Model
+from plan import QUICK
 from terminal import FIRST_PROBE, PROBE, Terminal
 from workload import PROBE_PROMPT, PROMPT, digest, files, marker, steps
 
@@ -109,9 +110,11 @@ def entry(question, frontend, args, server=False):
             return ["python3", "/tmp/warm.py", *args], ("launch.py", "warm.py")
         return launched(args)
     mark_exec = 'printf "\\033]777;BENCH_EXEC=%s\\a" "$EPOCHREALTIME"; '
-    if question == "start-memory":
-        command = "python3 /tmp/evict.py || exit; " + mark_exec + 'exec "$@" </dev/null'
-        return ["bash", "-c", command, "cold", *args], ("evict.py",)
+    if question in ("start-memory", "start-warm"):
+        cold = question == "start-memory"
+        evict = "python3 /tmp/evict.py || exit; " if cold else ""
+        command = evict + mark_exec + 'exec "$@" </dev/null'
+        return ["bash", "-c", command, question, *args], ("evict.py",) if cold else ()
     if frontend == "headless":
         # The shell keeps the cgroup alive after the agent exits and reports its status.
         # It marks the wall clock just before it starts the agent, with a builtin, so
@@ -137,8 +140,7 @@ def launch_once(root, image_id, env, agent, model, log, first_probe, probe):
         terminal = Terminal(container, log)
         try:
             readiness = terminal.input_ready(token=first_probe)
-            if agent.tier == "partial":
-                log.with_name("first-launch-screen.txt").write_text(terminal.screen(0))
+            log.with_name("first-launch-screen.txt").write_text(terminal.screen(0))
             terminal.erase(first_probe)
             terminal.settle()
             # Only the next launch types this key. If the agent draws it on its
@@ -246,12 +248,12 @@ def execute(case, folder, image_id, smoke=False):
     folder.mkdir(parents=True, exist_ok=True)
     question = case["question"]
     agent = AGENTS[case["agent"]]
-    partial = agent.tier == "partial"
+    quick = question in QUICK
     probe = agent.startup_key or PROBE
     first_probe = agent.first_startup_key or FIRST_PROBE
     if probe == first_probe:
         raise ValueError("startup_key must differ from the first-launch probe")
-    model = Model(agent, case["rate"], case["calls"], probe=partial)
+    model = Model(agent, case["rate"], case["calls"], probe=quick)
     model.ready.clear()
     sampler = connections = None
     result = {
@@ -280,7 +282,7 @@ def execute(case, folder, image_id, smoke=False):
             model.workspace = root / "workspace"
             env = agent.configure(home, f"http://127.0.0.1:{model.port}")
             log = folder / "first-launch.log"
-            if "tui" in agent.commands and (not partial or question == "startup"):
+            if "tui" in agent.commands and (not quick or question == "startup"):
                 result.update(
                     launch_once(
                         root, image_id, env, agent, model, log, first_probe, probe
@@ -290,7 +292,7 @@ def execute(case, folder, image_id, smoke=False):
             prompt = (
                 []
                 if question == "startup"
-                else [PROBE_PROMPT if partial else PROMPT.format(turn=0)]
+                else [PROBE_PROMPT if quick else PROMPT.format(turn=0)]
             )
             args = agent.command(case["frontend"], prompt)
             container = create(
@@ -329,7 +331,7 @@ def execute(case, folder, image_id, smoke=False):
                 settle(cgroup_for(pid))
                 terminal.erase(probe)
                 result["quit_seconds"] = quit_seconds(terminal, container, pid, agent)
-                if partial and (model.error or model.events):
+                if quick and (model.error or model.events):
                     raise RuntimeError(model.error or "Startup sent a workload request")
                 result["status"] = "ok"
                 return result
@@ -345,15 +347,21 @@ def execute(case, folder, image_id, smoke=False):
             # The model holds the first request while the agent finishes its
             # startup, so that startup work stays out of every measurement.
             result["settle_seconds"] = settle(cgroup_for(pid))
-            if question == "start-memory":
-                # The agent waits for its first reply; the model never sends it.
-                if partial:
-                    if terminal.exec_time is None or model.first_request is None:
-                        raise RuntimeError("Missing headless request timing")
-                    result["first_request_seconds"] = (
-                        model.first_request - terminal.exec_time
-                    )
-                result.update(pss(cgroup_for(pid)), status="ok")
+            if quick:
+                if model.error or model.events:
+                    raise RuntimeError(model.error or "Unexpected workload request")
+                if (
+                    terminal.exec_time is None
+                    or model.first_request is None
+                    or model.first_request <= terminal.exec_time
+                ):
+                    raise RuntimeError("Invalid headless request timing")
+                result["first_request_seconds"] = (
+                    model.first_request - terminal.exec_time
+                )
+                if question == "start-memory":
+                    result.update(pss(cgroup_for(pid)))
+                result["status"] = "ok"
                 return result
             sampler = Sampler(cgroup_for(pid))
             sampler.samples.append(sampler.sample())
