@@ -87,9 +87,6 @@ class Agent:
     server: bool = False
     tier: str = "full"
     stdin: bool = False  # Headless prompt is read from stdin rather than argv.
-    # Override a probe key if the TUI already draws it in its banner.
-    startup_key: str | None = None
-    first_startup_key: str | None = None
     placeholders: dict = field(default_factory=dict)
     checkpoint_results: Callable | None = None
 

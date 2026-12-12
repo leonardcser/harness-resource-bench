@@ -127,7 +127,7 @@ def entry(question, frontend, args, server=False):
     return args, ()
 
 
-def launch_once(root, image_id, env, agent, model, log, first_probe, probe):
+def launch_once(root, image_id, env, agent, model, log):
     """Launch the agent in its TUI for the first time, wait until it is done
     with its setup, and quit, as on an earlier day. Its files stay in the HOME
     and workspace in `root`, and the page cache keeps what it read. Return its
@@ -139,14 +139,11 @@ def launch_once(root, image_id, env, agent, model, log, first_probe, probe):
     try:
         terminal = Terminal(container, log)
         try:
-            readiness = terminal.input_ready(token=first_probe)
+            readiness = terminal.input_ready(token=FIRST_PROBE)
             log.with_name("first-launch-screen.txt").write_text(terminal.screen(0))
-            terminal.erase(first_probe)
-            terminal.settle()
-            # Only the next launch types this key. If the agent draws it on its
-            # own, it could pass for the echo of the next probe.
-            if probe in terminal.text():
-                raise RuntimeError(f"Agent draws {probe} itself; see first-launch.log")
+            terminal.erase(FIRST_PROBE)
+            if PROBE in terminal.text():
+                raise RuntimeError(f"Agent draws {PROBE} itself; see first-launch.log")
             if agent.background_setup:
                 appears(home / agent.background_setup)
             files_settled(home)
@@ -249,10 +246,6 @@ def execute(case, folder, image_id, smoke=False):
     question = case["question"]
     agent = AGENTS[case["agent"]]
     quick = question in QUICK
-    probe = agent.startup_key or PROBE
-    first_probe = agent.first_startup_key or FIRST_PROBE
-    if probe == first_probe:
-        raise ValueError("startup_key must differ from the first-launch probe")
     model = Model(agent, case["rate"], case["calls"], probe=quick)
     model.ready.clear()
     sampler = connections = None
@@ -283,11 +276,7 @@ def execute(case, folder, image_id, smoke=False):
             env = agent.configure(home, f"http://127.0.0.1:{model.port}")
             log = folder / "first-launch.log"
             if "tui" in agent.commands and (not quick or question == "startup"):
-                result.update(
-                    launch_once(
-                        root, image_id, env, agent, model, log, first_probe, probe
-                    )
-                )
+                result.update(launch_once(root, image_id, env, agent, model, log))
             before = disk(home)
             prompt = (
                 []
@@ -316,12 +305,10 @@ def execute(case, folder, image_id, smoke=False):
             terminal = Terminal(container, folder / "terminal.log")
             resources.callback(terminal.close)
             if question == "startup":
-                readiness = terminal.input_ready(token=probe)
-                # Only the first launch typed this key. If the agent draws
-                # it here, it could have passed for the first probe's echo.
-                if first_probe in terminal.text():
+                readiness = terminal.input_ready(token=PROBE)
+                if FIRST_PROBE in terminal.text():
                     raise RuntimeError(
-                        f"Agent draws {first_probe} itself; see terminal.log"
+                        f"Agent draws {FIRST_PROBE} itself; see terminal.log"
                     )
                 (folder / "startup-screen.txt").write_text(readiness.pop("screen"))
                 result.update(readiness)
@@ -329,7 +316,7 @@ def execute(case, folder, image_id, smoke=False):
                 # The agent takes in all of the probe before the deletes, so
                 # that they do not come in one burst with it, like a paste.
                 settle(cgroup_for(pid))
-                terminal.erase(probe)
+                terminal.erase(PROBE)
                 result["quit_seconds"] = quit_seconds(terminal, container, pid, agent)
                 if quick and (model.error or model.events):
                     raise RuntimeError(model.error or "Startup sent a workload request")

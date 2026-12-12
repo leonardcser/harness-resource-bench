@@ -2,7 +2,6 @@ name = "mistral-vibe"
 version = "3.2.3"
 executable = "vibe"
 tier = "partial"
-first_startup_key = "Z"
 
 [install]
 command = ["apt-get update && apt-get install -y --no-install-recommends python3-venv && rm -rf /var/lib/apt/lists/*", "python3 -m venv /opt/vibe && /opt/vibe/bin/pip install --no-cache-dir mistral-vibe==${version} && ln -s /opt/vibe/bin/vibe /usr/local/bin/vibe"]

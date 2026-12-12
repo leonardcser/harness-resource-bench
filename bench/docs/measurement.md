@@ -33,8 +33,10 @@
 
 - `launch.py` writes a monotonic timestamp just before the agent's `exec`, with
   kernel echo off.
-- The probe is one key, typed at the exec. Startup is the time until the agent
-  draws it.
+- The probe is one key, typed at the exec. All agents get `Ж` at first launch
+  and `Ω` at startup. Startup is the time until the agent draws it. Confirm the
+  key on the current pane, then verify deletion. Other screen updates, such as
+  a blinking cursor, do not reset these checks.
 - The host sees the agent's tty input queue in `/proc`. It types the next key
   only when the agent took the last one without drawing it. Three keys never
   come within 10 ms, so no agent takes them for a paste. Startup resolves about
@@ -67,7 +69,8 @@
 
 - At the end of the TUI startup, task and long-session cases, the host waits
   until the agent's CPU settles. Then it types `/quit` and waits until the agent
-  has drawn it.
+  has drawn a new command on the current pane for 0.3 seconds. A space
+  between the slash prompt and `quit` is allowed. Existing hints do not count.
 - `quit_seconds`: the time from Enter until the agent's main process exits, read
   from a pidfd. The agent must exit with status 0.
 - After startup, the host first deletes the probe and waits until the screen no

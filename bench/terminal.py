@@ -16,9 +16,10 @@ import time
 from pathlib import Path
 
 COLUMNS, ROWS = 120, 40
-# The key of the startup probe, which no agent draws. A first launch types
-# another, so that a draft that the agent keeps cannot pass for the next probe.
-PROBE, FIRST_PROBE = "Q", "V"
+# Distinct, single-column keys unlikely to appear in banners. Each launch
+# checks that the other key never appeared without being typed.
+PROBE, FIRST_PROBE = "Ω", "Ж"
+QUIT = re.compile(r"/[ \t]*quit\b")
 # After the agent takes a key without drawing it, the probe types the next one
 # QUICK later, then waits PAUSE. Two short gaps never follow each other, so
 # three keys never come within PAUSE, and no paste detector sees a paste
@@ -274,8 +275,10 @@ class Terminal:
         # the case leaves it out. Some agents print their transcript on exit.
         self.log = Path(self.logs[0].name).with_name("quit.log").open("wb")
         self.logs.append(self.log)
-        self.command(f"send-keys -t {self.target} -l /quit")
-        self.settle(quiet=0.3)
+        # Some editors render the slash as a separate command prompt.
+        before = len(QUIT.findall(self.screen(0)))
+        self.type("/quit")
+        self.wait_drawn(QUIT, previous=before, quiet=0.3)
         process = os.pidfd_open(pid)
         try:
             start = time.monotonic()
@@ -299,21 +302,29 @@ class Terminal:
         self.command(f"send-keys -t {self.target} Enter")
         self.check()
 
-    def settle(self, quiet=1.0, timeout=30):
-        """Wait until the agent has drawn its screen and stopped writing."""
+    def wait_drawn(self, token, *, visible=True, previous=0, quiet=0.0, timeout=30):
+        """Follow the editor, not unrelated animations or scrollback."""
+        pattern = re.compile(token)
         deadline = time.monotonic() + timeout
-        received, changed = self.received, time.monotonic()
+        since = None
         while time.monotonic() < deadline:
+            self.check()
             if self.exited():
                 raise RuntimeError(
-                    "Agent exited before its first prompt; see terminal.log"
+                    "Agent exited before accepting input; see terminal.log"
                 )
-            if self.received != received:
-                received, changed = self.received, time.monotonic()
-            elif received and time.monotonic() - changed >= quiet:
-                return
+            if (len(pattern.findall(self.screen(history=0))) > previous) == visible:
+                now = time.monotonic()
+                if since is None:
+                    since = now
+                if now - since >= quiet:
+                    return
+            else:
+                since = None
             self.stop_event.wait(0.05)
-        raise TimeoutError("Agent screen did not settle; see terminal.log")
+        raise TimeoutError(
+            f"Editor did not {'show' if visible else 'clear'} {token!r}; see terminal.log"
+        )
 
     def erase(self, token, timeout=30):
         """Delete the keys that the probe typed, and wait until the screen no
@@ -323,12 +334,7 @@ class Terminal:
             self.command(f"send-keys -t {self.target} -N {count} BSpace")
             time.sleep(DELETE_GAP)
         self.typed = 0
-        self.check()
-        deadline = time.monotonic() + timeout
-        while token in self.screen(history=0):
-            if time.monotonic() > deadline:
-                raise TimeoutError("Agent editor kept the probe; see terminal.log")
-            self.stop_event.wait(0.1)
+        self.wait_drawn(token, visible=False, quiet=0.3, timeout=timeout)
 
     def tty(self):
         """The agent's tty, opened from the host, or None until it runs."""
@@ -359,6 +365,9 @@ class Terminal:
                         "Agent exited before accepting input; see terminal.log"
                     )
                 if self.watches[token] is not None:
+                    if not keys or self.watches[token] < keys[0]:
+                        raise RuntimeError("Agent drew the probe before input")
+                    self.wait_drawn(token, timeout=max(0, deadline - time.monotonic()))
                     return {
                         "input_ready_seconds": self.watches[token] - self.launch_time,
                         "launch_time": self.launch_time,
