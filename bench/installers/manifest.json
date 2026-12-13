@@ -146,6 +146,34 @@
     "antigravity-cli": {
       "version": "1.5.29",
       "files": {}
+    },
+    "aider": {
+      "version": "0.86.2",
+      "files": {}
+    },
+    "continue-cli": {
+      "version": "1.5.47",
+      "files": {}
+    },
+    "copilot-cli": {
+      "version": "1.0.125",
+      "files": {}
+    },
+    "cursor-agent-local": {
+      "version": "2026.12.10-bbb5732",
+      "files": {}
+    },
+    "grok-build": {
+      "version": "1.0.112",
+      "files": {}
+    },
+    "mini-swe-agent": {
+      "version": "2.4.6",
+      "files": {}
+    },
+    "openhands": {
+      "version": "1.16.0",
+      "files": {}
     }
   }
 }
