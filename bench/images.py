@@ -202,8 +202,11 @@ def build_all(targets, cache, local):
         )
         dockerfile = AGENT_DOCKERFILE.format(base=BASE, install=install)
         built_id = build(image(agent, version), dockerfile, binary)
-        reported = run(built_id, spec.executable, "--version")
-        if not re.search(rf"(?<![\d.]){re.escape(version)}(?![\d.])", reported):
+        flag = spec.install.get("version_flag", "--version")
+        reported = run(built_id, spec.executable, flag)
+        if flag == "--help":
+            reported = reported.partition("\n")[0]
+        if not re.search(rf"(?<![\d.]){re.escape(version)}(?!\d|\.\d)", reported):
             raise RuntimeError(f"Expected {agent} {version}, got {reported}")
         path = run(
             built_id, "sh", "-c", f'readlink -f "$(command -v {spec.executable})"'

@@ -1,0 +1,29 @@
+name = "grok-build"
+version = "1.0.112"
+executable = "grok"
+tier = "partial"
+
+[install]
+command = '''
+curl -fsSL "https://x.ai/cli/grok-${version}-linux-x86_64" -o /usr/local/bin/grok && \
+echo 'ceafd11e39f97a608b7ff467bc7830a4f2102ae5ca2465445f032c12e2233145  /usr/local/bin/grok' | sha256sum -c - && \
+chmod 755 /usr/local/bin/grok
+'''
+
+[commands]
+headless = ["grok", "--always-approve", "--model", "bench", "-p"]
+tui = ["grok", "--model", "bench"]
+
+[environment]
+GROK_DISABLE_AUTOUPDATER = "1"
+
+[[files]]
+path = ".grok/config.toml"
+text = '''
+[model.bench]
+model = "mock-model"
+base_url = "${url}/v1"
+api_backend = "chat_completions"
+api_key = "${key}"
+context_window = ${context_window}
+'''

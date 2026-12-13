@@ -1,0 +1,18 @@
+name = "copilot-cli"
+version = "1.0.125"
+executable = "copilot"
+tier = "partial"
+
+[install]
+command = '''
+curl -fsSL "https://registry.npmjs.org/@github/copilot-linux-x64/-/copilot-linux-x64-${version}.tgz" | tar -xz -C /usr/local/bin --strip-components=1 package/copilot && chmod 755 /usr/local/bin/copilot
+'''
+
+[commands]
+headless = ["copilot", "--no-auto-update", "--allow-all", "-p"]
+tui = ["copilot", "--no-auto-update"]
+
+[environment]
+COPILOT_PROVIDER_BASE_URL = "${url}/v1"
+COPILOT_PROVIDER_API_KEY = "${key}"
+COPILOT_MODEL = "mock-model"
