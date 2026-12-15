@@ -22,6 +22,7 @@ class SelectionTest(unittest.TestCase):
                 ([], list(AGENTS)),
                 (["--full"], full),
                 (["qwen-code"], ["qwen-code"]),
+                (["freehand", "pi"], ["freehand", "pi"]),
             ):
                 with (
                     self.subTest(command=command, flags=flags),
@@ -49,6 +50,22 @@ class SelectionTest(unittest.TestCase):
 
 
 class RunFailureTest(unittest.TestCase):
+    def test_quick_table_shows_only_complete_measurements(self):
+        images = {name: {"install_bytes": 2**20} for name in ("a", "b")}
+        config = {"versions": {"a": "1", "b": "2"}, "images": {"agents": images}}
+        groups = [
+            {
+                "agent": name,
+                "question": "start-memory",
+                "metrics": {"first_request_seconds": {"median": 0.25, "n": count}},
+            }
+            for name, count in [("a", 10), ("b", 9)]
+        ]
+        groups.append(dict(groups[0], agent="b", question="start-warm"))
+        lines = bench.quick_table(config, groups).splitlines()
+        self.assertEqual(lines[-2].split(), ["a", "250.0", "-", "-", "-", "1.0"])
+        self.assertEqual(lines[-1].split(), ["b", "-", "-", "-", "-", "1.0"])
+
     def test_failed_cold_launch_leaves_warm_unmeasured(self):
         agent = "omp"
         images = {"agents": {agent: {"image_id": "image"}}}

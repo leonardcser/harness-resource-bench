@@ -9,7 +9,7 @@ from pathlib import Path
 from case import save
 from host import AGENT_CPUS
 from measure import SESSION_KINDS
-from plan import IDLE_MARKS
+from plan import IDLE_MARKS, START_REPETITIONS
 from terminal import REPLAYS, replay_cost
 from workload import text_bytes
 
@@ -180,6 +180,35 @@ def report(out):
         },
     )
     return complete
+
+
+def quick_table(config, groups):
+    """Compare only complete groups. A missing measurement is not zero."""
+    metrics = {(g["agent"], g["question"]): g["metrics"] for g in groups}
+    width = max(7, *map(len, config["versions"]))
+    rows = [
+        f"Quick: medians of {START_REPETITIONS} launches and install size (- = not measured)",
+        f"{'Harness':<{width}} {'Cold ms':>9} {'Warm ms':>9} {'PSS MiB':>9} {'TUI ms':>9} {'Disk MiB':>10}",
+    ]
+
+    def value(agent, question, metric, scale=1000):
+        stat = metrics.get((agent, question), {}).get(metric)
+        if not stat or stat["n"] != START_REPETITIONS:
+            return "-"
+        return f"{stat['median'] * scale:.1f}"
+
+    for agent in config["versions"]:
+        cold = value(agent, "start-memory", "first_request_seconds")
+        warm = (
+            value(agent, "start-warm", "first_request_seconds") if cold != "-" else "-"
+        )
+        memory = value(agent, "start-memory", "pss_bytes", 1 / 2**20)
+        tui = value(agent, "startup", "input_ready_seconds")
+        size = config["images"]["agents"][agent]["install_bytes"] / 2**20
+        rows.append(
+            f"{agent:<{width}} {cold:>9} {warm:>9} {memory:>9} {tui:>9} {size:>10.1f}"
+        )
+    return "\n".join(rows)
 
 
 def replay(out):

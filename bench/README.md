@@ -4,6 +4,23 @@ The quick profile measures startup and install costs for every harness.
 The full profile measures only scripted coding workloads for recipes with
 full support (smelt, pi, omp, codex, Claude Code, opencode and fx).
 
+## One harness or a comparison
+
+On a prepared benchmark host, put your recipes in `agents/` and use their
+names. Only those images are built. Omit the second name for a single run.
+
+```sh
+uv run bench.py check freehand pi
+uv run bench.py run freehand pi
+```
+
+`check` freezes new installers and tests setup. For publication, commit the
+recipes and frozen files before `run`. For a local comparison you can also
+use `uv run bench.py run pi --recipe /path/to/mine.toml` after checking it.
+Quick prints a comparison when it finishes. A dash means the group was
+not fully measured. See `results/ID/summary.json` for ranges and sample counts.
+Selected runs, local binaries and external recipes are for local use only.
+
 ## How it works
 
 ```

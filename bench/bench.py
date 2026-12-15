@@ -20,7 +20,7 @@ from agents import AGENTS, register
 from case import MEMORY, execute, save
 from images import InstallerCache, prepare
 from plan import plan, warmups, work
-from report import RESULTS, replay, report
+from report import RESULTS, quick_table, replay, report
 from terminal import settings as terminal_settings
 from workload import PROFILE_PATH, SEED
 
@@ -201,6 +201,10 @@ def main(argv=None):
         print(f"RUN {out}", flush=True)
         run(out / "smoke", smoke=True, allow_unmeasured=True, **bench)
         run(out, smoke=False, **bench)
+        if not args.full:
+            config = json.loads((out / "manifest.json").read_text())["config"]
+            groups = json.loads((out / "summary.json").read_text())["groups"]
+            print(quick_table(config, groups))
 
 
 if __name__ == "__main__":
