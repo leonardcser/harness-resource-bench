@@ -1,16 +1,5 @@
 name = "freehand"
-version = "0.1.5"
-executable = "freehand"
 tier = "partial"
-
-[install]
-command = '''
-apt-get update && apt-get install -y --no-install-recommends python3-venv && rm -rf /var/lib/apt/lists/* && \
-python3 -m venv /tmp/installer && /tmp/installer/bin/pip install --no-cache-dir uv==0.13.13 && \
-export UV_PYTHON_INSTALL_DIR=/opt/python && /tmp/installer/bin/uv venv --python 3.12 /opt/freehand && \
-/tmp/installer/bin/uv pip install --no-cache --python /opt/freehand/bin/python freehand-ai==${version} && \
-ln -s /opt/freehand/bin/freehand /usr/local/bin/freehand && rm -rf /tmp/installer
-'''
 
 [commands]
 headless = ["freehand", "-p"]

@@ -1,6 +1,4 @@
 name = "omp"
-version = "19.5.0"
-executable = "omp"
 side_requests = ["Ephemeral side-channel turn; reuses current conversation context."]
 
 summaries = [
@@ -11,10 +9,6 @@ summaries = [
     ["<conversation>\n", "Summarize conversation changes as a pull request"],
     ["", "Write a handoff document for another instance of yourself."],
 ]
-
-[install]
-installer = "https://omp.sh/install"
-command = "curl -fsSL ${installers}/omp.sh | sh -s -- --binary --ref v${version}"
 
 [environment]
 PI_TELEMETRY = "0"

@@ -1,11 +1,6 @@
 name = "deepagents"
-version = "0.2.20"
-executable = "deepagents-code"
 tier = "partial"
 stdin = true
-
-[install]
-command = ["apt-get update && apt-get install -y --no-install-recommends python3-venv && rm -rf /var/lib/apt/lists/*", "python3 -m venv /opt/deepagents && /opt/deepagents/bin/pip install --no-cache-dir deepagents-code==${version} && ln -s /opt/deepagents/bin/deepagents-code /usr/local/bin/deepagents-code"]
 
 [commands]
 headless = ["deepagents-code", "--model", "openai:mock-model", "--quiet"]

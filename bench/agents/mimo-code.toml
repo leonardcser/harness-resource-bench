@@ -1,10 +1,5 @@
 name = "mimo-code"
-version = "0.1.18"
-executable = "mimo"
 tier = "partial"
-
-[install]
-command = "case \"$(uname -m)\" in x86_64) platform=x64-baseline ;; aarch64) platform=arm64 ;; *) exit 1 ;; esac; \\\ncurl -fsSL https://github.com/XiaomiMiMo/MiMo-Code/releases/download/v${version}/mimocode-linux-$platform.tar.gz | \\\ntar -xzO mimo > /usr/local/bin/mimo && chmod 755 /usr/local/bin/mimo\n"
 
 [commands]
 headless = ["mimo", "run", "--model", "suite/mock-model"]

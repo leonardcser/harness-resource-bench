@@ -18,7 +18,7 @@ from pathlib import Path
 import host
 from agents import AGENTS, register
 from case import MEMORY, execute, save
-from images import InstallerCache, prepare
+from images import prepare
 from plan import plan, warmups, work
 from report import RESULTS, quick_table, replay, report
 from terminal import settings as terminal_settings
@@ -28,7 +28,8 @@ ROOT = Path(__file__).resolve().parent
 
 
 def commit():
-    """The commit of this code, if it has no changes. Else None."""
+    """The commit of this code, if it has no changes. Else None. The images
+    hold the one of harness lab, `lab_commit`."""
     git = ["git", "-C", str(ROOT)]
     status = subprocess.run(
         [*git, "status", "--porcelain", "."],
@@ -50,18 +51,6 @@ def folder(profile, subset):
     while out.exists():
         out, number = RESULTS / f"{name}-{number}", number + 1
     return out
-
-
-def build(selected, local, fetch):
-    """The images of the agents, built with the frozen installers. With
-    `fetch`, an installer of a new version is frozen first."""
-    targets = [(agent, AGENTS[agent].version) for agent in selected]
-    cache = InstallerCache(targets, fetch)
-    try:
-        base_id, records = prepare(targets, cache, local)
-    finally:
-        cache.close()
-    return {"base_image_id": base_id, "agents": {r["agent"]: r for r in records}}
 
 
 def eligible_agents(full):
@@ -86,7 +75,7 @@ def run(
         "smoke": smoke,
         "profile": "full" if full else "quick",
         "subset": set(selected) != set(eligible_agents(full)),
-        "versions": {agent: AGENTS[agent].version for agent in selected},
+        "versions": {agent: images["agents"][agent]["version"] for agent in selected},
         "images": images,
         "seed": SEED,
         "cpus": host.AGENT_CPUS,
@@ -178,6 +167,13 @@ def main(argv=None):
         print(json.dumps(work()))
         return
     custom = [register(args.recipe).name] if args.recipe else []
+    # Where the install of a harness is, if not in harness lab.
+    folders = {}
+    if custom and (Path(args.recipe).parent / "install.toml").exists():
+        source = Path(args.recipe).resolve().parent
+        if source.name != custom[0]:
+            parser.error(f"rename the folder {source} to {custom[0]}, as the recipe")
+        folders[custom[0]] = source
     unknown = set(args.agents) - AGENTS.keys()
     if unknown:
         parser.error(f"unknown agents {sorted(unknown)}; known: {' '.join(AGENTS)}")
@@ -196,13 +192,14 @@ def main(argv=None):
         local = (agent, Path(path).resolve())
     host.check()
     with host.exclusive():
-        images = build(selected, local, fetch=args.command == "check")
+        images = prepare([folders.get(name, name) for name in selected], local)
+        # A recipe outside the repository is not in the commit.
+        publishable = args.command == "run" and not custom and images["lab_commit"]
         bench = {
             "selected": selected,
             "full": args.full,
             "images": images,
-            # A recipe outside the repository is not in the commit.
-            "commit": commit() if args.command == "run" and not custom else None,
+            "commit": commit() if publishable else None,
         }
         if args.command == "check":
             out = RESULTS / "check"
@@ -211,6 +208,8 @@ def main(argv=None):
             return
         out = folder("full" if args.full else "quick", subset)
         print(f"RUN {out}", flush=True)
+        if not bench["commit"]:
+            print("No clean commit here and in harness lab: a local run", flush=True)
         failed = run(out / "smoke", smoke=True, allow_unmeasured=True, **bench)
         # A TUI that did not send the check's prompt has no startup time: its
         # probe can show on a login or setup screen. Other checks stand alone.

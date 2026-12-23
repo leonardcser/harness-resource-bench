@@ -1,22 +1,9 @@
 name = "pi"
-version = "1.9.1"
-executable = "pi"
 
 summaries = [
     ["<conversation>\n", "Keep each section concise."],
     ["# Conversation\n", "Create a concise checkpoint of the user's request"],
 ]
-
-[install]
-installer = "https://pi.dev/install.sh"
-node = true
-command = "curl -fsSL ${installers}/pi.sh | PI_INSTALLER_API_BASE=${installers}/pi sh"
-
-# The release metadata that the installer reads, under ${installers}/pi.
-[install.files]
-"pi/latest" = "https://pi.dev/api/installer/releases/${version}"
-"pi/${version}/package.json" = "https://pi.dev/api/installer/releases/${version}/package.json"
-"pi/${version}/package-lock.json" = "https://pi.dev/api/installer/releases/${version}/package-lock.json"
 
 [environment]
 PI_SKIP_VERSION_CHECK = "1"

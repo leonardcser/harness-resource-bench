@@ -1,8 +1,8 @@
 # Fairness
 
-- **Install:** each agent's official installer, frozen in `installers/`. An
-  agent that needs Node gets the same official Node release (`NODE_VERSION` in
-  `images.py`), which counts as part of its install.
+- **Install:** each agent's official installer, frozen in harness lab. An agent
+  that needs Node gets the same official Node release (`NODE_VERSION` in
+  `campaign/images.py` there), which counts as part of its install.
 - **Limits:** per container, 4 CPUs (two physical cores), 4 GiB of memory, no
   swap and 512 processes. No agent peaks above 1 GiB.
 - **State:** dummy credentials and no personal state. The first launch starts

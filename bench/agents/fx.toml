@@ -1,6 +1,4 @@
 name = "fx"
-version = "0.0.20"
-executable = "fx"
 
 # fx asks for its notes under exact turn headings, and asks again if one is
 # missing. The model's summary has a heading for each turn that it names.
@@ -9,10 +7,6 @@ summaries = [
     ["", "Your notes on the turns above left some out."],
     ["", "Your notes left out the summary of the earlier"],
 ]
-
-[install]
-installer = "https://fx.sh/setup.sh"
-command = "curl -fsSL ${installers}/fx.sh | bash -s -- v${version}"
 
 # fx accepts plain HTTP only on loopback.
 [[files]]

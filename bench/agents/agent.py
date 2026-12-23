@@ -1,11 +1,10 @@
 """An agent, loaded from its recipe: a TOML file, with a Python file of the
 same name beside it for what a template cannot say. `omp.toml` and
-`opencode.toml` show every field.
+`opencode.toml` show every field. Harness lab installs the agent of that name.
 
 Strings hold `${name}` placeholders. A string that is only a placeholder keeps
 its type. The names that each part takes:
 
-- `install`: `installers` (the installer cache), `version`
 - `files` and `environment`: `url` (the mock model), `context_window`,
   `max_tokens`, `key`, `key_hint`
 - `tools`: the step's `kind`, `path`, `old`, `new`, `output`, `command`,
@@ -73,9 +72,6 @@ def names(value):
 @dataclass(frozen=True)
 class Agent:
     name: str
-    version: str
-    executable: str
-    install: dict  # `installer`, `command`, `node` and more `files`.
     commands: dict  # `headless`, `tui` and `tui_prompt`: the start of the command.
     tools: dict = field(default_factory=dict)
     files: list = field(default_factory=list)
@@ -113,7 +109,6 @@ class Agent:
         ):
             raise ValueError(f"{path}: missing commands or tools for {agent.tier} tier")
         allowed = {
-            "install": (agent.install, {"installers", "version"}),
             "files": (agent.files, CONFIG_VALUES),
             "environment": (agent.environment, CONFIG_VALUES),
             "commands": (agent.commands, set()),
@@ -125,27 +120,6 @@ class Agent:
                     f"{path}: unknown placeholders in {section}: {unknown}"
                 )
         return agent
-
-    def install_command(self, installers):
-        """The command that installs the agent, from the cache at `installers`."""
-        values = {"installers": installers, "version": self.version}
-        command = self.install["command"]
-        if isinstance(command, list):
-            command = " && ".join(command)
-        return render(command, values.__getitem__)
-
-    def installer_files(self):
-        """The files that the installer cache freezes, as name: url."""
-        version = {"version": self.version}.__getitem__
-        files = self.install.get("files", {})
-        script = (
-            {self.name + ".sh": self.install["installer"]}
-            if "installer" in self.install
-            else {}
-        )
-        return script | {
-            render(name, version): render(url, version) for name, url in files.items()
-        }
 
     def configure(self, home, url):
         """Write the config under `home`. Return the extra environment."""

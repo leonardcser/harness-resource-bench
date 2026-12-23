@@ -1,11 +1,5 @@
 name = "kilocode"
-version = "7.8.40"
-executable = "kilo"
 tier = "partial"
-
-[install]
-node = true
-command = "npm install --no-audit --no-fund -g @kilocode/cli@${version} && npm cache clean --force"
 
 [commands]
 headless = ["kilo", "run", "--model", "suite/mock-model"]

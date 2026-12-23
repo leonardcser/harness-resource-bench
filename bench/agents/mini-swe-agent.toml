@@ -1,15 +1,8 @@
 name = "mini-swe-agent"
-version = "2.4.6"
-executable = "mini"
 tier = "partial"
 submit = "Escape Enter"
 # It has no command that quits at the prompt.
 quit = ""
-
-[install]
-# mini reports its version in the help banner.
-version_flag = "--help"
-command = ["apt-get update && apt-get install -y --no-install-recommends python3-venv && rm -rf /var/lib/apt/lists/*", "python3 -m venv /opt/mini && /opt/mini/bin/pip install --no-cache-dir mini-swe-agent==${version} && ln -s /opt/mini/bin/mini /usr/local/bin/mini"]
 
 [commands]
 headless = ["mini", "-m", "openai/mock-model", "--exit-immediately", "-y", "-t"]

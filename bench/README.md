@@ -6,17 +6,18 @@ full support (smelt, pi, omp, codex, Claude Code, opencode and fx).
 
 ## One harness or a comparison
 
-On a prepared benchmark host, put your recipes in `agents/` and use their
-names. Only those images are built. Omit the second name for a single run.
+On a prepared benchmark host, use the names of the recipes in `agents/`. Only
+those images are built. Omit the second name for a single run.
 
 ```sh
 uv run bench.py check freehand pi
 uv run bench.py run freehand pi
 ```
 
-`check` freezes new installers and tests setup. For publication, commit the
-recipes and frozen files before `run`. For a local comparison you can also
-use `uv run bench.py run pi --recipe /path/to/mine.toml` after checking it.
+`check` builds the images and tests setup. For publication, commit the recipes
+here and the installs in harness lab before `run`. For a local comparison you
+can also use `uv run bench.py run pi --recipe /path/to/mine/bench.toml` after
+checking it.
 Quick prints a comparison when it finishes. A dash means the group was
 not fully measured. See `results/ID/summary.json` for ranges and sample counts.
 Selected runs, local binaries and external recipes are for local use only.
@@ -78,6 +79,11 @@ and `pids` delegated to the user, tmux, [uv](https://docs.astral.sh/uv/), and
 CPUs 0 to 5. On a fresh Ubuntu VM, `./setup.sh` sets this up. `run` checks the
 host and tells you what is missing.
 
+The harnesses and their versions come from
+[harness lab](https://github.com/leonardcser/harness-lab), which installs them
+for every study. Clone it next to this repository, or set `HARNESS_LAB` to its
+path.
+
 Published runs come from [the benchmark VM](docs/vm.md). Elsewhere, use an idle
 machine.
 
@@ -93,8 +99,8 @@ full support. Agent names restrict either profile.
 
 `run` does three steps:
 
-1. **Build:** it builds one image per agent, at the version of its recipe, with
-   the official installer frozen in `installers/`.
+1. **Build:** harness lab builds one image per agent, at the version it pins,
+   with the official installer frozen there.
 2. **Check:** it runs a small setup check for the selected profile (`smoke/`).
    For full runs this exercises every tool kind and stops the run if a check
    fails. A quick run records setup failures and goes on, but it skips the TUI
@@ -108,11 +114,10 @@ Good to know:
 - **One session:** a run has no resume. A failed workload stops a full run.
   Quick skips further repeats of a failed measurement and continues with
   independent measurements. Only complete sets of repeats count.
-- **Code:** if `bench/` has no changes, `run` records the commit. Only such a
-  run can be published.
-- **Installers:** `installers/` holds each agent's official installer, frozen at
-  its version, so an old commit installs as its run did. When a version changes,
-  `check` freezes the new installer; commit it.
+- **Code:** if `bench/` and the installs in harness lab have no changes, `run`
+  records both commits. Only such a run can be published.
+- **Versions:** to update an agent, change its `install.toml` in
+  [harness lab](https://github.com/leonardcser/harness-lab#install-the-harnesses).
 - **Local build:** `--local-binary AGENT=PATH` installs a local build of an
   agent that ships as one binary.
 - **Release:** [RELEASE.md](../RELEASE.md) gives every step, from the version
@@ -131,17 +136,19 @@ Never commit session stores, credentials or private history.
 
 ## Add an agent
 
-An agent is a TOML recipe in `agents/`: version, install command, config files,
-commands and tool calls. Copy the closest recipe, for example `agents/pi.toml`,
-and change it. [`agents/agent.py`](agents/agent.py) lists the fields and
-placeholders, and the loader rejects an unknown field. A Python file of the same
-name beside the recipe holds what a template cannot say (`omp.py`).
+An agent is a TOML recipe in `agents/`: config files, commands and tool calls.
+Harness lab installs it, from `harnesses/NAME/install.toml` there. Copy the
+closest recipe, for example `agents/pi.toml`, and change it.
+[`agents/agent.py`](agents/agent.py) lists the fields and placeholders, and the
+loader rejects an unknown field. A Python file of the same name beside the
+recipe holds what a template cannot say (`omp.py`).
 
-To measure it without adding it to the repository, and only it:
+To measure it without adding it to the repositories, and only it, put the recipe
+and its `install.toml` in a folder with its name:
 
 ```sh
-uv run bench.py check --recipe mine.toml   # build, freeze the installer, setup check
-uv run bench.py run --recipe mine.toml
+uv run bench.py check --recipe mine/bench.toml   # build, setup check
+uv run bench.py run --recipe mine/bench.toml
 ```
 
 Such a run records no commit, so it cannot be published.
@@ -152,17 +159,19 @@ On a fresh Ubuntu VM with 6 CPUs or more:
 
 ```sh
 git checkout COMMIT       # the "commit" in results/ID/manifest.json
+git -C ../harness-lab checkout LAB_COMMIT  # its "lab_commit", if it has one
 cd bench && ./setup.sh    # once; then log out and in again
 uv run bench.py run       # use --full or explicit names to match the run
 ```
 
-The commit holds the code, versions and installers of run ID. Your machine gives
-other numbers, but the order of the agents should hold.
+The commits hold the code, versions and installers of run ID. A run without a
+`lab_commit` has them all in this repository. Your machine gives other numbers,
+but the order of the agents should hold.
 
 ## Code
 
-Each agent's recipe in `agents/` holds everything about it. The rest of the code
-knows no agent.
+Each agent's recipe in `agents/` holds how to run it. The rest of the code knows
+no agent.
 
 | File                  | Role                                                      |
 | --------------------- | --------------------------------------------------------- |
@@ -172,7 +181,7 @@ knows no agent.
 | `report.py`           | Summaries and the terminal replay                         |
 | `host.py`             | Host checks, CPUs, steal time and machine info            |
 | `proxmox/`            | The hook that reserves the benchmark VM's cores           |
-| `agents/NAME.toml`    | Version, install, config, tool calls and request texts    |
+| `agents/NAME.toml`    | Config, commands, tool calls and request texts            |
 | `agents/agent.py`     | The format of a recipe, and how it becomes an agent       |
 | `model/server.py`     | The mock model server and its checks                      |
 | `model/requests.py`   | What a request holds: history, results, compaction        |
@@ -181,8 +190,7 @@ knows no agent.
 | `workload/fit.py`     | Makes `profile.json` from smelt session stores            |
 | `terminal.py`         | The tmux pane, the startup probe and the terminal replay  |
 | `measure.py`          | Reads CPU, memory, disk and network from the host         |
-| `images.py`           | Freezes the installers and builds the images              |
-| `installers/`         | The frozen installer of each agent                        |
+| `images.py`           | Has harness lab build the images, measures the installs   |
 | `setup.sh`            | Prepares a fresh Ubuntu VM                                |
 | `container/launch.py` | In the container: marks the exec time of a launch         |
 | `container/warm.py`   | In the container: an earlier session before a launch      |

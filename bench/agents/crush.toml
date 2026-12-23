@@ -1,15 +1,5 @@
 name = "crush"
-version = "1.0.0"
-executable = "crush"
 tier = "partial"
-
-[install]
-command = '''
-curl -fsSL "https://github.com/charmbracelet/crush/releases/download/v${version}/crush_${version}_Linux_x86_64.tar.gz" -o /tmp/crush.tar.gz && \
-echo '0f4b5c737e080a6d85dacc7b947523198732b543c89d98b686bf7a1d5dabb99e  /tmp/crush.tar.gz' | sha256sum -c - && \
-tar -xzf /tmp/crush.tar.gz -C /tmp && install -m 755 /tmp/crush_${version}_Linux_x86_64/crush /usr/local/bin/crush && \
-rm -r /tmp/crush.tar.gz /tmp/crush_${version}_Linux_x86_64
-'''
 
 [commands]
 headless = ["crush", "run", "--quiet"]

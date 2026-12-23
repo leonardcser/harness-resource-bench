@@ -26,7 +26,9 @@ workloads for Claude Code, Codex, fx, omp, OpenCode, pi and smelt.
 
 ## Quick start
 
-On a fresh Ubuntu VM with 6 CPUs or more:
+On a fresh Ubuntu VM with 6 CPUs or more, with
+[harness lab](https://github.com/leonardcser/harness-lab), which installs the
+harnesses, cloned next to this repository:
 
 ```sh
 cd bench && ./setup.sh           # once; then log out and in again

@@ -1,21 +1,5 @@
 name = "antigravity-cli"
-version = "1.5.29"
-executable = "agy"
 tier = "partial"
-
-[install]
-command = '''
-case "$(uname -m)" in \
-  x86_64) arch=x64; sum=617ab53be8c77ad6c496ca9d3d108f569612b82785d639c69c45b0075b263555 ;; \
-  aarch64) arch=arm64; sum=b9669b72775e0fe604ae71389b2b4fd34bf4a0dc8ed4edae7806349a677a6a20 ;; \
-  *) exit 1 ;; \
-esac && \
-curl -fsSL "https://github.com/google-antigravity/antigravity-cli/releases/download/${version}/agy_cli_linux_$arch.tar.gz" -o /tmp/agy.tar.gz && \
-printf '%s  /tmp/agy.tar.gz\n' "$sum" | sha256sum -c - && \
-tar -xzf /tmp/agy.tar.gz -C /tmp antigravity && \
-install -m 755 /tmp/antigravity /usr/local/bin/agy && \
-rm /tmp/agy.tar.gz /tmp/antigravity
-'''
 
 [commands]
 headless = ["agy", "--model", "gemini-4-neon", "-p"]

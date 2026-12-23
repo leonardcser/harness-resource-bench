@@ -23,6 +23,8 @@ Do all the work on one branch.
 
    ```sh
    git clone https://github.com/leonardcser/harness-resource-bench.git  # once
+   git clone https://github.com/leonardcser/harness-lab.git             # once
+   git -C harness-lab pull   # its installs must be committed
    cd harness-resource-bench && git checkout BRANCH
    cd bench && ./setup.sh  # once; then log out and in again
    uv run bench.py run          # quick measurements for every harness
@@ -53,11 +55,12 @@ commits of a run.
 
 ## New versions
 
-1. Set `version` in each agent's recipe in `bench/agents/`. Then, from `bench/`,
-   freeze and verify the installers. This does not need the VM:
+1. In harness lab, set `version` in each `harnesses/AGENT/install.toml`. Then,
+   from `campaign/`, freeze the installers and commit them. This does not need
+   the VM:
 
    ```sh
-   uv run freeze_installers.py
+   uv run images.py --freeze
    ```
 
 2. For each new version, check that:
@@ -90,7 +93,7 @@ check.
 To start an agent at its prompt:
 
 ```sh
-podman run --rm -it IMAGE AGENT   # IMAGE from `podman images harness-bench-*`
+podman run --rm -it IMAGE AGENT   # IMAGE from `podman images harness-lab-*`
 PID=$(pgrep -n -f AGENT)
 ```
 

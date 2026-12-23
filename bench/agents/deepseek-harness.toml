@@ -1,11 +1,5 @@
 name = "deepseek-harness"
-version = "0.2.2-rc.5"
-executable = "dsh"
 tier = "partial"
-
-[install]
-node = true
-command = "npm install --no-audit --no-fund -g @deepseek-ai/dsh@${version} && npm cache clean --force"
 
 [commands]
 headless = ["dsh", "--profile", "headless"]

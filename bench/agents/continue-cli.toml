@@ -1,12 +1,6 @@
 name = "continue-cli"
-version = "1.5.47"
-executable = "cn"
 tier = "partial"
 quit = "/exit"
-
-[install]
-node = true
-command = "npm install --no-audit --no-fund -g @continuedev/cli@${version} && npm cache clean --force"
 
 [commands]
 headless = ["cn", "--auto", "-p"]

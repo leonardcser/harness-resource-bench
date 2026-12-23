@@ -1,11 +1,5 @@
 name = "cline"
-version = "3.0.76"
-executable = "cline"
 tier = "partial"
-
-[install]
-node = true
-command = "npm install --no-audit --no-fund -g cline@${version} && npm cache clean --force"
 
 [commands]
 headless = ["cline", "--provider", "openai-compatible", "--model", "mock-model"]

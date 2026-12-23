@@ -28,11 +28,13 @@ class SelectionTest(unittest.TestCase):
                     self.subTest(command=command, flags=flags),
                     patch.object(bench.host, "check"),
                     patch.object(bench.host, "exclusive", return_value=nullcontext()),
-                    patch.object(bench, "build", side_effect=StopBeforeBuild) as build,
+                    patch.object(
+                        bench, "prepare", side_effect=StopBeforeBuild
+                    ) as build,
                     self.assertRaises(StopBeforeBuild),
                 ):
                     bench.main([command, *flags])
-                build.assert_called_once_with(expected, None, fetch=command == "check")
+                build.assert_called_once_with(expected, None)
 
     def test_full_rejects_unsupported_agents_before_touching_host(self):
         for selection in (["qwen-code"], ["omp", "qwen-code"]):
@@ -47,6 +49,25 @@ class SelectionTest(unittest.TestCase):
             self.assertEqual(error.exception.code, 2)
             self.assertIn("quick only", errors.getvalue())
             check.assert_not_called()
+
+    def test_a_harness_of_your_own_brings_its_install(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp).resolve() / "mine"
+            folder.mkdir()
+            (folder / "install.toml").touch()
+            recipe = folder / "bench.toml"
+            recipe.write_text(
+                'name = "mine"\ntier = "partial"\n[commands]\nheadless = ["mine"]'
+            )
+            with (
+                patch.dict(AGENTS),
+                patch.object(bench.host, "check"),
+                patch.object(bench.host, "exclusive", return_value=nullcontext()),
+                patch.object(bench, "prepare", side_effect=StopBeforeBuild) as build,
+                self.assertRaises(StopBeforeBuild),
+            ):
+                bench.main(["run", "pi", "--recipe", str(recipe)])
+            build.assert_called_once_with(["pi", folder], None)
 
 
 class RunFailureTest(unittest.TestCase):
@@ -68,7 +89,7 @@ class RunFailureTest(unittest.TestCase):
 
     def test_failed_cold_launch_leaves_warm_unmeasured(self):
         agent = "omp"
-        images = {"agents": {agent: {"image_id": "image"}}}
+        images = {"agents": {agent: {"image_id": "image", "version": "1"}}}
 
         def launch(case, path, *_):
             path.mkdir(parents=True)
@@ -112,7 +133,7 @@ class RunFailureTest(unittest.TestCase):
             patch.object(bench, "folder", return_value=Path(tmp) / "run"),
             patch.object(bench.host, "check"),
             patch.object(bench.host, "exclusive", return_value=nullcontext()),
-            patch.object(bench, "build", return_value={}),
+            patch.object(bench, "prepare", return_value={"lab_commit": None}),
             patch.object(bench, "commit", return_value=None),
             patch.object(bench, "quick_table", return_value=""),
             patch.object(bench, "run", side_effect=launch),
@@ -127,7 +148,7 @@ class RunFailureTest(unittest.TestCase):
                 {"id": name, "agent": agent, "question": name}
                 for name in ("first", "next")
             ]
-            images = {"agents": {agent: {"image_id": "image"}}}
+            images = {"agents": {agent: {"image_id": "image", "version": "1"}}}
             with (
                 self.subTest(agent=agent),
                 TemporaryDirectory() as tmp,

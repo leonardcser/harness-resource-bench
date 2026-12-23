@@ -1,6 +1,4 @@
 name = "codex"
-version = "0.177.1"
-executable = "codex"
 # It clones its plugin repository to a temporary folder, then renames it.
 background_setup = ".codex/.tmp/plugins"
 server = true
@@ -8,10 +6,6 @@ server = true
 summaries = [
     ["You are performing a CONTEXT CHECKPOINT COMPACTION.", "handoff summary"],
 ]
-
-[install]
-installer = "https://chatgpt.com/codex/install.sh"
-command = "curl -fsSL ${installers}/codex.sh | CODEX_NON_INTERACTIVE=1 sh -s -- --release ${version}"
 
 # Codex cuts tool output at 10 KB for a model it does not know. Its own models
 # cut at 10,000 tokens, so the mock model gets that limit.

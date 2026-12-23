@@ -1,10 +1,5 @@
 name = "droid"
-version = "1.32.3"
-executable = "droid"
 tier = "partial"
-
-[install]
-command = "case \"$(uname -m)\" in x86_64) arch=x64 ;; aarch64) arch=arm64 ;; *) exit 1 ;; esac; \\\nurl=https://downloads.factory.ai/factory-cli/releases/${version}/linux/$arch/droid; \\\ncurl -fsSL \"$url\" -o /tmp/droid && curl -fsSL \"$url.sha256\" -o /tmp/droid.sha256 && \\\nprintf '%s  /tmp/droid\\n' \"$(/bin/cat /tmp/droid.sha256)\" | sha256sum -c - && \\\ninstall -m 755 /tmp/droid /usr/local/bin/droid && rm /tmp/droid /tmp/droid.sha256\n"
 
 [commands]
 headless = ["droid", "exec", "--model", "custom:suite-model-0"]
