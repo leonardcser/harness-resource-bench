@@ -7,6 +7,7 @@ tui = ["cline", "--tui", "--provider", "openai-compatible", "--model", "mock-mod
 
 [environment]
 CLINE_TELEMETRY_DISABLED = "1"
+CLINE_TRUST_WORKSPACE = "1"
 CLINE_PROVIDER_SETTINGS_PATH = "/home/bench/.cline/data/settings/providers.json"
 
 [[files]]

@@ -5,10 +5,15 @@ submit = "Escape Enter"
 quit = ""
 
 [commands]
-headless = ["mini", "-m", "openai/mock-model", "--exit-immediately", "-y", "-t"]
-tui = ["mini", "-m", "openai/mock-model"]
+# With `-c`, it reads its default config only if named.
+headless = ["mini", "-c", "mini.yaml", "-c", "/home/bench/bench.yaml", "-m", "openai/mock-model", "--exit-immediately", "-y", "-t"]
+tui = ["mini", "-c", "mini.yaml", "-c", "/home/bench/bench.yaml", "-m", "openai/mock-model"]
 
 [environment]
 MSWEA_CONFIGURED = "true"
 OPENAI_API_BASE = "${url}/v1"
 OPENAI_API_KEY = "${key}"
+
+[[files]]
+path = "bench.yaml"
+text = "model:\n  context_window: ${context_window}\n"
