@@ -1,6 +1,8 @@
 # Fairness
 
-- **Install:** each agent's official installer, frozen in `installers/`.
+- **Install:** each agent's official installer, frozen in `installers/`. An
+  agent that needs Node gets the same official Node release (`NODE_VERSION` in
+  `images.py`), which counts as part of its install.
 - **Limits:** per container, 4 CPUs (two physical cores), 4 GiB of memory, no
   swap and 512 processes. No agent peaks above 1 GiB.
 - **State:** dummy credentials and no personal state. The first launch starts
@@ -15,10 +17,14 @@
   runs last, because it empties the file cache.
 - **Defaults:** each agent runs with its defaults, except:
   - telemetry, error reports and automatic updates are off (`ENV` in
-    `agents/agent.py`, and each recipe's `[environment]`). Other requests stay
-    on, such as session titles.
+    `agents/agent.py`, and each recipe's `[environment]` and config files).
+    Other requests stay on for everyone, such as session titles and model
+    catalogs. A recipe never uses an offline mode that also stops those.
   - approvals and the sandbox are off, so the run needs no person.
   - codex's shared server does not update itself.
+- **Setup screens:** the config of a recipe answers what an agent asks once: its
+  terms or onboarding (mimo-code, antigravity-cli) and whether it may work in
+  the workspace. No recipe works around a login.
 - **Launch:** the TUI starts as a user starts it each day: the bare command,
   with the model and approvals in the agent's config. opencode and codex start
   their shared background server, which stays after quit, as for a user.

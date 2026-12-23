@@ -127,11 +127,14 @@ def entry(question, frontend, args, server=False):
     return args, ()
 
 
-def launch_once(root, image_id, env, agent, model, log):
+def launch_once(root, image_id, env, agent, model, log, prompt=None):
     """Launch the agent in its TUI for the first time, wait until it is done
     with its setup, and quit, as on an earlier day. Its files stay in the HOME
     and workspace in `root`, and the page cache keeps what it read. Return its
-    startup time and what it left, for the result. The model then forgets it."""
+    startup time and what it left, for the result. The model then forgets it.
+
+    With `prompt`, the agent must also send it to the model. A login, trust or
+    setup screen can draw a key too, but it does not send a prompt."""
     home = root / "home"
     configured = disk(home)
     command = launched(agent.command("tui", []))
@@ -141,9 +144,16 @@ def launch_once(root, image_id, env, agent, model, log):
         try:
             readiness = terminal.input_ready(token=FIRST_PROBE)
             log.with_name("first-launch-screen.txt").write_text(terminal.screen(0))
-            terminal.erase(FIRST_PROBE)
+            erase(terminal, container, FIRST_PROBE)
             if PROBE in terminal.text():
                 raise RuntimeError(f"Agent draws {PROBE} itself; see first-launch.log")
+            if prompt:
+                terminal.send(prompt, agent.submit)
+                if not model.received.wait(30):
+                    raise RuntimeError(
+                        model.error
+                        or "TUI did not send the prompt; see first-launch.log"
+                    )
             if agent.background_setup:
                 appears(home / agent.background_setup)
             files_settled(home)
@@ -211,12 +221,20 @@ def checkpoint(sampler, turn, model, home, before):
     return sample
 
 
+def erase(terminal, container, token):
+    """Delete the probe once the agent has taken in all of it, so that the
+    deletes do not come in one burst with it, like a paste."""
+    cgroup = cgroup_for(container_pid(container, terminal))
+    settle(cgroup, timeout=10, required=False)
+    terminal.erase(token)
+
+
 def quit_seconds(terminal, container, pid, agent):
     """Wait until the agent's CPU settles, then time how long it takes to quit.
     A quit counts only if the agent exits with status 0, so that a crash does
     not pass for a fast quit."""
-    settle(cgroup_for(pid))
-    seconds = terminal.quit(pid)
+    settle(cgroup_for(pid), required=False)
+    seconds = terminal.quit(pid, agent.quit)
     status = subprocess.check_output(["podman", "wait", container], text=True)
     if status.strip() != "0":
         raise RuntimeError(f"Agent quit with exit status {status.strip()}")
@@ -276,7 +294,10 @@ def execute(case, folder, image_id, smoke=False):
             env = agent.configure(home, f"http://127.0.0.1:{model.port}")
             log = folder / "first-launch.log"
             if "tui" in agent.commands and (not quick or question == "startup"):
-                result.update(launch_once(root, image_id, env, agent, model, log))
+                typed = PROBE_PROMPT if quick and smoke else None
+                result.update(
+                    launch_once(root, image_id, env, agent, model, log, typed)
+                )
             before = disk(home)
             prompt = (
                 []
@@ -312,12 +333,12 @@ def execute(case, folder, image_id, smoke=False):
                     )
                 (folder / "startup-screen.txt").write_text(readiness.pop("screen"))
                 result.update(readiness)
-                pid = container_pid(container, terminal)
-                # The agent takes in all of the probe before the deletes, so
-                # that they do not come in one burst with it, like a paste.
-                settle(cgroup_for(pid))
-                terminal.erase(PROBE)
-                result["quit_seconds"] = quit_seconds(terminal, container, pid, agent)
+                erase(terminal, container, PROBE)
+                if agent.quit:
+                    pid = container_pid(container, terminal)
+                    result["quit_seconds"] = quit_seconds(
+                        terminal, container, pid, agent
+                    )
                 if quick and (model.error or model.events):
                     raise RuntimeError(model.error or "Startup sent a workload request")
                 result["status"] = "ok"
@@ -359,9 +380,9 @@ def execute(case, folder, image_id, smoke=False):
                 if turn:
                     if question == "new-sessions":
                         # Each turn is a new session in the same process.
-                        terminal.send(agent.reset)
+                        terminal.send(agent.reset, agent.submit)
                         time.sleep(SETTLE_SECONDS)
-                    terminal.send(PROMPT.format(turn=turn))
+                    terminal.send(PROMPT.format(turn=turn), agent.submit)
                 terminal.wait(marker(turn), model, timeout=120 if smoke else 600)
                 if question == "task":
                     active = sampler.sample()

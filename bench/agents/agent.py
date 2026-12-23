@@ -18,7 +18,8 @@ its type. The names that each part takes:
 `summaries` are (start, mark) of a compaction prompt, `side_requests` and
 `edit_retries` are marks, `reset` starts a new session, `background_setup` is
 a file in HOME that a first launch writes later, and `server` means that the
-TUI leaves a background server.
+TUI leaves a background server. `quit` is the command that ends the TUI, empty
+if it has none, and `submit` the tmux keys that send a prompt.
 """
 
 import importlib.util
@@ -74,7 +75,7 @@ class Agent:
     name: str
     version: str
     executable: str
-    install: dict  # `installer`, `command`, and more `files` and `probes`.
+    install: dict  # `installer`, `command`, `node` and more `files`.
     commands: dict  # `headless`, `tui` and `tui_prompt`: the start of the command.
     tools: dict = field(default_factory=dict)
     files: list = field(default_factory=list)
@@ -83,6 +84,8 @@ class Agent:
     side_requests: list = field(default_factory=list)
     edit_retries: list = field(default_factory=list)
     reset: str = "/new"
+    quit: str = "/quit"
+    submit: str = "Enter"
     background_setup: str = ""
     server: bool = False
     tier: str = "full"

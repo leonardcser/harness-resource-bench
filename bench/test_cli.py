@@ -96,6 +96,30 @@ class RunFailureTest(unittest.TestCase):
             self.assertEqual([g["question"] for g in summary["groups"]], ["startup"])
             self.assertEqual(summary["finished"], summary["planned"])
 
+    def test_tui_that_fails_the_setup_check_is_not_measured(self):
+        """A probe on a login screen would otherwise give a startup time."""
+        measured = []
+
+        def launch(out, **options):
+            measured.append(options.get("unavailable"))
+            out.mkdir(parents=True, exist_ok=True)
+            bench.save(out / "manifest.json", {"config": {}})
+            bench.save(out / "summary.json", {"groups": []})
+            return {("omp", "startup"), ("omp", "start-memory")}
+
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(bench, "folder", return_value=Path(tmp) / "run"),
+            patch.object(bench.host, "check"),
+            patch.object(bench.host, "exclusive", return_value=nullcontext()),
+            patch.object(bench, "build", return_value={}),
+            patch.object(bench, "commit", return_value=None),
+            patch.object(bench, "quick_table", return_value=""),
+            patch.object(bench, "run", side_effect=launch),
+        ):
+            bench.main(["run", "omp"])
+        self.assertEqual(measured, [None, {("omp", "startup")}])
+
     def test_only_quick_measurements_continue_after_a_failed_case(self):
         agent = "omp"
         for continues in (True, False):

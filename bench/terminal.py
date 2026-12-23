@@ -19,7 +19,6 @@ COLUMNS, ROWS = 120, 40
 # Distinct, single-column keys unlikely to appear in banners. Each launch
 # checks that the other key never appeared without being typed.
 PROBE, FIRST_PROBE = "Ω", "Ж"
-QUIT = re.compile(r"/[ \t]*quit\b")
 # After the agent takes a key without drawing it, the probe types the next one
 # QUICK later, then waits PAUSE. Two short gaps never follow each other, so
 # three keys never come within PAUSE, and no paste detector sees a paste
@@ -32,6 +31,11 @@ TTY_WAIT = 0.1
 # Deletes of the probe go in groups, with a gap. Some agents take a fast burst
 # of input for a paste, and a paste does not delete.
 DELETE_GROUP, DELETE_GAP = 50, 0.02
+# Agents draw the last group within this time.
+DELETE_SETTLE = 0.3
+# Enter follows a paste after this time. Under load, fx drops keys that arrive
+# within about 50 ms of one, and continue-cli ignores Enter for over 200 ms.
+PASTE_GAP = 1.0
 # Escape sequences, to find text in the raw output.
 ANSI = re.compile(rb"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b\[[0-?]*[ -/]*[@-~]")
 # Scrollback that a turn's done marker is searched in when it is drawn in pieces.
@@ -117,6 +121,13 @@ def replay_cost(log, cpu, columns=COLUMNS, lines=ROWS):
         ),
         "terminal_bytes": log.stat().st_size,
     }
+
+
+def drawn(command):
+    """A pattern for a slash command as an editor draws it. Some draw the slash
+    as a separate prompt, or take the command in a palette with a prompt.
+    Autolith's prompt for Lisp is an asterisk."""
+    return re.compile(rf"[/>❯›*][ \t]*{re.escape(command.removeprefix('/'))}(?!\w)")
 
 
 def tty_state(fd):
@@ -268,17 +279,17 @@ class Terminal:
     def type(self, keys):
         self.command(f"send-keys -t {self.target} -l -- {shlex.quote(keys)}")
 
-    def quit(self, pid, timeout=10):
-        """Type `/quit`, wait until the agent has drawn it, then press Enter.
+    def quit(self, pid, command, timeout=10):
+        """Type `command`, wait until the agent has drawn it, then press Enter.
         Return the seconds from Enter until process `pid` exits."""
         # The exit output goes to its own log, so that the terminal replay of
         # the case leaves it out. Some agents print their transcript on exit.
         self.log = Path(self.logs[0].name).with_name("quit.log").open("wb")
         self.logs.append(self.log)
-        # Some editors render the slash as a separate command prompt.
-        before = len(QUIT.findall(self.screen(0)))
-        self.type("/quit")
-        self.wait_drawn(QUIT, previous=before, quiet=0.3)
+        pattern = drawn(command)
+        before = len(pattern.findall(self.screen(0)))
+        self.type(command)
+        self.wait_drawn(pattern, previous=before, quiet=0.3)
         process = os.pidfd_open(pid)
         try:
             start = time.monotonic()
@@ -289,17 +300,16 @@ class Terminal:
         finally:
             os.close(process)
 
-    def send(self, value):
-        """Paste `value` and press Enter. tmux brackets the paste when the agent
-        asks for it."""
+    def send(self, value, submit="Enter"):
+        """Paste `value` and press the `submit` keys. tmux brackets the paste when
+        the agent asks for it."""
         path = self.folder / "paste"
         path.write_text(value)
         self.command(f"load-buffer -b prompt {shlex.quote(str(path))}")
         self.command(f"paste-buffer -p -d -b prompt -t {self.target}")
-        # Keep Enter out of paste-burst detection in interactive editors. Under
-        # load, fx drops keys that arrive within about 50 ms of a paste.
-        self.stop_event.wait(0.2)
-        self.command(f"send-keys -t {self.target} Enter")
+        # Keep Enter out of paste-burst detection in interactive editors.
+        self.stop_event.wait(PASTE_GAP)
+        self.command(f"send-keys -t {self.target} {submit}")
         self.check()
 
     def wait_drawn(self, token, *, visible=True, previous=0, quiet=0.0, timeout=30):
@@ -328,13 +338,23 @@ class Terminal:
 
     def erase(self, token, timeout=30):
         """Delete the keys that the probe typed, and wait until the screen no
-        longer shows `token`. Extra deletes in an empty editor do nothing."""
+        longer shows `token`. Some agents take a group of deletes for one key,
+        or put a key that came during their startup after the cursor. So while
+        a token is left, single deletes follow, in both directions. Extra
+        deletes in an empty editor do nothing."""
         for done in range(0, self.typed, DELETE_GROUP):
-            count = min(DELETE_GROUP, self.typed - done)
-            self.command(f"send-keys -t {self.target} -N {count} BSpace")
-            time.sleep(DELETE_GAP)
+            self.delete("BSpace", min(DELETE_GROUP, self.typed - done))
         self.typed = 0
-        self.wait_drawn(token, visible=False, quiet=0.3, timeout=timeout)
+        self.stop_event.wait(DELETE_SETTLE)
+        deadline = time.monotonic() + timeout
+        while token in self.screen(history=0) and time.monotonic() < deadline:
+            self.delete("BSpace")
+            self.delete("DC")
+        self.wait_drawn(token, visible=False, quiet=0.3, timeout=5)
+
+    def delete(self, key, count=1):
+        self.command(f"send-keys -t {self.target} -N {count} {key}")
+        self.stop_event.wait(DELETE_GAP)
 
     def tty(self):
         """The agent's tty, opened from the host, or None until it runs."""

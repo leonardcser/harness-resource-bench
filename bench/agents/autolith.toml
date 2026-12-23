@@ -2,6 +2,7 @@ name = "autolith"
 version = "0.76.0"
 executable = "autolith"
 tier = "partial"
+quit = "(exit)"
 
 [install]
 # The Lisp cores embed absolute dependency paths. Build both outside the mounted HOME.
@@ -19,7 +20,7 @@ chown -R 1000:1000 /opt/autolith-data /opt/autolith-cache
 
 [commands]
 headless = ["autolith", "--provider", "suite", "--model", "mock-model", "run-job", "--output", "/home/bench/bench-reply.sexp", "--prompt"]
-tui = ["autolith", "--provider", "suite", "--model", "mock-model"]
+tui = ["autolith", "--model", "mock-model"]
 
 [environment]
 AUTOLITH_SUITE_API_KEY = "${key}"

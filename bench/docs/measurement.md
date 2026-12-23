@@ -37,6 +37,13 @@
   and `Ω` at startup. Startup is the time until the agent draws it. Confirm the
   key on the current pane, then verify deletion. Other screen updates, such as
   a blinking cursor, do not reset these checks.
+- A setup check runs before the measurements. In it, the first launch must also
+  send a prompt to the model. A login, trust or setup screen can draw a key too,
+  but its time is not a startup time. An agent that fails this check gets no
+  startup result.
+- Before it deletes the probe, the host waits until the agent's CPU settles, at
+  most 10 s, so that keys and deletes do not arrive as one paste. Single deletes
+  in both directions remove what a first group leaves.
 - The host sees the agent's tty input queue in `/proc`. It types the next key
   only when the agent took the last one without drawing it. Three keys never
   come within 10 ms, so no agent takes them for a paste. Startup resolves about
@@ -68,9 +75,13 @@
 **Quit**
 
 - At the end of the TUI startup, task and long-session cases, the host waits
-  until the agent's CPU settles. Then it types `/quit` and waits until the agent
-  has drawn a new command on the current pane for 0.3 seconds. A space
-  between the slash prompt and `quit` is allowed. Existing hints do not count.
+  until the agent's CPU settles, at most 30 s. An agent that animates its idle
+  screen, such as mimo-code, gets the whole 30 s. Then the host types the quit
+  command, `/quit` unless the recipe's `quit` names another, and waits until the
+  agent has drawn it on the current pane for 0.3 seconds, in its editor or in a
+  command palette. Existing hints do not count.
+- An agent without a command that quits at once has an empty `quit` and no quit
+  time: openhands asks to confirm, and mini-swe-agent has no such command.
 - `quit_seconds`: the time from Enter until the agent's main process exits, read
   from a pidfd. The agent must exit with status 0.
 - After startup, the host first deletes the probe and waits until the screen no

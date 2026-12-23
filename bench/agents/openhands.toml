@@ -2,6 +2,7 @@ name = "openhands"
 version = "1.16.0"
 executable = "openhands"
 tier = "partial"
+quit = ""  # It asks to confirm.
 
 [install]
 command = '''

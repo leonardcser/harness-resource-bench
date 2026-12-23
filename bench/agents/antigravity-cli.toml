@@ -27,4 +27,8 @@ GOOGLE_GEMINI_BASE_URL = "${url}"
 
 [[files]]
 path = ".gemini/antigravity-cli/settings.json"
-json = { modelProvider = "gemini" }
+json = { modelProvider = "gemini", trustedWorkspaces = ["/workspace"] }
+
+[[files]]
+path = ".gemini/antigravity-cli/cache/onboarding.json"
+json = { consumerOnboardingComplete = true, onboardingComplete = true }

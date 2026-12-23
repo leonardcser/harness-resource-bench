@@ -63,6 +63,8 @@ configured homes and the same short prompt. The cold launch primes the file
 cache for the warm launch. The mock holds the first request for the memory
 sample. Where a TUI is available, 10 startup cases also time first launch,
 later launch and quit. A failed measurement does not invalidate other checks.
+droid and deepseek-harness have no TUI case: droid's needs a Factory login, and
+the deepseek-harness package ships only headless and web modes.
 
 **Full:** Workload cases reuse a HOME from a first TUI launch and repeat 3
 times. Coding TUI cases also measure the terminal's CPU time.
@@ -95,7 +97,8 @@ full support. Agent names restrict either profile.
    the official installer frozen in `installers/`.
 2. **Check:** it runs a small setup check for the selected profile (`smoke/`).
    For full runs this exercises every tool kind and stops the run if a check
-   fails. Quick runs record setup failures but still attempt the measurements.
+   fails. A quick run records setup failures and goes on, but it skips the TUI
+   startup of an agent whose TUI failed the check.
 3. **Measure:** it runs all cases, then replays the terminal logs.
 
 Good to know:

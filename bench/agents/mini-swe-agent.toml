@@ -2,6 +2,9 @@ name = "mini-swe-agent"
 version = "2.4.6"
 executable = "mini"
 tier = "partial"
+submit = "Escape Enter"
+# It has no command that quits at the prompt.
+quit = ""
 
 [install]
 # mini reports its version in the help banner.

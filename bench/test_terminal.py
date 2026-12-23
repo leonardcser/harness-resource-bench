@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import Mock, patch
 
-from terminal import PROBE, QUIT, Terminal
+from terminal import PROBE, Terminal, drawn
 
 
 class Editor(unittest.TestCase):
@@ -19,8 +19,14 @@ class Editor(unittest.TestCase):
 
     def test_quit_needs_new_input_not_an_existing_hint(self):
         self.term.screen.side_effect = ["/quit", "/quit\n/ quit"]
-        Terminal.wait_drawn(self.term, QUIT, previous=1)
+        Terminal.wait_drawn(self.term, drawn("/quit"), previous=1)
         self.assertEqual(self.term.screen.call_count, 2)
+
+    def test_quit_command_counts_in_an_editor_or_a_palette(self):
+        for screen in ("❯ /exit", "/ exit", "│ > exit   │"):
+            self.assertTrue(drawn("/exit").search(screen), screen)
+        self.assertTrue(drawn("(exit)").search("* (exit)"))
+        self.assertFalse(drawn("/exit").search("Type exit to leave"))
 
     def test_stable_but_missing_command_is_not_ready(self):
         self.term.screen.return_value = "waiting for input"

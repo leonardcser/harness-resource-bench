@@ -156,11 +156,12 @@ def disk(path, depth=3):
     }
 
 
-def settle(cgroup, below=0.1, quiet=3, timeout=30):
+def settle(cgroup, below=0.1, quiet=3, timeout=30, required=True):
     """Wait until the cgroup uses less than `below` of one core in each of
     `quiet` seconds in a row. Some agents still start up after their first
     request, and some start background work a second later. Return the seconds
-    waited."""
+    waited. Unless `required`, an agent that never settles, such as one that
+    animates its idle screen, gets the whole `timeout`."""
     start = time.monotonic()
     used = lambda: counters(cgroup / "cpu.stat")["usage_usec"] / 1e6
     before, calm = used(), 0
@@ -171,7 +172,9 @@ def settle(cgroup, below=0.1, quiet=3, timeout=30):
         before = now
         if calm == quiet:
             return time.monotonic() - start
-    raise RuntimeError(f"Agent CPU did not settle within {timeout} s")
+    if required:
+        raise RuntimeError(f"Agent CPU did not settle within {timeout} s")
+    return time.monotonic() - start
 
 
 def session(now, before):

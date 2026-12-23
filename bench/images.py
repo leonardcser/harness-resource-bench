@@ -7,7 +7,6 @@ such as the release metadata of an installer that has no version flag.
 import hashlib
 import json
 import re
-import shlex
 import shutil
 import subprocess
 import tempfile
@@ -26,12 +25,21 @@ RUN apt-get update && apt-get install -y --no-install-recommends \\
     curl ca-certificates bash git build-essential procps ripgrep xz-utils python3 tmux \\
     && rm -rf /var/lib/apt/lists/*
 """
+# The official build of Node, for each agent that runs on it (`install.node`).
+# Its size counts toward the install, and it is the same for all of them.
+NODE_VERSION = "24.24.0"
+NODE = f"""\
+RUN cd /tmp && curl -fsSLO https://nodejs.org/dist/v{NODE_VERSION}/node-v{NODE_VERSION}-linux-x64.tar.xz && \\
+    curl -fsSL https://nodejs.org/dist/v{NODE_VERSION}/SHASUMS256.txt | grep ' node-v{NODE_VERSION}-linux-x64.tar.xz$' | sha256sum -c - && \\
+    tar -xJf node-v{NODE_VERSION}-linux-x64.tar.xz -C /usr/local --strip-components=1 && \\
+    rm node-v{NODE_VERSION}-linux-x64.tar.xz
+"""
 # Install size is what the install adds to these directories.
 INSTALL_DIRS = ("/root", "/usr", "/opt", "/etc", "/var/lib/dpkg")
 AGENT_DOCKERFILE = """\
 FROM {base}
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
-{install}
+{node}{install}
 RUN useradd -m -o -u 1000 bench && mkdir -p /workspace && chown bench:bench /workspace && chmod 755 /root
 RUN for f in /root/.local/bin/* /root/.opencode/bin/* /root/.pi/agent/bin/*; do [ ! -e "$f" ] || ln -sf "$f" /usr/local/bin/$(basename "$f"); done
 ENV HOME=/home/bench USER=bench LOGNAME=bench TERM=xterm-256color COLORTERM=truecolor
@@ -200,7 +208,8 @@ def build_all(targets, cache, local):
             if binary
             else "RUN " + spec.install_command(cache.url())
         )
-        dockerfile = AGENT_DOCKERFILE.format(base=BASE, install=install)
+        node = NODE if spec.install.get("node") and not binary else ""
+        dockerfile = AGENT_DOCKERFILE.format(base=BASE, node=node, install=install)
         built_id = build(image(agent, version), dockerfile, binary)
         flag = spec.install.get("version_flag", "--version")
         reported = run(built_id, spec.executable, flag)
@@ -221,9 +230,8 @@ def build_all(targets, cache, local):
             "image_id": built_id,
             "install_command": install,
             "installer_sha256": None if binary else cache.installer_sha256(agent),
+            "node_version": NODE_VERSION if node else None,
             "dockerfile_sha256": hashlib.sha256(dockerfile.encode()).hexdigest(),
         }
-        for name, command in spec.install.get("probes", {}).items():
-            record[name] = run(built_id, *shlex.split(command))
         records.append(record)
     return base_id, records

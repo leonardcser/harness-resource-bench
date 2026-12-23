@@ -17,7 +17,6 @@ installer = "https://omp.sh/install"
 command = "curl -fsSL ${installers}/omp.sh | sh -s -- --binary --ref v${version}"
 
 [environment]
-PI_OFFLINE = "1"
 PI_TELEMETRY = "0"
 
 # YAML reads JSON. The predictions of the next message would send the whole

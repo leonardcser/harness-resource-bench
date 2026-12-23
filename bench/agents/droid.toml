@@ -8,7 +8,7 @@ command = "case \"$(uname -m)\" in x86_64) arch=x64 ;; aarch64) arch=arm64 ;; *)
 
 [commands]
 headless = ["droid", "exec", "--model", "custom:suite-model-0"]
-tui = ["droid"]
+# Its TUI needs a Factory login, even with a custom model.
 
 [environment]
 DO_NOT_TRACK = "1"

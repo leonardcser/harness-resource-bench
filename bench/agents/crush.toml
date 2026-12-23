@@ -4,17 +4,25 @@ executable = "crush"
 tier = "partial"
 
 [install]
-command = ["apt-get update && apt-get install -y --no-install-recommends nodejs npm && rm -rf /var/lib/apt/lists/*", "npm install --no-audit --no-fund -g @charmland/crush@${version} && npm cache clean --force"]
+command = '''
+curl -fsSL "https://github.com/charmbracelet/crush/releases/download/v${version}/crush_${version}_Linux_x86_64.tar.gz" -o /tmp/crush.tar.gz && \
+echo '0f4b5c737e080a6d85dacc7b947523198732b543c89d98b686bf7a1d5dabb99e  /tmp/crush.tar.gz' | sha256sum -c - && \
+tar -xzf /tmp/crush.tar.gz -C /tmp && install -m 755 /tmp/crush_${version}_Linux_x86_64/crush /usr/local/bin/crush && \
+rm -r /tmp/crush.tar.gz /tmp/crush_${version}_Linux_x86_64
+'''
 
 [commands]
 headless = ["crush", "run", "--quiet"]
 tui = ["crush"]
 
 [environment]
-CRUSH_DISABLE_PROVIDER_AUTO_UPDATE = "1"
 CRUSH_DISABLE_METRICS = "1"
-CRUSH_DISABLE_DEFAULT_PROVIDERS = "1"
+
+# A project with this file has had its offer to write an AGENTS.md answered.
+[[files]]
+path = ".crush/init"
+text = ""
 
 [[files]]
 path = ".config/crush/crush.json"
-json = { "models" = { "large" = { "model" = "mock-model", "provider" = "suite" }, "small" = { "model" = "mock-model", "provider" = "suite" } }, "providers" = { "suite" = { "name" = "Suite", "type" = "openai-compat", "base_url" = "${url}/v1", "api_key" = "${key}", "models" = [{ "id" = "mock-model", "name" = "mock-model", "context_window" = "${context_window}", "default_max_tokens" = "${max_tokens}" }] } } }
+json = { "options" = { "data_directory" = "/home/bench/.crush" }, "models" = { "large" = { "model" = "mock-model", "provider" = "suite" }, "small" = { "model" = "mock-model", "provider" = "suite" } }, "providers" = { "suite" = { "name" = "Suite", "type" = "openai-compat", "base_url" = "${url}/v1", "api_key" = "${key}", "models" = [{ "id" = "mock-model", "name" = "mock-model", "context_window" = "${context_window}", "default_max_tokens" = "${max_tokens}" }] } } }

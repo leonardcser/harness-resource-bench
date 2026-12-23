@@ -68,8 +68,19 @@ def eligible_agents(full):
     return [name for name, spec in AGENTS.items() if not full or spec.tier == "full"]
 
 
-def run(out, selected, images, smoke, commit, full=False, allow_unmeasured=False):
-    """Measure one profile in one session. Only full runs require every case."""
+def run(
+    out,
+    selected,
+    images,
+    smoke,
+    commit,
+    full=False,
+    allow_unmeasured=False,
+    unavailable=(),
+):
+    """Measure one profile in one session. Only full runs require every case.
+    Skip the (agent, question) pairs in `unavailable`; return them with those
+    that failed here."""
     cases = plan(selected, smoke, full=full)
     config = {
         "smoke": smoke,
@@ -96,13 +107,13 @@ def run(out, selected, images, smoke, commit, full=False, allow_unmeasured=False
     host.stay_on_harness_core()
     failed = []
     practice = warmups(selected) if full and not smoke else []
-    unavailable = set()
+    unavailable = set(unavailable)
     for case in practice + cases:
         agent, question = case["agent"], case["question"]
         path = out / "cases" / case["id"]
         if (agent, question) in unavailable:
             # A partial sample cannot give a median. Don't repeat failed probes.
-            result = {"status": "skipped", "error": "Earlier launch failed"}
+            result = {"status": "skipped", "error": "Earlier check or launch failed"}
             path.mkdir(parents=True)
             save(path / "result.json", result)
         else:
@@ -127,6 +138,7 @@ def run(out, selected, images, smoke, commit, full=False, allow_unmeasured=False
     if not complete and not failed:
         raise RuntimeError("Validation failed; inspect summary.json")
     print(f"DONE {out} ({len(failed)} failed)", flush=True)
+    return unavailable
 
 
 def main(argv=None):
@@ -199,8 +211,11 @@ def main(argv=None):
             return
         out = folder("full" if args.full else "quick", subset)
         print(f"RUN {out}", flush=True)
-        run(out / "smoke", smoke=True, allow_unmeasured=True, **bench)
-        run(out, smoke=False, **bench)
+        failed = run(out / "smoke", smoke=True, allow_unmeasured=True, **bench)
+        # A TUI that did not send the check's prompt has no startup time: its
+        # probe can show on a login or setup screen. Other checks stand alone.
+        unready = {(agent, q) for agent, q in failed if q == "startup"}
+        run(out, smoke=False, unavailable=unready, **bench)
         if not args.full:
             config = json.loads((out / "manifest.json").read_text())["config"]
             groups = json.loads((out / "summary.json").read_text())["groups"]

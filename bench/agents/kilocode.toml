@@ -4,7 +4,8 @@ executable = "kilo"
 tier = "partial"
 
 [install]
-command = ["apt-get update && apt-get install -y --no-install-recommends nodejs npm && rm -rf /var/lib/apt/lists/*", "npm install --no-audit --no-fund -g @kilocode/cli@${version} && npm cache clean --force"]
+node = true
+command = "npm install --no-audit --no-fund -g @kilocode/cli@${version} && npm cache clean --force"
 
 [commands]
 headless = ["kilo", "run", "--model", "suite/mock-model"]
@@ -12,9 +13,7 @@ tui = ["kilo", "--model", "suite/mock-model"]
 
 [environment]
 KILO_CONFIG = "/home/bench/kilo.json"
-OPENCODE_CONFIG = "/home/bench/kilo.json"
-OPENCODE_DISABLE_AUTOUPDATE = "1"
-OPENCODE_DISABLE_MODELS_FETCH = "1"
+KILO_DISABLE_AUTOUPDATE = "1"
 
 [[files]]
 path = "kilo.json"
