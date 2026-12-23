@@ -103,9 +103,9 @@ class Agent:
         agent = cls(**data)
         if agent.tier not in ("full", "partial"):
             raise ValueError(f"{path}: tier must be full or partial")
-        if "headless" not in agent.commands or (
-            agent.tier == "full"
-            and ("tui" not in agent.commands or "shell" not in agent.tools)
+        modes = agent.commands.keys() & {"headless", "tui"}
+        if not modes or (
+            agent.tier == "full" and (len(modes) < 2 or "shell" not in agent.tools)
         ):
             raise ValueError(f"{path}: missing commands or tools for {agent.tier} tier")
         allowed = {

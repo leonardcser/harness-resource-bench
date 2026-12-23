@@ -47,8 +47,9 @@ def launches(selected, smoke):
             if "tui" in AGENTS[agent].commands:
                 tui.append(dict(case, question="startup", frontend="tui"))
             # The cold launch primes the cache for the same agent's warm launch.
-            for question in ("start-memory", "start-warm"):
-                headless.append(dict(case, question=question, frontend="headless"))
+            if "headless" in AGENTS[agent].commands:
+                for question in ("start-memory", "start-warm"):
+                    headless.append(dict(case, question=question, frontend="headless"))
     return tui + headless
 
 

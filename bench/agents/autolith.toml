@@ -3,7 +3,7 @@ tier = "partial"
 quit = "(exit)"
 
 [commands]
-headless = ["autolith", "--provider", "suite", "--model", "mock-model", "run-job", "--output", "/home/bench/bench-reply.sexp", "--prompt"]
+# It has no command that runs one prompt and exits.
 tui = ["autolith", "--model", "mock-model"]
 
 [environment]

@@ -24,7 +24,9 @@ class PlanTest(unittest.TestCase):
             self.assertTrue(all(c["calls"] == 0 for c in cases))
             for agent, spec in AGENTS.items():
                 repeats = 1 if smoke else 10
-                counts = {"start-memory": repeats, "start-warm": repeats}
+                counts = {}
+                if "headless" in spec.commands:
+                    counts |= {"start-memory": repeats, "start-warm": repeats}
                 if "tui" in spec.commands:
                     counts["startup"] = repeats
                 self.assertEqual(

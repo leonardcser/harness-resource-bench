@@ -59,13 +59,14 @@ from real sessions. To see it: `uv run bench.py transcript > transcript.json`.
 | Idle            | `idle`         | CPU and memory over 5 minutes without input, after a task                                |
 | Quit            | -              | Time to quit the TUI at the end of `startup`, `task` and `long-session`                  |
 
-**Quick:** Each harness gets 10 cold and warm headless pairs, with fresh
-configured homes and the same short prompt. The cold launch primes the file
-cache for the warm launch. The mock holds the first request for the memory
-sample. Where a TUI is available, 10 startup cases also time first launch,
-later launch and quit. A failed measurement does not invalidate other checks.
-droid and deepseek-harness have no TUI case: droid's needs a Factory login, and
-the deepseek-harness package ships only headless and web modes.
+**Quick:** Each harness with a headless mode gets 10 cold and warm pairs, with
+fresh configured homes and the same short prompt. The cold launch primes the
+file cache for the warm launch. The mock holds the first request for the memory
+sample. Where a TUI is available, 10 startup cases also time first launch, later
+launch and quit. A failed measurement does not invalidate other checks. droid
+and deepseek-harness have no TUI case: droid's needs a Factory login, and the
+deepseek-harness package ships only headless and web modes. autolith has no
+headless case, as no command of it runs one prompt and exits.
 
 **Full:** Workload cases reuse a HOME from a first TUI launch and repeat 3
 times. Coding TUI cases also measure the terminal's CPU time.
