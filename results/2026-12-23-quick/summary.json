@@ -1,0 +1,8161 @@
+{
+  "planned": 830,
+  "finished": 830,
+  "complete": false,
+  "runs": [
+    {
+      "id": "0000-mimo-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0001-mini-swe-agent-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0002-aider-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0003-freehand-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0004-opencode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0005-cursor-agent-local-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0006-deepagents-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0007-fx-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0008-kilocode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0009-openhands-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0010-goose-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0011-copilot-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0012-smelt-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0013-claude-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0014-jcode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0015-mistral-vibe-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0016-crush-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0017-grok-build-startup-tui-0",
+      "status": "skipped",
+      "error": "Earlier check or launch failed"
+    },
+    {
+      "id": "0018-antigravity-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0019-qwen-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0020-omp-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0021-kimi-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0022-continue-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0023-pi-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0024-codex-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0025-cline-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0026-autolith-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0027-antigravity-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0028-cursor-agent-local-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0029-codex-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0030-cline-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0031-opencode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0032-freehand-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0033-smelt-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0034-claude-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0035-kimi-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0036-crush-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0037-grok-build-startup-tui-0",
+      "status": "skipped",
+      "error": "Earlier check or launch failed"
+    },
+    {
+      "id": "0038-openhands-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0039-qwen-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0040-mistral-vibe-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0041-pi-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0042-fx-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0043-autolith-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0044-jcode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0045-mini-swe-agent-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0046-copilot-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0047-aider-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0048-kilocode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0049-goose-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0050-deepagents-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0051-continue-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0052-mimo-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0053-omp-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0054-continue-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0055-copilot-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0056-antigravity-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0057-kilocode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0058-mistral-vibe-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0059-goose-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0060-deepagents-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0061-crush-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0062-opencode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0063-aider-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0064-autolith-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0065-grok-build-startup-tui-0",
+      "status": "skipped",
+      "error": "Earlier check or launch failed"
+    },
+    {
+      "id": "0066-jcode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0067-fx-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0068-mimo-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0069-cursor-agent-local-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0070-pi-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0071-codex-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0072-omp-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0073-freehand-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0074-claude-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0075-kimi-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0076-smelt-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0077-qwen-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0078-mini-swe-agent-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0079-openhands-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0080-cline-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0081-mini-swe-agent-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0082-goose-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0083-grok-build-startup-tui-0",
+      "status": "skipped",
+      "error": "Earlier check or launch failed"
+    },
+    {
+      "id": "0084-opencode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0085-mistral-vibe-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0086-qwen-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0087-jcode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0088-codex-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0089-smelt-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0090-cursor-agent-local-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0091-fx-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0092-freehand-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0093-pi-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0094-openhands-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0095-continue-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0096-claude-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0097-kilocode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0098-omp-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0099-crush-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0100-deepagents-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0101-kimi-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0102-aider-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0103-copilot-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0104-cline-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0105-autolith-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0106-antigravity-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0107-mimo-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0108-pi-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0109-aider-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0110-freehand-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0111-crush-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0112-mimo-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0113-deepagents-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0114-grok-build-startup-tui-0",
+      "status": "skipped",
+      "error": "Earlier check or launch failed"
+    },
+    {
+      "id": "0115-codex-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0116-openhands-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0117-omp-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0118-opencode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0119-mistral-vibe-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0120-claude-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0121-goose-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0122-smelt-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0123-qwen-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0124-jcode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0125-autolith-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0126-continue-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0127-copilot-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0128-cursor-agent-local-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0129-kimi-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0130-cline-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0131-antigravity-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0132-fx-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0133-mini-swe-agent-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0134-kilocode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0135-crush-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0136-kilocode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0137-goose-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0138-kimi-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0139-openhands-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0140-mini-swe-agent-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0141-grok-build-startup-tui-0",
+      "status": "skipped",
+      "error": "Earlier check or launch failed"
+    },
+    {
+      "id": "0142-opencode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0143-codex-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0144-qwen-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0145-antigravity-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0146-pi-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0147-continue-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0148-smelt-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0149-cline-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0150-mistral-vibe-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0151-claude-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0152-mimo-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0153-autolith-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0154-freehand-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0155-omp-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0156-aider-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0157-jcode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0158-cursor-agent-local-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0159-copilot-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0160-fx-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0161-deepagents-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0162-openhands-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0163-opencode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0164-crush-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0165-copilot-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0166-qwen-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0167-grok-build-startup-tui-0",
+      "status": "skipped",
+      "error": "Earlier check or launch failed"
+    },
+    {
+      "id": "0168-kilocode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0169-mini-swe-agent-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0170-omp-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0171-deepagents-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0172-mistral-vibe-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0173-autolith-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0174-mimo-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0175-jcode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0176-pi-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0177-continue-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0178-claude-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0179-fx-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0180-aider-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0181-smelt-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0182-freehand-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0183-cline-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0184-kimi-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0185-cursor-agent-local-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0186-goose-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0187-antigravity-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0188-codex-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0189-antigravity-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0190-aider-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0191-smelt-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0192-grok-build-startup-tui-0",
+      "status": "skipped",
+      "error": "Earlier check or launch failed"
+    },
+    {
+      "id": "0193-claude-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0194-cline-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0195-opencode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0196-freehand-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0197-autolith-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0198-qwen-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0199-continue-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0200-fx-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0201-crush-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0202-openhands-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0203-copilot-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0204-kimi-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0205-jcode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0206-pi-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0207-deepagents-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0208-mini-swe-agent-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0209-goose-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0210-omp-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0211-mistral-vibe-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0212-kilocode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0213-codex-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0214-mimo-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0215-cursor-agent-local-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0216-freehand-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0217-qwen-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0218-copilot-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0219-continue-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0220-omp-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0221-pi-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0222-aider-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0223-mistral-vibe-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0224-cursor-agent-local-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0225-jcode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0226-kimi-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0227-opencode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0228-mini-swe-agent-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0229-cline-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0230-grok-build-startup-tui-0",
+      "status": "skipped",
+      "error": "Earlier check or launch failed"
+    },
+    {
+      "id": "0231-goose-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0232-antigravity-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0233-autolith-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0234-openhands-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0235-claude-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0236-kilocode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0237-mimo-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0238-deepagents-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0239-smelt-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0240-codex-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0241-crush-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0242-fx-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0243-autolith-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0244-opencode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0245-pi-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0246-cursor-agent-local-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0247-antigravity-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0248-jcode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0249-fx-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0250-cline-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0251-aider-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0252-deepagents-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0253-qwen-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0254-mini-swe-agent-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0255-kilocode-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0256-mimo-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0257-crush-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0258-goose-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0259-codex-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0260-freehand-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0261-mistral-vibe-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0262-claude-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0263-kimi-code-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0264-copilot-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0265-omp-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0266-smelt-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0267-grok-build-startup-tui-0",
+      "status": "skipped",
+      "error": "Earlier check or launch failed"
+    },
+    {
+      "id": "0268-openhands-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0269-continue-cli-startup-tui-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0270-mimo-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0271-mimo-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0272-mini-swe-agent-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0273-mini-swe-agent-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0274-aider-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0275-aider-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0276-freehand-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0277-freehand-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0278-opencode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0279-opencode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0280-deepseek-harness-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0281-deepseek-harness-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0282-cursor-agent-local-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0283-cursor-agent-local-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0284-deepagents-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0285-deepagents-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0286-fx-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0287-fx-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0288-kilocode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0289-kilocode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0290-openhands-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0291-openhands-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0292-goose-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0293-goose-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0294-droid-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0295-droid-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0296-copilot-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0297-copilot-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0298-smelt-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0299-smelt-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0300-claude-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0301-claude-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0302-jcode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0303-jcode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0304-mistral-vibe-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0305-mistral-vibe-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0306-crush-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0307-crush-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0308-grok-build-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0309-grok-build-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0310-antigravity-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0311-antigravity-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0312-qwen-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0313-qwen-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0314-omp-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0315-omp-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0316-kimi-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0317-kimi-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0318-continue-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0319-continue-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0320-pi-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0321-pi-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0322-codex-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0323-codex-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0324-cline-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0325-cline-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0326-antigravity-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0327-antigravity-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0328-cursor-agent-local-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0329-cursor-agent-local-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0330-codex-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0331-codex-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0332-cline-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0333-cline-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0334-opencode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0335-opencode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0336-freehand-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0337-freehand-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0338-smelt-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0339-smelt-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0340-claude-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0341-claude-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0342-kimi-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0343-kimi-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0344-crush-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0345-crush-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0346-grok-build-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0347-grok-build-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0348-openhands-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0349-openhands-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0350-qwen-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0351-qwen-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0352-mistral-vibe-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0353-mistral-vibe-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0354-pi-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0355-pi-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0356-fx-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0357-fx-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0358-jcode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0359-jcode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0360-mini-swe-agent-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0361-mini-swe-agent-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0362-droid-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0363-droid-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0364-copilot-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0365-copilot-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0366-aider-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0367-aider-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0368-kilocode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0369-kilocode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0370-goose-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0371-goose-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0372-deepseek-harness-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0373-deepseek-harness-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0374-deepagents-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0375-deepagents-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0376-continue-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0377-continue-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0378-mimo-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0379-mimo-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0380-omp-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0381-omp-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0382-continue-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0383-continue-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0384-copilot-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0385-copilot-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0386-antigravity-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0387-antigravity-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0388-kilocode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0389-kilocode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0390-mistral-vibe-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0391-mistral-vibe-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0392-goose-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0393-goose-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0394-deepagents-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0395-deepagents-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0396-crush-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0397-crush-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0398-opencode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0399-opencode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0400-aider-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0401-aider-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0402-deepseek-harness-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0403-deepseek-harness-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0404-grok-build-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0405-grok-build-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0406-droid-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0407-droid-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0408-jcode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0409-jcode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0410-fx-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0411-fx-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0412-mimo-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0413-mimo-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0414-cursor-agent-local-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0415-cursor-agent-local-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0416-pi-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0417-pi-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0418-codex-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0419-codex-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0420-omp-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0421-omp-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0422-freehand-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0423-freehand-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0424-claude-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0425-claude-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0426-kimi-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0427-kimi-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0428-smelt-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0429-smelt-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0430-qwen-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0431-qwen-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0432-mini-swe-agent-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0433-mini-swe-agent-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0434-openhands-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0435-openhands-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0436-cline-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0437-cline-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0438-mini-swe-agent-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0439-mini-swe-agent-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0440-goose-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0441-goose-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0442-grok-build-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0443-grok-build-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0444-opencode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0445-opencode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0446-deepseek-harness-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0447-deepseek-harness-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0448-mistral-vibe-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0449-mistral-vibe-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0450-qwen-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0451-qwen-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0452-jcode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0453-jcode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0454-codex-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0455-codex-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0456-smelt-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0457-smelt-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0458-cursor-agent-local-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0459-cursor-agent-local-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0460-fx-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0461-fx-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0462-freehand-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0463-freehand-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0464-pi-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0465-pi-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0466-openhands-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0467-openhands-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0468-continue-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0469-continue-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0470-claude-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0471-claude-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0472-kilocode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0473-kilocode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0474-omp-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0475-omp-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0476-crush-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0477-crush-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0478-droid-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0479-droid-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0480-deepagents-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0481-deepagents-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0482-kimi-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0483-kimi-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0484-aider-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0485-aider-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0486-copilot-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0487-copilot-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0488-cline-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0489-cline-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0490-antigravity-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0491-antigravity-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0492-mimo-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0493-mimo-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0494-pi-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0495-pi-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0496-aider-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0497-aider-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0498-freehand-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0499-freehand-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0500-crush-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0501-crush-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0502-mimo-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0503-mimo-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0504-deepseek-harness-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0505-deepseek-harness-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0506-deepagents-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0507-deepagents-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0508-grok-build-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0509-grok-build-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0510-codex-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0511-codex-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0512-openhands-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0513-openhands-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0514-omp-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0515-omp-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0516-opencode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0517-opencode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0518-mistral-vibe-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0519-mistral-vibe-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0520-claude-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0521-claude-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0522-goose-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0523-goose-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0524-smelt-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0525-smelt-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0526-qwen-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0527-qwen-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0528-jcode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0529-jcode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0530-continue-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0531-continue-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0532-copilot-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0533-copilot-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0534-cursor-agent-local-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0535-cursor-agent-local-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0536-kimi-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0537-kimi-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0538-cline-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0539-cline-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0540-antigravity-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0541-antigravity-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0542-fx-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0543-fx-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0544-droid-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0545-droid-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0546-mini-swe-agent-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0547-mini-swe-agent-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0548-kilocode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0549-kilocode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0550-crush-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0551-crush-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0552-kilocode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0553-kilocode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0554-goose-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0555-goose-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0556-kimi-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0557-kimi-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0558-openhands-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0559-openhands-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0560-mini-swe-agent-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0561-mini-swe-agent-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0562-grok-build-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0563-grok-build-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0564-opencode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0565-opencode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0566-codex-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0567-codex-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0568-qwen-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0569-qwen-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0570-antigravity-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0571-antigravity-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0572-pi-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0573-pi-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0574-continue-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0575-continue-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0576-smelt-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0577-smelt-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0578-cline-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0579-cline-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0580-deepseek-harness-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0581-deepseek-harness-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0582-mistral-vibe-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0583-mistral-vibe-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0584-claude-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0585-claude-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0586-mimo-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0587-mimo-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0588-freehand-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0589-freehand-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0590-omp-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0591-omp-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0592-aider-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0593-aider-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0594-jcode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0595-jcode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0596-droid-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0597-droid-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0598-cursor-agent-local-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0599-cursor-agent-local-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0600-copilot-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0601-copilot-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0602-fx-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0603-fx-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0604-deepagents-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0605-deepagents-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0606-openhands-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0607-openhands-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0608-opencode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0609-opencode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0610-crush-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0611-crush-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0612-copilot-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0613-copilot-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0614-qwen-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0615-qwen-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0616-grok-build-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0617-grok-build-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0618-kilocode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0619-kilocode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0620-mini-swe-agent-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0621-mini-swe-agent-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0622-droid-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0623-droid-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0624-omp-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0625-omp-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0626-deepagents-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0627-deepagents-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0628-mistral-vibe-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0629-mistral-vibe-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0630-mimo-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0631-mimo-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0632-jcode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0633-jcode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0634-pi-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0635-pi-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0636-continue-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0637-continue-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0638-claude-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0639-claude-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0640-fx-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0641-fx-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0642-aider-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0643-aider-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0644-smelt-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0645-smelt-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0646-deepseek-harness-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0647-deepseek-harness-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0648-freehand-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0649-freehand-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0650-cline-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0651-cline-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0652-kimi-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0653-kimi-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0654-cursor-agent-local-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0655-cursor-agent-local-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0656-goose-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0657-goose-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0658-antigravity-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0659-antigravity-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0660-codex-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0661-codex-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0662-antigravity-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0663-antigravity-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0664-aider-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0665-aider-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0666-smelt-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0667-smelt-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0668-grok-build-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0669-grok-build-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0670-claude-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0671-claude-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0672-cline-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0673-cline-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0674-opencode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0675-opencode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0676-freehand-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0677-freehand-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0678-qwen-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0679-qwen-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0680-continue-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0681-continue-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0682-fx-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0683-fx-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0684-crush-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0685-crush-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0686-openhands-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0687-openhands-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0688-droid-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0689-droid-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0690-copilot-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0691-copilot-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0692-kimi-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0693-kimi-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0694-jcode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0695-jcode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0696-pi-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0697-pi-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0698-deepagents-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0699-deepagents-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0700-deepseek-harness-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0701-deepseek-harness-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0702-mini-swe-agent-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0703-mini-swe-agent-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0704-goose-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0705-goose-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0706-omp-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0707-omp-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0708-mistral-vibe-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0709-mistral-vibe-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0710-kilocode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0711-kilocode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0712-codex-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0713-codex-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0714-mimo-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0715-mimo-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0716-cursor-agent-local-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0717-cursor-agent-local-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0718-freehand-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0719-freehand-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0720-qwen-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0721-qwen-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0722-copilot-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0723-copilot-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0724-continue-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0725-continue-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0726-omp-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0727-omp-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0728-pi-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0729-pi-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0730-aider-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0731-aider-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0732-mistral-vibe-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0733-mistral-vibe-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0734-droid-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0735-droid-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0736-cursor-agent-local-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0737-cursor-agent-local-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0738-jcode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0739-jcode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0740-kimi-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0741-kimi-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0742-opencode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0743-opencode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0744-mini-swe-agent-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0745-mini-swe-agent-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0746-cline-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0747-cline-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0748-grok-build-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0749-grok-build-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0750-goose-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0751-goose-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0752-antigravity-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0753-antigravity-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0754-openhands-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0755-openhands-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0756-claude-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0757-claude-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0758-kilocode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0759-kilocode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0760-mimo-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0761-mimo-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0762-deepagents-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0763-deepagents-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0764-smelt-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0765-smelt-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0766-codex-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0767-codex-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0768-deepseek-harness-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0769-deepseek-harness-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0770-crush-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0771-crush-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0772-fx-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0773-fx-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0774-opencode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0775-opencode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0776-pi-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0777-pi-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0778-cursor-agent-local-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0779-cursor-agent-local-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0780-antigravity-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0781-antigravity-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0782-jcode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0783-jcode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0784-fx-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0785-fx-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0786-cline-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0787-cline-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0788-aider-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0789-aider-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0790-deepagents-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0791-deepagents-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0792-qwen-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0793-qwen-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0794-mini-swe-agent-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0795-mini-swe-agent-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0796-kilocode-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0797-kilocode-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0798-mimo-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0799-mimo-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0800-crush-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0801-crush-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0802-goose-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0803-goose-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0804-codex-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0805-codex-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0806-deepseek-harness-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0807-deepseek-harness-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0808-freehand-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0809-freehand-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0810-mistral-vibe-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0811-mistral-vibe-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0812-claude-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0813-claude-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0814-kimi-code-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0815-kimi-code-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0816-copilot-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0817-copilot-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0818-omp-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0819-omp-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0820-droid-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0821-droid-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0822-smelt-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0823-smelt-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0824-grok-build-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0825-grok-build-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0826-openhands-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0827-openhands-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0828-continue-cli-start-memory-headless-0",
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": "0829-continue-cli-start-warm-headless-0",
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "groups": [
+    {
+      "agent": "aider",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 4.705120921134949,
+          "min": 4.395033597946167,
+          "max": 4.835282564163208
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 272670720.0,
+          "min": 272093184,
+          "max": 273711104
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "aider",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 4.091685175895691,
+          "min": 4.079131603240967,
+          "max": 4.231435775756836
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "aider",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 3.2558931520034093,
+          "min": 3.2255440139997518,
+          "max": 3.293475287995534
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.36304976449901005,
+          "min": 0.3412561650038697,
+          "max": 0.3774098369758576
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 4.009111560000747,
+          "min": 3.830534188004094,
+          "max": 4.664166222006315
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 6622592.0,
+          "min": 6609929,
+          "max": 6622592
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.aider": {
+          "n": 10,
+          "median": 6622592.0,
+          "min": 6609929,
+          "max": 6622592
+        },
+        "first_launch_bytes_in_.aider/caches": {
+          "n": 10,
+          "median": 6622428.0,
+          "min": 6609765,
+          "max": 6622428
+        }
+      }
+    },
+    {
+      "agent": "antigravity-cli",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.9687608480453491,
+          "min": 0.6352519989013672,
+          "max": 0.9939649105072021
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 278710272.0,
+          "min": 275886080,
+          "max": 281829376
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "antigravity-cli",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.34959590435028076,
+          "min": 0.34136533737182617,
+          "max": 0.3580498695373535
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "antigravity-cli",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 0.1991389779941528,
+          "min": 0.18843156201182865,
+          "max": 0.2149633380031446
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.118957632999809,
+          "min": 0.10743647499475628,
+          "max": 0.13634352399094496
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 0.2193502414957038,
+          "min": 0.20656218199292198,
+          "max": 1.0500032440031646
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 1230704.5,
+          "min": 1230257,
+          "max": 1231430
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.gemini": {
+          "n": 10,
+          "median": 1230704.5,
+          "min": 1230257,
+          "max": 1231430
+        },
+        "first_launch_bytes_in_.gemini/antigravity-cli": {
+          "n": 10,
+          "median": 1230555.5,
+          "min": 1230108,
+          "max": 1231281
+        },
+        "first_launch_bytes_in_.gemini/antigravity-cli/brain": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.gemini/antigravity-cli/builtin": {
+          "n": 10,
+          "median": 915221.0,
+          "min": 915221,
+          "max": 915221
+        },
+        "first_launch_bytes_in_.gemini/antigravity-cli/cache": {
+          "n": 10,
+          "median": 247155.0,
+          "min": 247155,
+          "max": 247155
+        },
+        "first_launch_bytes_in_.gemini/antigravity-cli/conversations": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.gemini/antigravity-cli/crashes": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.gemini/antigravity-cli/implicit": {
+          "n": 10,
+          "median": 207.0,
+          "min": 206,
+          "max": 207
+        },
+        "first_launch_bytes_in_.gemini/antigravity-cli/log": {
+          "n": 10,
+          "median": 14096.5,
+          "min": 13649,
+          "max": 14823
+        },
+        "first_launch_bytes_in_.gemini/antigravity-cli/media_cas": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.gemini/config": {
+          "n": 10,
+          "median": 149.0,
+          "min": 149,
+          "max": 149
+        },
+        "first_launch_bytes_in_.gemini/config/projects": {
+          "n": 10,
+          "median": 84.0,
+          "min": 84,
+          "max": 84
+        }
+      }
+    },
+    {
+      "agent": "autolith",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 2.0988559524921584,
+          "min": 2.0914961059897905,
+          "max": 2.1728176000033272
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.17321315700246487,
+          "min": 0.16147597000235692,
+          "max": 0.1848195200000191
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 2.120562593001523,
+          "min": 2.096320905984612,
+          "max": 2.4734951949940296
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 288.0,
+          "min": 288,
+          "max": 288
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.config": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.config/autolith": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.local": {
+          "n": 10,
+          "median": 288.0,
+          "min": 288,
+          "max": 288
+        },
+        "first_launch_bytes_in_.local/state": {
+          "n": 10,
+          "median": 288.0,
+          "min": 288,
+          "max": 288
+        },
+        "first_launch_bytes_in_.local/state/autolith": {
+          "n": 10,
+          "median": 288.0,
+          "min": 288,
+          "max": 288
+        }
+      }
+    },
+    {
+      "agent": "claude-code",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.36869919300079346,
+          "min": 0.24689865112304688,
+          "max": 0.3926198482513428
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 135948288.0,
+          "min": 135516160,
+          "max": 136253440
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "claude-code",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.11799132823944092,
+          "min": 0.11628890037536621,
+          "max": 0.12389397621154785
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "claude-code",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 0.10145217049284838,
+          "min": 0.0994458979985211,
+          "max": 0.11944999800471123
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.023313802004850004,
+          "min": 0.021100897996802814,
+          "max": 0.03161745400575455
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 0.17148462849581847,
+          "min": 0.13087445400014985,
+          "max": 0.6101760080055101
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 22174350.0,
+          "min": 22174349,
+          "max": 22174350
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.claude": {
+          "n": 10,
+          "median": 22171493.0,
+          "min": 22171493,
+          "max": 22171493
+        },
+        "first_launch_bytes_in_.claude/backups": {
+          "n": 10,
+          "median": 344.0,
+          "min": 344,
+          "max": 344
+        },
+        "first_launch_bytes_in_.claude/cache": {
+          "n": 10,
+          "median": 1732438.0,
+          "min": 1732438,
+          "max": 1732438
+        },
+        "first_launch_bytes_in_.claude/plugins": {
+          "n": 10,
+          "median": 20438647.0,
+          "min": 20438647,
+          "max": 20438647
+        },
+        "first_launch_bytes_in_.claude/plugins/marketplaces": {
+          "n": 10,
+          "median": 20438372.0,
+          "min": 20438372,
+          "max": 20438372
+        },
+        "first_launch_bytes_in_.claude/sessions": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "agent": "cline",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.9975743293762207,
+          "min": 0.8121337890625,
+          "max": 1.143991470336914
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 363018240.0,
+          "min": 360538112,
+          "max": 368947200
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "cline",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.6462892293930054,
+          "min": 0.6361339092254639,
+          "max": 0.6627213954925537
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "cline",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 1.1616906099879998,
+          "min": 1.1314659060008125,
+          "max": 1.1984797960030846
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.08386956701724557,
+          "min": 0.07766185900254641,
+          "max": 0.09569230899796821
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 1.1983649439935107,
+          "min": 1.1461906460026512,
+          "max": 1.6162722610024503
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 1436659.0,
+          "min": 1366779,
+          "max": 1436659
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.cline": {
+          "n": 10,
+          "median": 1436659.0,
+          "min": 1366779,
+          "max": 1436659
+        },
+        "first_launch_bytes_in_.cline/cron": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.cline/data": {
+          "n": 10,
+          "median": 934366.0,
+          "min": 864486,
+          "max": 934366
+        },
+        "first_launch_bytes_in_.cline/data/cache": {
+          "n": 10,
+          "median": 1445.0,
+          "min": 1445,
+          "max": 1445
+        },
+        "first_launch_bytes_in_.cline/data/db": {
+          "n": 10,
+          "median": 929544.0,
+          "min": 859664,
+          "max": 929544
+        },
+        "first_launch_bytes_in_.cline/data/locks": {
+          "n": 10,
+          "median": 2053.0,
+          "min": 2053,
+          "max": 2053
+        },
+        "first_launch_bytes_in_.cline/data/logs": {
+          "n": 10,
+          "median": 1181.0,
+          "min": 1181,
+          "max": 1181
+        },
+        "first_launch_bytes_in_.cline/data/sessions": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.cline/data/settings": {
+          "n": 10,
+          "median": 143.0,
+          "min": 141,
+          "max": 143
+        },
+        "first_launch_bytes_in_.cline/tasks": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "agent": "codex",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.697736382484436,
+          "min": 0.42118096351623535,
+          "max": 0.7824230194091797
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 131966976.0,
+          "min": 130764800,
+          "max": 152934400
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "codex",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.21091485023498535,
+          "min": 0.2012934684753418,
+          "max": 0.2242729663848877
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "codex",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 0.01793129599536769,
+          "min": 0.01748770399717614,
+          "max": 0.01861777200247161
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.016296218505885918,
+          "min": 0.012601776004885323,
+          "max": 0.018935393003630452
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 0.01895113950013183,
+          "min": 0.01826338299724739,
+          "max": 0.07106198401015718
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 619692101.0,
+          "min": 619673582,
+          "max": 619715745
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.codex": {
+          "n": 10,
+          "median": 619692101.0,
+          "min": 619673582,
+          "max": 619715745
+        },
+        "first_launch_bytes_in_.codex/.tmp": {
+          "n": 10,
+          "median": 102360190.0,
+          "min": 102360190,
+          "max": 102392169
+        },
+        "first_launch_bytes_in_.codex/.tmp/.staging": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.codex/.tmp/plugins": {
+          "n": 10,
+          "median": 102360149.0,
+          "min": 102360149,
+          "max": 102392128
+        },
+        "first_launch_bytes_in_.codex/app-server-control": {
+          "n": 10,
+          "median": 87.0,
+          "min": 87,
+          "max": 87
+        },
+        "first_launch_bytes_in_.codex/app-server-daemon": {
+          "n": 10,
+          "median": 429.0,
+          "min": 429,
+          "max": 429
+        },
+        "first_launch_bytes_in_.codex/log": {
+          "n": 10,
+          "median": 272.0,
+          "min": 272,
+          "max": 272
+        },
+        "first_launch_bytes_in_.codex/log/tui": {
+          "n": 10,
+          "median": 272.0,
+          "min": 272,
+          "max": 272
+        },
+        "first_launch_bytes_in_.codex/packages": {
+          "n": 10,
+          "median": 516239301.0,
+          "min": 516239301,
+          "max": 516239301
+        },
+        "first_launch_bytes_in_.codex/packages/app-server-daemon": {
+          "n": 10,
+          "median": 516239301.0,
+          "min": 516239301,
+          "max": 516239301
+        },
+        "first_launch_bytes_in_.codex/sessions": {
+          "n": 10,
+          "median": 21805.0,
+          "min": 21805,
+          "max": 21805
+        },
+        "first_launch_bytes_in_.codex/sessions/2026": {
+          "n": 10,
+          "median": 21805.0,
+          "min": 21805,
+          "max": 21805
+        },
+        "first_launch_bytes_in_.codex/shell_snapshots": {
+          "n": 10,
+          "median": 2403.0,
+          "min": 2403,
+          "max": 2403
+        },
+        "first_launch_bytes_in_.codex/skills": {
+          "n": 10,
+          "median": 331962.0,
+          "min": 331962,
+          "max": 331962
+        },
+        "first_launch_bytes_in_.codex/skills/.system": {
+          "n": 10,
+          "median": 331962.0,
+          "min": 331962,
+          "max": 331962
+        },
+        "first_launch_bytes_in_.codex/thread-writer-locks": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.codex/tmp": {
+          "n": 10,
+          "median": 843.0,
+          "min": 843,
+          "max": 843
+        },
+        "first_launch_bytes_in_.codex/tmp/arg0-linux": {
+          "n": 10,
+          "median": 843.0,
+          "min": 843,
+          "max": 843
+        },
+        "first_launch_bytes_in_.codex/tui-thread-reference-capabilities": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "agent": "continue-cli",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 1.061819076538086,
+          "min": 0.939509391784668,
+          "max": 1.1796019077301025
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 304138240.0,
+          "min": 303677440,
+          "max": 305541120
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "continue-cli",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.8317996263504028,
+          "min": 0.8165466785430908,
+          "max": 0.8398177623748779
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "continue-cli",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 0.8989124700019602,
+          "min": 0.8927498630073387,
+          "max": 0.9072080559999449
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.02705595899897162,
+          "min": 0.024729412005399354,
+          "max": 0.027988322981400415
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 0.9087925874991925,
+          "min": 0.8950520439830143,
+          "max": 1.0878330979903694
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 361.0,
+          "min": 361,
+          "max": 361
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.continue": {
+          "n": 10,
+          "median": 361.0,
+          "min": 361,
+          "max": 361
+        },
+        "first_launch_bytes_in_.continue/index": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.continue/logs": {
+          "n": 10,
+          "median": 126.0,
+          "min": 126,
+          "max": 126
+        }
+      }
+    },
+    {
+      "agent": "copilot-cli",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 1.1097838878631592,
+          "min": 1.0087652206420898,
+          "max": 1.189953088760376
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 264665088.0,
+          "min": 264282112,
+          "max": 266772480
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "copilot-cli",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.8898935317993164,
+          "min": 0.8828339576721191,
+          "max": 0.8974113464355469
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "copilot-cli",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 0.9204311330031487,
+          "min": 0.9069515640003374,
+          "max": 0.9331802780216094
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.1369607355009066,
+          "min": 0.1278324979939498,
+          "max": 0.18257885200728197
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 1.6680420445045456,
+          "min": 1.632489837007597,
+          "max": 2.6543952740030363
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 398734700.0,
+          "min": 398734699,
+          "max": 398735201
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.cache": {
+          "n": 10,
+          "median": 398723361.0,
+          "min": 398723361,
+          "max": 398723361
+        },
+        "first_launch_bytes_in_.cache/Microsoft": {
+          "n": 10,
+          "median": 36.0,
+          "min": 36,
+          "max": 36
+        },
+        "first_launch_bytes_in_.cache/Microsoft/DeveloperTools": {
+          "n": 10,
+          "median": 36.0,
+          "min": 36,
+          "max": 36
+        },
+        "first_launch_bytes_in_.cache/copilot": {
+          "n": 10,
+          "median": 398723325.0,
+          "min": 398723325,
+          "max": 398723325
+        },
+        "first_launch_bytes_in_.cache/copilot/marketplaces": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.cache/copilot/pkg": {
+          "n": 10,
+          "median": 398723325.0,
+          "min": 398723325,
+          "max": 398723325
+        },
+        "first_launch_bytes_in_.copilot": {
+          "n": 10,
+          "median": 11339.0,
+          "min": 11338,
+          "max": 11840
+        },
+        "first_launch_bytes_in_.copilot/ide": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.copilot/installed-plugins": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.copilot/logs": {
+          "n": 10,
+          "median": 10450.0,
+          "min": 10449,
+          "max": 10951
+        },
+        "first_launch_bytes_in_.copilot/servers": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.copilot/session-state": {
+          "n": 10,
+          "median": 405.0,
+          "min": 405,
+          "max": 405
+        },
+        "first_launch_bytes_in_.copilot/session-state/.session-operation-locks": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.copilot/session-state/07c99750-1302-4057-b9a6-7e90c2c8366d": {
+          "n": 1,
+          "median": 405,
+          "min": 405,
+          "max": 405
+        },
+        "first_launch_bytes_in_.copilot/session-state/24b5cb57-5c3d-4fa3-9869-6e9c1ea5255d": {
+          "n": 1,
+          "median": 405,
+          "min": 405,
+          "max": 405
+        },
+        "first_launch_bytes_in_.copilot/session-state/29165978-b2dd-4876-817f-1e4ee8ccab71": {
+          "n": 1,
+          "median": 405,
+          "min": 405,
+          "max": 405
+        },
+        "first_launch_bytes_in_.copilot/session-state/715fc280-f845-4a2e-bd77-a67ecf26696b": {
+          "n": 1,
+          "median": 405,
+          "min": 405,
+          "max": 405
+        },
+        "first_launch_bytes_in_.copilot/session-state/736b0e1f-e757-4694-8872-eece18c45273": {
+          "n": 1,
+          "median": 405,
+          "min": 405,
+          "max": 405
+        },
+        "first_launch_bytes_in_.copilot/session-state/b29d2028-0920-4abc-a488-97d30b7bb7e7": {
+          "n": 1,
+          "median": 405,
+          "min": 405,
+          "max": 405
+        },
+        "first_launch_bytes_in_.copilot/session-state/b36e6037-d66b-4753-a184-bd27fa6c285d": {
+          "n": 1,
+          "median": 405,
+          "min": 405,
+          "max": 405
+        },
+        "first_launch_bytes_in_.copilot/session-state/d16b0a6d-f8d2-4cb5-8c7a-6c228064d9d2": {
+          "n": 1,
+          "median": 405,
+          "min": 405,
+          "max": 405
+        },
+        "first_launch_bytes_in_.copilot/session-state/e8a21303-f44b-48df-b26e-571bbfc36a0e": {
+          "n": 1,
+          "median": 405,
+          "min": 405,
+          "max": 405
+        },
+        "first_launch_bytes_in_.copilot/session-state/ea13eb96-a050-4e1e-a091-add027056c92": {
+          "n": 1,
+          "median": 405,
+          "min": 405,
+          "max": 405
+        },
+        "first_launch_bytes_in_.copilot/sidebar-sessions-state": {
+          "n": 10,
+          "median": 114.0,
+          "min": 114,
+          "max": 114
+        }
+      }
+    },
+    {
+      "agent": "crush",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.5502747297286987,
+          "min": 0.4348011016845703,
+          "max": 0.6415205001831055
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 84582400.0,
+          "min": 83324928,
+          "max": 89518080
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "crush",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.3262518644332886,
+          "min": 0.28094005584716797,
+          "max": 0.3641514778137207
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "crush",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 0.0698818529926939,
+          "min": 0.06687901797704399,
+          "max": 0.07352649299718905
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.014591548511816654,
+          "min": 0.011775986000429839,
+          "max": 0.015687614999478683
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 0.36743944699992426,
+          "min": 0.3274527240137104,
+          "max": 5.494519414001843
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 1326852.0,
+          "min": 1326719,
+          "max": 1326853
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.config": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.config/crush": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.crush": {
+          "n": 10,
+          "median": 144221.0,
+          "min": 144088,
+          "max": 144222
+        },
+        "first_launch_bytes_in_.crush/logs": {
+          "n": 10,
+          "median": 859.0,
+          "min": 726,
+          "max": 860
+        },
+        "first_launch_bytes_in_.local": {
+          "n": 10,
+          "median": 1182631.0,
+          "min": 1182631,
+          "max": 1182631
+        },
+        "first_launch_bytes_in_.local/share": {
+          "n": 10,
+          "median": 1182631.0,
+          "min": 1182631,
+          "max": 1182631
+        },
+        "first_launch_bytes_in_.local/share/crush": {
+          "n": 10,
+          "median": 1182631.0,
+          "min": 1182631,
+          "max": 1182631
+        }
+      }
+    },
+    {
+      "agent": "cursor-agent-local",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 2.226434826850891,
+          "min": 2.0752668380737305,
+          "max": 2.348323345184326
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 501803008.0,
+          "min": 500994048,
+          "max": 502960128
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "cursor-agent-local",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 1.9404197931289673,
+          "min": 1.9356238842010498,
+          "max": 1.9556102752685547
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "cursor-agent-local",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 0.6801137785005267,
+          "min": 0.673640812994563,
+          "max": 0.6952625900157727
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.044642663502600044,
+          "min": 0.04051415900175925,
+          "max": 0.04707753499678802
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 0.968454259513237,
+          "min": 0.924522714005434,
+          "max": 1.536743356991792
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 3183394.0,
+          "min": 3183062,
+          "max": 3183729
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.cache": {
+          "n": 10,
+          "median": 1918440.0,
+          "min": 1918428,
+          "max": 1918452
+        },
+        "first_launch_bytes_in_.cache/cursor-compile-cache": {
+          "n": 10,
+          "median": 1918440.0,
+          "min": 1918428,
+          "max": 1918452
+        },
+        "first_launch_bytes_in_.cache/cursor-compile-cache/v24.24.0-x64-964aae3f-1000": {
+          "n": 10,
+          "median": 1918440.0,
+          "min": 1918428,
+          "max": 1918452
+        },
+        "first_launch_bytes_in_.cursor": {
+          "n": 10,
+          "median": 1264954.0,
+          "min": 1264618,
+          "max": 1265293
+        },
+        "first_launch_bytes_in_.cursor/ai-tracking": {
+          "n": 10,
+          "median": 73728.0,
+          "min": 73728,
+          "max": 73728
+        },
+        "first_launch_bytes_in_.cursor/chats": {
+          "n": 10,
+          "median": 118.0,
+          "min": 118,
+          "max": 118
+        },
+        "first_launch_bytes_in_.cursor/chats/eab0d61a99b6696edb3d2aff87b585e8": {
+          "n": 10,
+          "median": 118.0,
+          "min": 118,
+          "max": 118
+        },
+        "first_launch_bytes_in_.cursor/projects": {
+          "n": 10,
+          "median": 238.0,
+          "min": 238,
+          "max": 238
+        },
+        "first_launch_bytes_in_.cursor/projects/workspace": {
+          "n": 10,
+          "median": 238.0,
+          "min": 238,
+          "max": 238
+        },
+        "first_launch_bytes_in_.cursor/sandbox-policies": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "agent": "deepagents",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 2.5744980573654175,
+          "min": 2.2857675552368164,
+          "max": 2.6888480186462402
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 414308352.0,
+          "min": 413888512,
+          "max": 414707712
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "deepagents",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 2.000983953475952,
+          "min": 1.856675386428833,
+          "max": 2.0189688205718994
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "deepagents",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 0.33069890999468043,
+          "min": 0.3258269589859992,
+          "max": 0.33239535000757314
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.23186163751233835,
+          "min": 0.18294499399780761,
+          "max": 0.26655529699928593
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 0.36177442900952883,
+          "min": 0.3266112220007926,
+          "max": 0.4868796740047401
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 62066.0,
+          "min": 20930,
+          "max": 62068
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.deepagents": {
+          "n": 10,
+          "median": 62066.0,
+          "min": 20930,
+          "max": 62068
+        },
+        "first_launch_bytes_in_.deepagents/.state": {
+          "n": 10,
+          "median": 62001.0,
+          "min": 20865,
+          "max": 62003
+        },
+        "first_launch_bytes_in_.deepagents/.state/sessions.db.owners": {
+          "n": 10,
+          "median": 32.0,
+          "min": 32,
+          "max": 32
+        },
+        "first_launch_bytes_in_.deepagents/agent": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.deepagents/agent/skills": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.deepagents/conversation_history": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.deepagents/transcripts": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "agent": "deepseek-harness",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 1.43928062915802,
+          "min": 1.17637038230896,
+          "max": 1.4494407176971436
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 236075008.0,
+          "min": 232808448,
+          "max": 237752320
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "deepseek-harness",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.9429361820220947,
+          "min": 0.9327964782714844,
+          "max": 0.9478833675384521
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "droid",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 1.5819882154464722,
+          "min": 1.4933018684387207,
+          "max": 1.6941864490509033
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 248721408.0,
+          "min": 243908608,
+          "max": 254308352
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "droid",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 1.292685866355896,
+          "min": 1.2699122428894043,
+          "max": 1.344571828842163
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "freehand",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.8355064392089844,
+          "min": 0.7698976993560791,
+          "max": 0.8546020984649658
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 56104960.0,
+          "min": 55947264,
+          "max": 56168448
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "freehand",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.7034194469451904,
+          "min": 0.702277421951294,
+          "max": 0.7104690074920654
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "freehand",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 0.7193516929910402,
+          "min": 0.7165327160037123,
+          "max": 0.918534042997635
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.05041719700966496,
+          "min": 0.046967895003035665,
+          "max": 0.052620173009927385
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 0.788787223995314,
+          "min": 0.7180755959998351,
+          "max": 1.0699833239923464
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 2044.0,
+          "min": 2044,
+          "max": 2044
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.freehand": {
+          "n": 10,
+          "median": 2044.0,
+          "min": 2044,
+          "max": 2044
+        },
+        "first_launch_bytes_in_.freehand/sessions": {
+          "n": 10,
+          "median": 2044.0,
+          "min": 2044,
+          "max": 2044
+        },
+        "first_launch_bytes_in_.freehand/sessions/20261223-222224-f2c596": {
+          "n": 1,
+          "median": 2044,
+          "min": 2044,
+          "max": 2044
+        },
+        "first_launch_bytes_in_.freehand/sessions/20261223-223143-e2c7a7": {
+          "n": 1,
+          "median": 2044,
+          "min": 2044,
+          "max": 2044
+        },
+        "first_launch_bytes_in_.freehand/sessions/20261223-224511-2bca2b": {
+          "n": 1,
+          "median": 2044,
+          "min": 2044,
+          "max": 2044
+        },
+        "first_launch_bytes_in_.freehand/sessions/20261223-225024-f8cabe": {
+          "n": 1,
+          "median": 2044,
+          "min": 2044,
+          "max": 2044
+        },
+        "first_launch_bytes_in_.freehand/sessions/20261223-225647-f3d309": {
+          "n": 1,
+          "median": 2044,
+          "min": 2044,
+          "max": 2044
+        },
+        "first_launch_bytes_in_.freehand/sessions/20261223-231125-bac05f": {
+          "n": 1,
+          "median": 2044,
+          "min": 2044,
+          "max": 2044
+        },
+        "first_launch_bytes_in_.freehand/sessions/20261223-232023-49ce64": {
+          "n": 1,
+          "median": 2044,
+          "min": 2044,
+          "max": 2044
+        },
+        "first_launch_bytes_in_.freehand/sessions/20261223-232417-883466": {
+          "n": 1,
+          "median": 2044,
+          "min": 2044,
+          "max": 2044
+        },
+        "first_launch_bytes_in_.freehand/sessions/20261223-233106-02f751": {
+          "n": 1,
+          "median": 2044,
+          "min": 2044,
+          "max": 2044
+        },
+        "first_launch_bytes_in_.freehand/sessions/20261223-234529-11ac6c": {
+          "n": 1,
+          "median": 2044,
+          "min": 2044,
+          "max": 2044
+        },
+        "first_launch_bytes_in_.freehand/trace": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.freehand/trace/20261223-222224-f2c596": {
+          "n": 1,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.freehand/trace/20261223-223143-e2c7a7": {
+          "n": 1,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.freehand/trace/20261223-224511-2bca2b": {
+          "n": 1,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.freehand/trace/20261223-225024-f8cabe": {
+          "n": 1,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.freehand/trace/20261223-225647-f3d309": {
+          "n": 1,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.freehand/trace/20261223-231125-bac05f": {
+          "n": 1,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.freehand/trace/20261223-232023-49ce64": {
+          "n": 1,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.freehand/trace/20261223-232417-883466": {
+          "n": 1,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.freehand/trace/20261223-233106-02f751": {
+          "n": 1,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.freehand/trace/20261223-234529-11ac6c": {
+          "n": 1,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "agent": "fx",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.05576825141906738,
+          "min": 0.034151554107666016,
+          "max": 0.05801987648010254
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 9463808.0,
+          "min": 9453568,
+          "max": 9474048
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "fx",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.018468737602233887,
+          "min": 0.015931129455566406,
+          "max": 0.022783517837524414
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "fx",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 0.004945175001921598,
+          "min": 0.004817177003133111,
+          "max": 0.010510980006074533
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.017148546503449325,
+          "min": 0.013048048014752567,
+          "max": 0.0441171770071378
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 0.005975414496788289,
+          "min": 0.005018853000365198,
+          "max": 0.060269405003055
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 372.0,
+          "min": 372,
+          "max": 372
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.fx": {
+          "n": 10,
+          "median": 372.0,
+          "min": 372,
+          "max": 372
+        },
+        "first_launch_bytes_in_.fx/drafts": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.fx/drafts/79b239fb62442541": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.fx/file-index": {
+          "n": 10,
+          "median": 372.0,
+          "min": 372,
+          "max": 372
+        }
+      }
+    },
+    {
+      "agent": "goose",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.28341352939605713,
+          "min": 0.1914205551147461,
+          "max": 0.29259824752807617
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 236408832.0,
+          "min": 235868160,
+          "max": 240619520
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.010000000000000009
+        }
+      }
+    },
+    {
+      "agent": "goose",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.11614072322845459,
+          "min": 0.11244750022888184,
+          "max": 0.1315617561340332
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "goose",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 0.29519990650442196,
+          "min": 0.28557251099846326,
+          "max": 0.32440685799519997
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.01087148700025864,
+          "min": 0.010222679004073143,
+          "max": 0.018493971991119906
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 0.12694673900841735,
+          "min": 0.11029780200624373,
+          "max": 0.3117895789910108
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 7625561.0,
+          "min": 7625461,
+          "max": 7629581
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.config": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.config/goose": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.config/goose/chatgpt_codex": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.config/goose/gemini_oauth": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.config/goose/xai_oauth": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.local": {
+          "n": 10,
+          "median": 7625561.0,
+          "min": 7625461,
+          "max": 7629581
+        },
+        "first_launch_bytes_in_.local/share": {
+          "n": 10,
+          "median": 7624848.0,
+          "min": 7624748,
+          "max": 7628868
+        },
+        "first_launch_bytes_in_.local/share/goose": {
+          "n": 10,
+          "median": 7624848.0,
+          "min": 7624748,
+          "max": 7628868
+        },
+        "first_launch_bytes_in_.local/state": {
+          "n": 10,
+          "median": 713.0,
+          "min": 713,
+          "max": 713
+        },
+        "first_launch_bytes_in_.local/state/goose": {
+          "n": 10,
+          "median": 713.0,
+          "min": 713,
+          "max": 713
+        }
+      }
+    },
+    {
+      "agent": "grok-build",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.5295733213424683,
+          "min": 0.5175685882568359,
+          "max": 0.5364010334014893
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 120248320.0,
+          "min": 119214080,
+          "max": 120528896
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "grok-build",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.19721484184265137,
+          "min": 0.19163250923156738,
+          "max": 0.2182941436767578
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "jcode",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.22658729553222656,
+          "min": 0.12629342079162598,
+          "max": 0.2537052631378174
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 46254080.0,
+          "min": 45871104,
+          "max": 46641152
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "jcode",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.05622076988220215,
+          "min": 0.053357839584350586,
+          "max": 0.0632927417755127
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "jcode",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 0.04345436349831289,
+          "min": 0.04053134398418479,
+          "max": 0.04758139701152686
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.006490797008154914,
+          "min": 0.0056854749855119735,
+          "max": 0.01136518400744535
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 0.0466925214859657,
+          "min": 0.04219555199961178,
+          "max": 0.31094512199342716
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 1205759.5,
+          "min": 1205443,
+          "max": 1205984
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.cache": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.cache/jcode": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.cache/jcode/mermaid": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.config": {
+          "n": 10,
+          "median": 326.0,
+          "min": 326,
+          "max": 326
+        },
+        "first_launch_bytes_in_.config/jcode": {
+          "n": 10,
+          "median": 326.0,
+          "min": 326,
+          "max": 326
+        },
+        "first_launch_bytes_in_.jcode": {
+          "n": 10,
+          "median": 1205433.5,
+          "min": 1205117,
+          "max": 1205658
+        },
+        "first_launch_bytes_in_.jcode/active_pids": {
+          "n": 10,
+          "median": 2.0,
+          "min": 2,
+          "max": 2
+        },
+        "first_launch_bytes_in_.jcode/ambient": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.jcode/ambient/transcripts": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.jcode/builds": {
+          "n": 10,
+          "median": 1.0,
+          "min": 1,
+          "max": 1
+        },
+        "first_launch_bytes_in_.jcode/cache": {
+          "n": 10,
+          "median": 1152948.0,
+          "min": 1152948,
+          "max": 1153183
+        },
+        "first_launch_bytes_in_.jcode/client_sessions": {
+          "n": 10,
+          "median": 44.5,
+          "min": 42,
+          "max": 48
+        },
+        "first_launch_bytes_in_.jcode/client_sockets": {
+          "n": 10,
+          "median": 26.0,
+          "min": 26,
+          "max": 26
+        },
+        "first_launch_bytes_in_.jcode/hotkey": {
+          "n": 10,
+          "median": 11.0,
+          "min": 11,
+          "max": 11
+        },
+        "first_launch_bytes_in_.jcode/logs": {
+          "n": 10,
+          "median": 50864.5,
+          "min": 50542,
+          "max": 51086
+        },
+        "first_launch_bytes_in_.jcode/logs/memory": {
+          "n": 10,
+          "median": 23843.0,
+          "min": 23816,
+          "max": 23876
+        },
+        "first_launch_bytes_in_.jcode/migrations": {
+          "n": 10,
+          "median": 101.0,
+          "min": 101,
+          "max": 101
+        }
+      }
+    },
+    {
+      "agent": "kilocode",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 4.492987513542175,
+          "min": 4.289674758911133,
+          "max": 4.586338996887207
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 647118848.0,
+          "min": 637693952,
+          "max": 658329600
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "kilocode",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 4.139481425285339,
+          "min": 4.089748382568359,
+          "max": 4.1760101318359375
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "kilocode",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 2.6136108834980405,
+          "min": 2.563719625992235,
+          "max": 2.7067824060068233
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.28967943698808085,
+          "min": 0.278474543010816,
+          "max": 0.30679147399496287
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 2.6775265989926993,
+          "min": 2.64448916100082,
+          "max": 3.2801296190009452
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 8103620.0,
+          "min": 8103468,
+          "max": 8105468
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.cache": {
+          "n": 10,
+          "median": 7441580.0,
+          "min": 7441580,
+          "max": 7443426
+        },
+        "first_launch_bytes_in_.cache/kilo": {
+          "n": 10,
+          "median": 7441580.0,
+          "min": 7441580,
+          "max": 7443426
+        },
+        "first_launch_bytes_in_.cache/kilo/bin": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.config": {
+          "n": 10,
+          "median": 107.0,
+          "min": 107,
+          "max": 107
+        },
+        "first_launch_bytes_in_.config/kilo": {
+          "n": 10,
+          "median": 107.0,
+          "min": 107,
+          "max": 107
+        },
+        "first_launch_bytes_in_.local": {
+          "n": 10,
+          "median": 661714.0,
+          "min": 661563,
+          "max": 661717
+        },
+        "first_launch_bytes_in_.local/share": {
+          "n": 10,
+          "median": 661566.0,
+          "min": 661415,
+          "max": 661569
+        },
+        "first_launch_bytes_in_.local/share/kilo": {
+          "n": 10,
+          "median": 661566.0,
+          "min": 661415,
+          "max": 661569
+        },
+        "first_launch_bytes_in_.local/state": {
+          "n": 10,
+          "median": 148.0,
+          "min": 148,
+          "max": 148
+        },
+        "first_launch_bytes_in_.local/state/kilo": {
+          "n": 10,
+          "median": 148.0,
+          "min": 148,
+          "max": 148
+        }
+      }
+    },
+    {
+      "agent": "kimi-code",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.9509468078613281,
+          "min": 0.8262693881988525,
+          "max": 1.0401315689086914
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 379062272.0,
+          "min": 378363904,
+          "max": 381218816
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "kimi-code",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.6956824064254761,
+          "min": 0.6930687427520752,
+          "max": 0.7084722518920898
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "kimi-code",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 1.082658203005849,
+          "min": 1.0396465519734193,
+          "max": 1.150884190996294
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.28422985300130676,
+          "min": 0.2805806569958804,
+          "max": 0.36820310199982487
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 1.12073519200203,
+          "min": 1.0769623619999038,
+          "max": 1.5091831290046684
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 4204218.0,
+          "min": 4204218,
+          "max": 4204218
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.kimi-code": {
+          "n": 10,
+          "median": 4204218.0,
+          "min": 4204218,
+          "max": 4204218
+        },
+        "first_launch_bytes_in_.kimi-code/bin": {
+          "n": 10,
+          "median": 4142816.0,
+          "min": 4142816,
+          "max": 4142816
+        },
+        "first_launch_bytes_in_.kimi-code/cache": {
+          "n": 10,
+          "median": 526.0,
+          "min": 526,
+          "max": 526
+        },
+        "first_launch_bytes_in_.kimi-code/cache/client-configs": {
+          "n": 10,
+          "median": 526.0,
+          "min": 526,
+          "max": 526
+        },
+        "first_launch_bytes_in_.kimi-code/database": {
+          "n": 10,
+          "median": 57344.0,
+          "min": 57344,
+          "max": 57344
+        },
+        "first_launch_bytes_in_.kimi-code/locks": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.kimi-code/locks/sessions": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.kimi-code/logs": {
+          "n": 10,
+          "median": 352.0,
+          "min": 352,
+          "max": 352
+        },
+        "first_launch_bytes_in_.kimi-code/sessions": {
+          "n": 10,
+          "median": 27.0,
+          "min": 27,
+          "max": 27
+        },
+        "first_launch_bytes_in_.kimi-code/sessions/.index-cache": {
+          "n": 10,
+          "median": 27.0,
+          "min": 27,
+          "max": 27
+        },
+        "first_launch_bytes_in_.kimi-code/telemetry": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.kimi-code/updates": {
+          "n": 10,
+          "median": 1002.0,
+          "min": 1002,
+          "max": 1002
+        }
+      }
+    },
+    {
+      "agent": "mimo-code",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 2.4308102130889893,
+          "min": 2.2954800128936768,
+          "max": 2.463909387588501
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 535953408.0,
+          "min": 513417216,
+          "max": 553058304
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "mimo-code",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 2.222479820251465,
+          "min": 2.1823017597198486,
+          "max": 2.25895357131958
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "mimo-code",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 4.497678164494573,
+          "min": 4.380447589996038,
+          "max": 4.657980060990667
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.12332090750714997,
+          "min": 0.11413554800674319,
+          "max": 0.128454491001321
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 4.323955268002464,
+          "min": 4.1627497889858205,
+          "max": 4.572342266998021
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 10282390.0,
+          "min": 10255402,
+          "max": 10294957
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.cache": {
+          "n": 10,
+          "median": 7441582.0,
+          "min": 7441582,
+          "max": 7443428
+        },
+        "first_launch_bytes_in_.cache/mimocode": {
+          "n": 10,
+          "median": 7441582.0,
+          "min": 7441582,
+          "max": 7443428
+        },
+        "first_launch_bytes_in_.cache/mimocode/bin": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.config": {
+          "n": 10,
+          "median": 322.0,
+          "min": 322,
+          "max": 322
+        },
+        "first_launch_bytes_in_.config/mimocode": {
+          "n": 10,
+          "median": 322.0,
+          "min": 322,
+          "max": 322
+        },
+        "first_launch_bytes_in_.local": {
+          "n": 10,
+          "median": 2840485.5,
+          "min": 2811652,
+          "max": 2852853
+        },
+        "first_launch_bytes_in_.local/share": {
+          "n": 10,
+          "median": 2840257.5,
+          "min": 2811424,
+          "max": 2852625
+        },
+        "first_launch_bytes_in_.local/share/mimocode": {
+          "n": 10,
+          "median": 2840257.5,
+          "min": 2811424,
+          "max": 2852625
+        },
+        "first_launch_bytes_in_.local/state": {
+          "n": 10,
+          "median": 228.0,
+          "min": 228,
+          "max": 228
+        },
+        "first_launch_bytes_in_.local/state/mimocode": {
+          "n": 10,
+          "median": 228.0,
+          "min": 228,
+          "max": 228
+        }
+      }
+    },
+    {
+      "agent": "mini-swe-agent",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 2.0176584720611572,
+          "min": 1.7600102424621582,
+          "max": 2.047065258026123
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 342759424.0,
+          "min": 342470656,
+          "max": 343359488
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "mini-swe-agent",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 1.5048680305480957,
+          "min": 1.4880797863006592,
+          "max": 1.5140552520751953
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "mini-swe-agent",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 0.17994887349777855,
+          "min": 0.1790481379866833,
+          "max": 0.1820552220015088
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 0.3058936355082551,
+          "min": 0.18085114799032453,
+          "max": 0.8021397080010502
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.config": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.config/mini-swe-agent": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "agent": "mistral-vibe",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 2.5022140741348267,
+          "min": 2.3025479316711426,
+          "max": 2.558868169784546
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 384409600.0,
+          "min": 383900672,
+          "max": 384797696
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "mistral-vibe",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 2.000275135040283,
+          "min": 1.9898381233215332,
+          "max": 2.0090818405151367
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "mistral-vibe",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 1.5184663130130502,
+          "min": 1.5026829910057131,
+          "max": 1.551642197999172
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.19676006449299166,
+          "min": 0.18538124299084302,
+          "max": 0.20630921800329816
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 1.7182637370060547,
+          "min": 1.5187485569913406,
+          "max": 2.4271734380017733
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 474993.0,
+          "min": 474993,
+          "max": 474993
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.vibe": {
+          "n": 10,
+          "median": 474993.0,
+          "min": 474993,
+          "max": 474993
+        },
+        "first_launch_bytes_in_.vibe/logs": {
+          "n": 10,
+          "median": 471878.0,
+          "min": 471878,
+          "max": 471878
+        },
+        "first_launch_bytes_in_.vibe/logs/session": {
+          "n": 10,
+          "median": 471727.0,
+          "min": 471727,
+          "max": 471727
+        },
+        "first_launch_bytes_in_.vibe/plugin-data": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.vibe/plugin-data/vibe": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.vibe/plugin-data/vibe-cli": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.vibe/skills-registry-cache": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "agent": "omp",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.8473330736160278,
+          "min": 0.6814587116241455,
+          "max": 0.8604962825775146
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 309239808.0,
+          "min": 306372608,
+          "max": 313688064
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.010000000000000009
+        }
+      }
+    },
+    {
+      "agent": "omp",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.5175062417984009,
+          "min": 0.5117123126983643,
+          "max": 0.5507650375366211
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "omp",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 0.14251085699652322,
+          "min": 0.13923369300027844,
+          "max": 0.15070030400238466
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.11793748150375905,
+          "min": 0.11482413799967617,
+          "max": 0.15844983399438206
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 0.44734059699840145,
+          "min": 0.41477970202686265,
+          "max": 0.5627349199930904
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 174157570.0,
+          "min": 174153474,
+          "max": 174189956
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.omp": {
+          "n": 10,
+          "median": 174157570.0,
+          "min": 174153474,
+          "max": 174189956
+        },
+        "first_launch_bytes_in_.omp/agent": {
+          "n": 10,
+          "median": 3443370.0,
+          "min": 3439274,
+          "max": 3443370
+        },
+        "first_launch_bytes_in_.omp/agent/cache": {
+          "n": 10,
+          "median": 264668.0,
+          "min": 264668,
+          "max": 264668
+        },
+        "first_launch_bytes_in_.omp/agent/predict": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.omp/agent/sessions": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.omp/agent/terminal-sessions": {
+          "n": 10,
+          "median": 152.0,
+          "min": 152,
+          "max": 152
+        },
+        "first_launch_bytes_in_.omp/debug": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.omp/logs": {
+          "n": 10,
+          "median": 6017.0,
+          "min": 6017,
+          "max": 6017
+        },
+        "first_launch_bytes_in_.omp/natives": {
+          "n": 10,
+          "median": 170674968.0,
+          "min": 170674968,
+          "max": 170674968
+        },
+        "first_launch_bytes_in_.omp/natives/19.8.12": {
+          "n": 10,
+          "median": 170674968.0,
+          "min": 170674968,
+          "max": 170674968
+        },
+        "first_launch_bytes_in_.omp/run": {
+          "n": 10,
+          "median": 33215.0,
+          "min": 33215,
+          "max": 65601
+        },
+        "first_launch_bytes_in_.omp/run/daemon": {
+          "n": 10,
+          "median": 33215.0,
+          "min": 33215,
+          "max": 65601
+        }
+      }
+    },
+    {
+      "agent": "opencode",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.9459618330001831,
+          "min": 0.8419947624206543,
+          "max": 0.9825654029846191
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 471386112.0,
+          "min": 455376896,
+          "max": 481603584
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "opencode",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.7135528326034546,
+          "min": 0.6917409896850586,
+          "max": 0.7394111156463623
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "opencode",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 0.2480231334848213,
+          "min": 0.24177258599956986,
+          "max": 5.549337749995175
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.09630088401900139,
+          "min": 0.08529239900235552,
+          "max": 0.09983456399641
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 0.5614942790052737,
+          "min": 0.5435267130087595,
+          "max": 0.7697214130021166
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 1355665.5,
+          "min": 1355649,
+          "max": 2816565
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.cache": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.cache/opencode": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.cache/opencode/bin": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.config": {
+          "n": 10,
+          "median": 64.0,
+          "min": 64,
+          "max": 64
+        },
+        "first_launch_bytes_in_.config/opencode": {
+          "n": 10,
+          "median": 64.0,
+          "min": 64,
+          "max": 64
+        },
+        "first_launch_bytes_in_.local": {
+          "n": 10,
+          "median": 1355601.5,
+          "min": 1355585,
+          "max": 2816501
+        },
+        "first_launch_bytes_in_.local/share": {
+          "n": 10,
+          "median": 1355585.5,
+          "min": 1355585,
+          "max": 2816325
+        },
+        "first_launch_bytes_in_.local/share/opencode": {
+          "n": 10,
+          "median": 1355585.5,
+          "min": 1355585,
+          "max": 2816325
+        },
+        "first_launch_bytes_in_.local/share/opentui": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.local/state": {
+          "n": 10,
+          "median": 16.0,
+          "min": 0,
+          "max": 176
+        },
+        "first_launch_bytes_in_.local/state/opencode": {
+          "n": 10,
+          "median": 16.0,
+          "min": 0,
+          "max": 176
+        }
+      }
+    },
+    {
+      "agent": "openhands",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 9.62538206577301,
+          "min": 9.34490180015564,
+          "max": 11.123862981796265
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 411223552.0,
+          "min": 410369024,
+          "max": 413355008
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "openhands",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 9.0375337600708,
+          "min": 8.74178695678711,
+          "max": 9.541295528411865
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "openhands",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 7.337807456999144,
+          "min": 7.271538575005252,
+          "max": 7.636393635999411
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 8.172353627014672,
+          "min": 7.746804280002834,
+          "max": 10.328750173997832
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 20498702.0,
+          "min": 20497746,
+          "max": 20498702
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.openhands": {
+          "n": 10,
+          "median": 20498702.0,
+          "min": 20497746,
+          "max": 20498702
+        },
+        "first_launch_bytes_in_.openhands/cache": {
+          "n": 10,
+          "median": 20498702.0,
+          "min": 20497746,
+          "max": 20498702
+        },
+        "first_launch_bytes_in_.openhands/cache/skills": {
+          "n": 10,
+          "median": 20498702.0,
+          "min": 20497746,
+          "max": 20498702
+        }
+      }
+    },
+    {
+      "agent": "pi",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.5119702816009521,
+          "min": 0.3964829444885254,
+          "max": 0.5996737480163574
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 130000896.0,
+          "min": 128737280,
+          "max": 132456448
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "pi",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.2996777296066284,
+          "min": 0.29441070556640625,
+          "max": 0.311934232711792
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "pi",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 0.2822033230040688,
+          "min": 0.27950296801282093,
+          "max": 0.2880066850048024
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.06532707199949073,
+          "min": 0.06328770198160782,
+          "max": 0.11488868900050875
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 0.2844401794936857,
+          "min": 0.28121000502142124,
+          "max": 0.5412572540080873
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 4312926.0,
+          "min": 50,
+          "max": 4312926
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.pi": {
+          "n": 10,
+          "median": 4312926.0,
+          "min": 50,
+          "max": 4312926
+        },
+        "first_launch_bytes_in_.pi/agent": {
+          "n": 10,
+          "median": 4312926.0,
+          "min": 50,
+          "max": 4312926
+        },
+        "first_launch_bytes_in_.pi/agent/bin": {
+          "n": 10,
+          "median": 4237440.0,
+          "min": 0,
+          "max": 4237440
+        }
+      }
+    },
+    {
+      "agent": "qwen-code",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 1.2806633710861206,
+          "min": 1.10660719871521,
+          "max": 1.3605268001556396
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 237942784.0,
+          "min": 234041344,
+          "max": 240181248
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "qwen-code",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.9404938220977783,
+          "min": 0.9298396110534668,
+          "max": 0.9556789398193359
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "qwen-code",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 1.2097219214992947,
+          "min": 1.187020039986237,
+          "max": 1.22557704000792
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.14144269149983302,
+          "min": 0.13713971700053662,
+          "max": 0.14778836800542194
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 1.2816440820024582,
+          "min": 1.231192827995983,
+          "max": 1.982075010004337
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 1634.0,
+          "min": 1634,
+          "max": 1634
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.qwen": {
+          "n": 10,
+          "median": 1634.0,
+          "min": 1634,
+          "max": 1634
+        },
+        "first_launch_bytes_in_.qwen/extension-store": {
+          "n": 10,
+          "median": 151.0,
+          "min": 151,
+          "max": 151
+        },
+        "first_launch_bytes_in_.qwen/extension-store/rollback": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.qwen/extension-store/staging": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.qwen/extension-store/transactions": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.qwen/extensions": {
+          "n": 10,
+          "median": 2.0,
+          "min": 2,
+          "max": 2
+        },
+        "first_launch_bytes_in_.qwen/projects": {
+          "n": 10,
+          "median": 293.0,
+          "min": 293,
+          "max": 293
+        },
+        "first_launch_bytes_in_.qwen/projects/-workspace": {
+          "n": 10,
+          "median": 293.0,
+          "min": 293,
+          "max": 293
+        },
+        "first_launch_bytes_in_.qwen/sessions": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.qwen/skills": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.qwen/tmp": {
+          "n": 10,
+          "median": 2.0,
+          "min": 2,
+          "max": 2
+        },
+        "first_launch_bytes_in_.qwen/tmp/c52ddf65534b7b46035084358ab7902be4bfef220bdb503ac7039cc861905b05": {
+          "n": 10,
+          "median": 2.0,
+          "min": 2,
+          "max": 2
+        }
+      }
+    },
+    {
+      "agent": "smelt",
+      "question": "start-memory",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.052274346351623535,
+          "min": 0.03136491775512695,
+          "max": 0.05495619773864746
+        },
+        "pss_bytes": {
+          "n": 10,
+          "median": 19961856.0,
+          "min": 19640320,
+          "max": 20258816
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "smelt",
+      "question": "start-warm",
+      "frontend": "headless",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "first_request_seconds": {
+          "n": 10,
+          "median": 0.012041449546813965,
+          "min": 0.011714935302734375,
+          "max": 0.012958765029907227
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "agent": "smelt",
+      "question": "startup",
+      "frontend": "tui",
+      "rate": 0,
+      "turns": 0,
+      "metrics": {
+        "input_ready_seconds": {
+          "n": 10,
+          "median": 0.023281882000446785,
+          "min": 0.0223905390012078,
+          "max": 0.03536574600730091
+        },
+        "quit_seconds": {
+          "n": 10,
+          "median": 0.008334665995789692,
+          "min": 0.006876123006804846,
+          "max": 0.009886205007205717
+        },
+        "first_launch_seconds": {
+          "n": 10,
+          "median": 0.033770240006560925,
+          "min": 0.024262413004180416,
+          "max": 0.16237401799298823
+        },
+        "first_launch_bytes": {
+          "n": 10,
+          "median": 1384269.0,
+          "min": 1384269,
+          "max": 1384269
+        },
+        "steal_seconds": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "first_launch_bytes_in_.config": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.config/smelt": {
+          "n": 10,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "first_launch_bytes_in_.local": {
+          "n": 10,
+          "median": 1384269.0,
+          "min": 1384269,
+          "max": 1384269
+        },
+        "first_launch_bytes_in_.local/share": {
+          "n": 10,
+          "median": 1384013.0,
+          "min": 1384013,
+          "max": 1384013
+        },
+        "first_launch_bytes_in_.local/share/smelt": {
+          "n": 10,
+          "median": 1384013.0,
+          "min": 1384013,
+          "max": 1384013
+        },
+        "first_launch_bytes_in_.local/state": {
+          "n": 10,
+          "median": 256.0,
+          "min": 256,
+          "max": 256
+        },
+        "first_launch_bytes_in_.local/state/smelt": {
+          "n": 10,
+          "median": 256.0,
+          "min": 256,
+          "max": 256
+        }
+      }
+    }
+  ],
+  "canary": {
+    "n": 820,
+    "median": 0.2119830815,
+    "min": 0.211560458,
+    "max": 0.329496032,
+    "p95": 0.21448647699999998
+  },
+  "remote_connections": {
+    "aider": [
+      "tcp 185.199.108.133:443",
+      "tcp 185.199.109.133:443",
+      "tcp 185.199.110.133:443",
+      "tcp 185.199.111.133:443",
+      "tcp 3.41.202.148:443",
+      "tcp 3.41.202.163:443",
+      "tcp 3.41.202.171:443",
+      "tcp 3.41.202.203:443"
+    ],
+    "antigravity-cli": [],
+    "autolith": [],
+    "claude-code": [
+      "tcp 160.79.104.10:443"
+    ],
+    "cline": [
+      "tcp 104.16.0.34:443",
+      "tcp 104.16.1.34:443",
+      "tcp 104.16.11.34:443",
+      "tcp 104.16.2.34:443",
+      "tcp 104.16.3.34:443",
+      "tcp 104.16.4.34:443",
+      "tcp 104.16.5.34:443",
+      "tcp 104.16.6.34:443",
+      "tcp 104.16.7.34:443",
+      "tcp 104.16.8.34:443",
+      "tcp 104.16.9.34:443",
+      "tcp 3.88.247.34:443",
+      "tcp 3.95.129.122:443",
+      "tcp 54.90.36.212:443"
+    ],
+    "codex": [
+      "tcp 20.208.89.80:443",
+      "tcp 20.250.119.67:443",
+      "tcp 4.163.8.144:443",
+      "tcp 74.161.57.176:443",
+      "tcp 74.161.79.192:443"
+    ],
+    "continue-cli": [
+      "tcp 15.197.206.2:443"
+    ],
+    "copilot-cli": [
+      "tcp 20.250.119.72:443"
+    ],
+    "crush": [
+      "tcp 172.217.208.121:443",
+      "tcp 192.178.170.121:443",
+      "tcp 20.250.119.72:443",
+      "tcp 74.125.29.121:443"
+    ],
+    "cursor-agent-local": [],
+    "deepagents": [
+      "tcp 104.18.38.10:443",
+      "tcp 172.64.149.246:443",
+      "tcp 185.199.108.133:443",
+      "tcp 185.199.109.133:443",
+      "tcp 185.199.110.133:443",
+      "tcp 185.199.111.133:443"
+    ],
+    "deepseek-harness": [],
+    "droid": [
+      "tcp 172.217.208.121:443",
+      "tcp 192.178.170.121:443",
+      "tcp 64.239.109.1:443",
+      "tcp 64.239.109.65:443",
+      "tcp 64.239.123.1:443",
+      "tcp 64.239.123.65:443",
+      "tcp 74.125.29.121:443"
+    ],
+    "freehand": [],
+    "fx": [],
+    "goose": [
+      "tcp 104.21.51.36:443",
+      "tcp 172.67.220.122:443"
+    ],
+    "grok-build": [],
+    "jcode": [
+      "tcp 160.79.104.10:443"
+    ],
+    "kilocode": [
+      "tcp 104.21.51.36:443",
+      "tcp 172.67.220.122:443",
+      "tcp 3.41.202.148:443",
+      "tcp 3.41.202.155:443",
+      "tcp 3.41.202.156:443",
+      "tcp 3.41.202.157:443",
+      "tcp 3.41.202.158:443",
+      "tcp 3.41.202.159:443",
+      "tcp 3.41.202.162:443",
+      "tcp 3.41.202.163:443",
+      "tcp 3.41.202.171:443",
+      "tcp 3.41.202.172:443",
+      "tcp 3.41.202.173:443",
+      "tcp 3.41.202.200:443",
+      "tcp 3.41.202.203:443",
+      "tcp 3.41.202.204:443",
+      "tcp 3.41.202.206:443",
+      "tcp 3.41.218.32:443",
+      "tcp 3.41.218.33:443"
+    ],
+    "kimi-code": [],
+    "mimo-code": [
+      "tcp 104.21.51.36:443",
+      "tcp 172.67.220.122:443"
+    ],
+    "mini-swe-agent": [
+      "tcp 185.199.108.133:443",
+      "tcp 185.199.109.133:443",
+      "tcp 185.199.110.133:443",
+      "tcp 185.199.111.133:443"
+    ],
+    "mistral-vibe": [],
+    "omp": [
+      "tcp 104.18.10.160:443",
+      "tcp 104.18.11.160:443",
+      "tcp 104.18.28.226:443",
+      "tcp 104.18.29.226:443",
+      "tcp 104.26.10.114:443",
+      "tcp 104.26.11.114:443",
+      "tcp 104.26.8.108:443",
+      "tcp 104.26.9.108:443",
+      "tcp 160.79.104.10:443",
+      "tcp 162.159.140.245:443",
+      "tcp 172.217.208.121:443",
+      "tcp 172.66.0.243:443",
+      "tcp 172.67.69.147:443",
+      "tcp 172.67.75.165:443",
+      "tcp 192.178.170.121:443",
+      "tcp 43.106.123.215:443",
+      "tcp 43.98.246.135:443",
+      "tcp 64.239.109.193:443",
+      "tcp 64.239.109.1:443",
+      "tcp 64.239.109.65:443",
+      "tcp 64.239.123.193:443",
+      "tcp 64.239.123.1:443",
+      "tcp 64.239.123.65:443",
+      "tcp 74.125.29.121:443"
+    ],
+    "opencode": [
+      "tcp 104.18.10.66:443",
+      "tcp 104.18.11.66:443"
+    ],
+    "openhands": [
+      "tcp 151.101.0.223:443",
+      "tcp 151.101.192.223:443",
+      "tcp 185.199.108.133:443",
+      "tcp 185.199.109.133:443",
+      "tcp 185.199.110.133:443",
+      "tcp 185.199.111.133:443",
+      "tcp 20.208.89.80:443",
+      "tcp 20.208.91.0:443",
+      "tcp 20.250.119.67:443",
+      "tcp 4.163.8.144:443",
+      "tcp 74.161.57.176:443",
+      "tcp 74.161.79.192:443"
+    ],
+    "pi": [],
+    "qwen-code": [],
+    "smelt": []
+  }
+}
