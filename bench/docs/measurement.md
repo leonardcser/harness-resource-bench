@@ -46,10 +46,12 @@
   in both directions remove what a first group leaves.
 - The host sees the agent's tty input queue in `/proc`. It types the next key
   only when the agent took the last one without drawing it. Three keys never
-  come within 10 ms, so no agent takes them for a paste. Startup resolves about
-  1 ms.
-- If the host cannot see the tty, it types a key every 10 ms, and `probe` is
-  `interval`.
+  come within 10 ms, so no agent takes them for a paste. After four keys, one
+  comes every 20 ms, for agents that hold back fast keys until they stop.
+- Startup resolves about 1 ms, or up to 20 ms for an agent that drops the keys
+  it gets while it starts. `probe_keys` counts the keys typed.
+- If the host cannot see the tty, it types a key every 10 ms, then every 20 ms
+  after the first four, and `probe` is `interval`.
 - The terminal is a tmux pane of 120 by 40, with a dark theme. tmux answers the
   agent's capability queries, as it does for users.
 - The startup case times two launches: `first_launch_seconds` and

@@ -24,9 +24,11 @@ PROBE, FIRST_PROBE = "Ω", "Ж"
 # three keys never come within PAUSE, and no paste detector sees a paste
 # (codex: three keys within 8 ms).
 QUICK, PAUSE = 0.002, 0.010
-# While the agent's tty is out of sight, the probe types a key every PAUSE.
-# If it stays out of sight this long, the probe stops looking, and PAUSE is
-# the resolution of startup.
+# After the first BURST keys, one comes every SLOW. An agent that merges fast
+# keys, such as grok-build, draws nothing until they stop.
+BURST, SLOW = 4, 0.020
+# While the agent's tty is out of sight, the probe types blind: a key every
+# PAUSE, then every SLOW. After this long out of sight, it stops looking.
 TTY_WAIT = 0.1
 # Deletes of the probe go in groups, with a gap. Some agents take a fast burst
 # of input for a paste, and a paste does not delete.
@@ -128,6 +130,14 @@ def drawn(command):
     as a separate prompt, or take the command in a palette with a prompt.
     Autolith's prompt for Lisp is an asterisk."""
     return re.compile(rf"[/>❯›*][ \t]*{re.escape(command.removeprefix('/'))}(?!\w)")
+
+
+def next_gap(keys):
+    """The time to leave after the last of `keys`, the times of the typed ones."""
+    if len(keys) >= BURST:
+        return SLOW
+    after_pause = len(keys) < 2 or keys[-1] - keys[-2] >= PAUSE
+    return QUICK if after_pause else PAUSE
 
 
 def tty_state(fd):
@@ -408,19 +418,12 @@ class Terminal:
                 if not keys:
                     send = True
                 elif tty is None:
-                    send = now - keys[-1] >= PAUSE
+                    send = now - keys[-1] >= max(PAUSE, next_gap(keys))
                 else:
                     raw, queued = tty_state(tty)
                     if raw and raw_time is None:
                         raw_time = now
-                    gap = now - keys[-1]
-                    previous = keys[-1] - keys[-2] if len(keys) > 1 else PAUSE
-                    send = (
-                        raw
-                        and not queued
-                        and gap >= QUICK
-                        and (gap >= PAUSE or previous >= PAUSE)
-                    )
+                    send = raw and not queued and now - keys[-1] >= next_gap(keys)
                 if send:
                     self.type(token)
                     self.typed += 1

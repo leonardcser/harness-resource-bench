@@ -1,7 +1,16 @@
 import unittest
 from unittest.mock import Mock, patch
 
-from terminal import PROBE, Terminal, drawn
+from terminal import PAUSE, PROBE, QUICK, SLOW, Terminal, drawn, next_gap
+
+
+class Rhythm(unittest.TestCase):
+    def test_keys_start_fast_without_three_in_a_burst_then_slow_down(self):
+        keys, gaps = [0.0], []
+        for _ in range(5):
+            gaps.append(next_gap(keys))
+            keys.append(keys[-1] + gaps[-1])
+        self.assertEqual(gaps, [QUICK, PAUSE, QUICK, SLOW, SLOW])
 
 
 class Editor(unittest.TestCase):
