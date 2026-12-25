@@ -1,8 +1,7 @@
 name = "smelt"
 
 summaries = [
-    ["The conversation above is becoming long.", "CONTEXT CHECKPOINT COMPACTION"],
-    ["You are performing a CONTEXT CHECKPOINT COMPACTION.", "handoff summary"],
+    ["smelt is compacting this conversation", "Reply with only this Markdown document."],
 ]
 
 [[files]]
@@ -17,6 +16,7 @@ smelt.settings.autoupgrade = "off"
 headless = ["smelt", "--headless", "--format", "json", "--model", "mock/mock-model", "--mode", "yolo"]
 tui = ["smelt"]
 
+# smelt has no search tool, so a search runs in the shell.
 [tools.read]
 name = "read_file"
 arguments = { file_path = "${path}" }
@@ -26,9 +26,6 @@ arguments = { file_path = "${path}", edits = [{ old_string = "${old}", new_strin
 [tools.write]
 name = "write_file"
 arguments = { file_path = "${path}", content = "${output}" }
-[tools.search]
-name = "grep"
-arguments = { pattern = "${pattern}", path = "${path}", output_mode = "content", "-n" = true }
 [tools.shell]
 name = "bash"
 arguments = { command = "${command}" }
