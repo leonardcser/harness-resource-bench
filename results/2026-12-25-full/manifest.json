@@ -1,0 +1,2840 @@
+{
+  "config": {
+    "smoke": false,
+    "profile": "full",
+    "subset": false,
+    "versions": {
+      "claude-code": "2.1.358",
+      "codex": "0.180.0",
+      "fx": "0.0.21",
+      "omp": "19.8.14",
+      "opencode": "2.6.7",
+      "pi": "1.11.0",
+      "smelt": "0.12.0"
+    },
+    "images": {
+      "lab_commit": "26885ad4831b6965a2e3d70900bdf166690a9b62",
+      "base_image_id": "c07faa8b0a8edde850087c6e2ea6de3c442051962d7e4919205e97b84a585ea6",
+      "agents": {
+        "claude-code": {
+          "version": "2.1.358",
+          "program": "claude",
+          "measured_version": "2.1.358 (Claude Code)",
+          "image_id": "5b38e5526d4d03b40d8b683c189b0448d8eb2bdd743135a024b0141bc3cc636d",
+          "install_command": "RUN curl -fsSL ${installers}/claude-code.sh | bash -s -- 2.1.358",
+          "installer_sha256": "2c5506d110560bf618bbe88f678f2c2a0047c86a9c6585fc84976120b1de0b44",
+          "node_version": null,
+          "dockerfile_sha256": "a0a7166b6f10c39f2d602473810476bb37dda5d93af45be29bc1e9ddbec07f05",
+          "agent": "claude-code",
+          "executable_sha256": "b4867406bbf4053e627d466a46dde08b509962e4f0cd240deefc08ed440617d5",
+          "install_bytes": 326545408,
+          "install_dirs": [
+            "/root",
+            "/usr",
+            "/opt",
+            "/etc",
+            "/var/lib/dpkg"
+          ]
+        },
+        "codex": {
+          "version": "0.180.0",
+          "program": "codex",
+          "measured_version": "codex-cli 0.180.0",
+          "image_id": "14036b1af6a031a71cda75afafe82d973a45033ba79943c423d7bd8536efb208",
+          "install_command": "RUN curl -fsSL ${installers}/codex.sh | CODEX_NON_INTERACTIVE=1 sh -s -- --release 0.180.0",
+          "installer_sha256": "a1b306ce2341477eb7d1394055936020e2e1e2889ef02381b2265b57b37b991d",
+          "node_version": null,
+          "dockerfile_sha256": "b1d29f18dbf8b0fb1a931edfc9d9cd5be469a4e83711d0a2d77ebdc609b7de41",
+          "agent": "codex",
+          "executable_sha256": "046cfe6da4cb02263537141873d63f8a7b457062aabc4a47d99a08c37ccec51b",
+          "install_bytes": 516440064,
+          "install_dirs": [
+            "/root",
+            "/usr",
+            "/opt",
+            "/etc",
+            "/var/lib/dpkg"
+          ]
+        },
+        "fx": {
+          "version": "0.0.21",
+          "program": "fx",
+          "measured_version": "0.0.21",
+          "image_id": "e4c5750d7b19ce991a4763478dbcb9cbff69f162e63239f4e596af8e843c6934",
+          "install_command": "RUN curl -fsSL ${installers}/fx.sh | bash -s -- v0.0.21",
+          "installer_sha256": "51f85f5ade0397beb2138ad8ee64fe42c08e71af8ee31183f05ad5101f2c32dc",
+          "node_version": null,
+          "dockerfile_sha256": "f60d12ce4186beeb83cc36b3e89d49c5e4c8532e8307c8e4dcd2eb3e2d614db1",
+          "agent": "fx",
+          "executable_sha256": "eb30e1246d8dd1b3a14441ae27c9c5584b9ff33d54a5ecfea904532090c35e9f",
+          "install_bytes": 18423808,
+          "install_dirs": [
+            "/root",
+            "/usr",
+            "/opt",
+            "/etc",
+            "/var/lib/dpkg"
+          ]
+        },
+        "omp": {
+          "version": "19.8.14",
+          "program": "omp",
+          "measured_version": "omp/19.8.14",
+          "image_id": "e9f372873d17580391253555137b97dd8c630fce7c450592d5dbfb6d40e870cd",
+          "install_command": "RUN curl -fsSL ${installers}/omp.sh | sh -s -- --binary --ref v19.8.14",
+          "installer_sha256": "596a28c19ad95d4d52d96e31ccf69681df9b1895ec37d95d78c6076f72beb9c2",
+          "node_version": null,
+          "dockerfile_sha256": "5d67ae6f0f2e9cf195980de6ffb46aca7205321e9b962cc388820f7beb9298c3",
+          "agent": "omp",
+          "executable_sha256": "91383cac9bee60ff5c4c8434a4121766828c4b1e2639c5ef4e0a85637c6a725a",
+          "install_bytes": 388669440,
+          "install_dirs": [
+            "/root",
+            "/usr",
+            "/opt",
+            "/etc",
+            "/var/lib/dpkg"
+          ]
+        },
+        "opencode": {
+          "version": "2.6.7",
+          "program": "opencode",
+          "measured_version": "opencode v2.6.7",
+          "image_id": "a3c958d2a3343af30f837963503c74f3fa4fec00cd428c00428f71fa0aa476e9",
+          "install_command": "RUN curl -fsSL ${installers}/opencode.sh | bash -s -- --version 2.6.7",
+          "installer_sha256": "46db1938207f40fa82c49e5c3ea55e774e3fc684eda4f0567a3e8b4ee036397b",
+          "node_version": null,
+          "dockerfile_sha256": "5d9540e760b9507caeb6196fb9195efb2d66b497e15a19c702d7ec7e135f4a8d",
+          "agent": "opencode",
+          "executable_sha256": "e92f7128630d206bd32ae5a8e9adfed106b1c97082ffdc591e742ae6a396d34f",
+          "install_bytes": 271314944,
+          "install_dirs": [
+            "/root",
+            "/usr",
+            "/opt",
+            "/etc",
+            "/var/lib/dpkg"
+          ]
+        },
+        "pi": {
+          "version": "1.11.0",
+          "program": "pi",
+          "measured_version": "1.11.0",
+          "image_id": "f4c721f1829ec6761f71bf8481386b37d47ba66ebec289c427dd9564d74c6b73",
+          "install_command": "RUN curl -fsSL ${installers}/pi.sh | PI_INSTALLER_API_BASE=${installers}/pi sh",
+          "installer_sha256": "002b54681059b7e0b0d6581d96bfe6502128ba84835d7fc3bfa2a8b63088a137",
+          "node_version": "24.24.0",
+          "dockerfile_sha256": "3789ce93d7577e6a04a7679c5260d119274ccfea7cf5668ac78e2e42181ec7b6",
+          "agent": "pi",
+          "executable_sha256": "da0c6a49fe94aadc9765cc7afc6ba6b17e553eed0247d0385c160bc188f5cfbb",
+          "install_bytes": 426004480,
+          "install_dirs": [
+            "/root",
+            "/usr",
+            "/opt",
+            "/etc",
+            "/var/lib/dpkg"
+          ]
+        },
+        "smelt": {
+          "version": "0.12.0",
+          "program": "smelt",
+          "measured_version": "smelt v0.12.0",
+          "image_id": "7b4509af1d1863ce5497c5ff2e318d0030c426133d2ea5b40d078a827ea58735",
+          "install_command": "RUN curl -fsSL ${installers}/smelt.sh | SMELT_VERSION=v0.12.0 sh",
+          "installer_sha256": "fde8dbe9037bfd5bdfb1f9ff9d10cd13281b19ae8a0d6b47843f2cf64eec1191",
+          "node_version": null,
+          "dockerfile_sha256": "d2c42d43d4fa1d91c9162bee46cebd4fbf7a82085c7fa5b4e8607ac725030645",
+          "agent": "smelt",
+          "executable_sha256": "4eb67d650cc0f8508581d167d7cc32b292176de8a8b2bbb8ec8e1434c55519e0",
+          "install_bytes": 43700224,
+          "install_dirs": [
+            "/root",
+            "/usr",
+            "/opt",
+            "/etc",
+            "/var/lib/dpkg"
+          ]
+        }
+      }
+    },
+    "seed": 20261103,
+    "cpus": "2,3,4,5",
+    "memory": "4g",
+    "terminal": {
+      "columns": 120,
+      "rows": 40,
+      "emulator": "tmux 3.6",
+      "options": {
+        "status": "off",
+        "window-style": "fg=#d4d4d4,bg=#1e1e1e",
+        "window-size": "manual",
+        "remain-on-exit": "on",
+        "history-limit": 1000
+      }
+    },
+    "plan": [
+      {
+        "agent": "codex",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0000-codex-task-tui-1000"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0001-smelt-task-tui-1000"
+      },
+      {
+        "agent": "pi",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0002-pi-task-tui-1000"
+      },
+      {
+        "agent": "fx",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0003-fx-task-tui-1000"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0004-opencode-task-tui-1000"
+      },
+      {
+        "agent": "omp",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0005-omp-task-tui-1000"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0006-claude-code-task-tui-1000"
+      },
+      {
+        "agent": "omp",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0007-omp-task-tui-1000"
+      },
+      {
+        "agent": "pi",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0008-pi-task-tui-1000"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0009-claude-code-task-tui-1000"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0010-smelt-task-tui-1000"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0011-opencode-task-tui-1000"
+      },
+      {
+        "agent": "codex",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0012-codex-task-tui-1000"
+      },
+      {
+        "agent": "fx",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0013-fx-task-tui-1000"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0014-smelt-task-tui-1000"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0015-claude-code-task-tui-1000"
+      },
+      {
+        "agent": "fx",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0016-fx-task-tui-1000"
+      },
+      {
+        "agent": "codex",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0017-codex-task-tui-1000"
+      },
+      {
+        "agent": "omp",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0018-omp-task-tui-1000"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0019-opencode-task-tui-1000"
+      },
+      {
+        "agent": "pi",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 1000,
+        "id": "0020-pi-task-tui-1000"
+      },
+      {
+        "agent": "fx",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0021-fx-task-tui-250"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0022-claude-code-task-tui-250"
+      },
+      {
+        "agent": "omp",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0023-omp-task-tui-250"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0024-opencode-task-tui-250"
+      },
+      {
+        "agent": "codex",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0025-codex-task-tui-250"
+      },
+      {
+        "agent": "pi",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0026-pi-task-tui-250"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0027-smelt-task-tui-250"
+      },
+      {
+        "agent": "fx",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0028-fx-task-tui-250"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0029-smelt-task-tui-250"
+      },
+      {
+        "agent": "pi",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0030-pi-task-tui-250"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0031-claude-code-task-tui-250"
+      },
+      {
+        "agent": "omp",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0032-omp-task-tui-250"
+      },
+      {
+        "agent": "codex",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0033-codex-task-tui-250"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0034-opencode-task-tui-250"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0035-smelt-task-tui-250"
+      },
+      {
+        "agent": "fx",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0036-fx-task-tui-250"
+      },
+      {
+        "agent": "codex",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0037-codex-task-tui-250"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0038-claude-code-task-tui-250"
+      },
+      {
+        "agent": "omp",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0039-omp-task-tui-250"
+      },
+      {
+        "agent": "pi",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0040-pi-task-tui-250"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 250,
+        "id": "0041-opencode-task-tui-250"
+      },
+      {
+        "agent": "omp",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0042-omp-task-tui-120"
+      },
+      {
+        "agent": "pi",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0043-pi-task-tui-120"
+      },
+      {
+        "agent": "fx",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0044-fx-task-tui-120"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0045-claude-code-task-tui-120"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0046-smelt-task-tui-120"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0047-opencode-task-tui-120"
+      },
+      {
+        "agent": "codex",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0048-codex-task-tui-120"
+      },
+      {
+        "agent": "pi",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0049-pi-task-tui-120"
+      },
+      {
+        "agent": "fx",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0050-fx-task-tui-120"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0051-claude-code-task-tui-120"
+      },
+      {
+        "agent": "codex",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0052-codex-task-tui-120"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0053-smelt-task-tui-120"
+      },
+      {
+        "agent": "omp",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0054-omp-task-tui-120"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0055-opencode-task-tui-120"
+      },
+      {
+        "agent": "codex",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0056-codex-task-tui-120"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0057-smelt-task-tui-120"
+      },
+      {
+        "agent": "omp",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0058-omp-task-tui-120"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0059-claude-code-task-tui-120"
+      },
+      {
+        "agent": "fx",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0060-fx-task-tui-120"
+      },
+      {
+        "agent": "pi",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0061-pi-task-tui-120"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 120,
+        "id": "0062-opencode-task-tui-120"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0063-smelt-task-headless-60"
+      },
+      {
+        "agent": "fx",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0064-fx-task-headless-60"
+      },
+      {
+        "agent": "omp",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0065-omp-task-headless-60"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0066-claude-code-task-headless-60"
+      },
+      {
+        "agent": "pi",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0067-pi-task-headless-60"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0068-opencode-task-headless-60"
+      },
+      {
+        "agent": "codex",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0069-codex-task-headless-60"
+      },
+      {
+        "agent": "pi",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0070-pi-task-headless-60"
+      },
+      {
+        "agent": "codex",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0071-codex-task-headless-60"
+      },
+      {
+        "agent": "omp",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0072-omp-task-headless-60"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0073-smelt-task-headless-60"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0074-opencode-task-headless-60"
+      },
+      {
+        "agent": "fx",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0075-fx-task-headless-60"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0076-claude-code-task-headless-60"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0077-claude-code-task-headless-60"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0078-opencode-task-headless-60"
+      },
+      {
+        "agent": "pi",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0079-pi-task-headless-60"
+      },
+      {
+        "agent": "fx",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0080-fx-task-headless-60"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0081-smelt-task-headless-60"
+      },
+      {
+        "agent": "omp",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0082-omp-task-headless-60"
+      },
+      {
+        "agent": "codex",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "headless",
+        "rate": 60,
+        "id": "0083-codex-task-headless-60"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0084-smelt-task-tui-60"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0085-claude-code-task-tui-60"
+      },
+      {
+        "agent": "omp",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0086-omp-task-tui-60"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0087-opencode-task-tui-60"
+      },
+      {
+        "agent": "fx",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0088-fx-task-tui-60"
+      },
+      {
+        "agent": "codex",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0089-codex-task-tui-60"
+      },
+      {
+        "agent": "pi",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0090-pi-task-tui-60"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0091-claude-code-task-tui-60"
+      },
+      {
+        "agent": "codex",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0092-codex-task-tui-60"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0093-opencode-task-tui-60"
+      },
+      {
+        "agent": "omp",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0094-omp-task-tui-60"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0095-smelt-task-tui-60"
+      },
+      {
+        "agent": "fx",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0096-fx-task-tui-60"
+      },
+      {
+        "agent": "pi",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0097-pi-task-tui-60"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0098-claude-code-task-tui-60"
+      },
+      {
+        "agent": "pi",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0099-pi-task-tui-60"
+      },
+      {
+        "agent": "codex",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0100-codex-task-tui-60"
+      },
+      {
+        "agent": "fx",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0101-fx-task-tui-60"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0102-smelt-task-tui-60"
+      },
+      {
+        "agent": "omp",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0103-omp-task-tui-60"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 60,
+        "id": "0104-opencode-task-tui-60"
+      },
+      {
+        "agent": "fx",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0105-fx-task-tui-30"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0106-opencode-task-tui-30"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0107-claude-code-task-tui-30"
+      },
+      {
+        "agent": "pi",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0108-pi-task-tui-30"
+      },
+      {
+        "agent": "omp",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0109-omp-task-tui-30"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0110-smelt-task-tui-30"
+      },
+      {
+        "agent": "codex",
+        "repeat": 0,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0111-codex-task-tui-30"
+      },
+      {
+        "agent": "fx",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0112-fx-task-tui-30"
+      },
+      {
+        "agent": "pi",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0113-pi-task-tui-30"
+      },
+      {
+        "agent": "codex",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0114-codex-task-tui-30"
+      },
+      {
+        "agent": "omp",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0115-omp-task-tui-30"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0116-smelt-task-tui-30"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0117-claude-code-task-tui-30"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 1,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0118-opencode-task-tui-30"
+      },
+      {
+        "agent": "omp",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0119-omp-task-tui-30"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0120-smelt-task-tui-30"
+      },
+      {
+        "agent": "pi",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0121-pi-task-tui-30"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0122-opencode-task-tui-30"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0123-claude-code-task-tui-30"
+      },
+      {
+        "agent": "fx",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0124-fx-task-tui-30"
+      },
+      {
+        "agent": "codex",
+        "repeat": 2,
+        "question": "task",
+        "turns": 1,
+        "calls": 24,
+        "checkpoints": [
+          1
+        ],
+        "frontend": "tui",
+        "rate": 30,
+        "id": "0125-codex-task-tui-30"
+      },
+      {
+        "agent": "fx",
+        "repeat": 0,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0126-fx-long-session-tui-1000"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 0,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0127-opencode-long-session-tui-1000"
+      },
+      {
+        "agent": "pi",
+        "repeat": 0,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0128-pi-long-session-tui-1000"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 0,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0129-claude-code-long-session-tui-1000"
+      },
+      {
+        "agent": "codex",
+        "repeat": 0,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0130-codex-long-session-tui-1000"
+      },
+      {
+        "agent": "omp",
+        "repeat": 0,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0131-omp-long-session-tui-1000"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 0,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0132-smelt-long-session-tui-1000"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 1,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0133-opencode-long-session-tui-1000"
+      },
+      {
+        "agent": "omp",
+        "repeat": 1,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0134-omp-long-session-tui-1000"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 1,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0135-claude-code-long-session-tui-1000"
+      },
+      {
+        "agent": "pi",
+        "repeat": 1,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0136-pi-long-session-tui-1000"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 1,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0137-smelt-long-session-tui-1000"
+      },
+      {
+        "agent": "codex",
+        "repeat": 1,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0138-codex-long-session-tui-1000"
+      },
+      {
+        "agent": "fx",
+        "repeat": 1,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0139-fx-long-session-tui-1000"
+      },
+      {
+        "agent": "omp",
+        "repeat": 2,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0140-omp-long-session-tui-1000"
+      },
+      {
+        "agent": "fx",
+        "repeat": 2,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0141-fx-long-session-tui-1000"
+      },
+      {
+        "agent": "codex",
+        "repeat": 2,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0142-codex-long-session-tui-1000"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 2,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0143-smelt-long-session-tui-1000"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 2,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0144-opencode-long-session-tui-1000"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 2,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0145-claude-code-long-session-tui-1000"
+      },
+      {
+        "agent": "pi",
+        "repeat": 2,
+        "question": "long-session",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 64,
+        "calls": null,
+        "checkpoints": [
+          1,
+          4,
+          16,
+          32,
+          64
+        ],
+        "id": "0146-pi-long-session-tui-1000"
+      },
+      {
+        "agent": "fx",
+        "repeat": 0,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0147-fx-new-sessions-tui-1000"
+      },
+      {
+        "agent": "omp",
+        "repeat": 0,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0148-omp-new-sessions-tui-1000"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 0,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0149-smelt-new-sessions-tui-1000"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 0,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0150-claude-code-new-sessions-tui-1000"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 0,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0151-opencode-new-sessions-tui-1000"
+      },
+      {
+        "agent": "codex",
+        "repeat": 0,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0152-codex-new-sessions-tui-1000"
+      },
+      {
+        "agent": "pi",
+        "repeat": 0,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0153-pi-new-sessions-tui-1000"
+      },
+      {
+        "agent": "fx",
+        "repeat": 1,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0154-fx-new-sessions-tui-1000"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 1,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0155-smelt-new-sessions-tui-1000"
+      },
+      {
+        "agent": "pi",
+        "repeat": 1,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0156-pi-new-sessions-tui-1000"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 1,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0157-opencode-new-sessions-tui-1000"
+      },
+      {
+        "agent": "codex",
+        "repeat": 1,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0158-codex-new-sessions-tui-1000"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 1,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0159-claude-code-new-sessions-tui-1000"
+      },
+      {
+        "agent": "omp",
+        "repeat": 1,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0160-omp-new-sessions-tui-1000"
+      },
+      {
+        "agent": "fx",
+        "repeat": 2,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0161-fx-new-sessions-tui-1000"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 2,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0162-claude-code-new-sessions-tui-1000"
+      },
+      {
+        "agent": "pi",
+        "repeat": 2,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0163-pi-new-sessions-tui-1000"
+      },
+      {
+        "agent": "codex",
+        "repeat": 2,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0164-codex-new-sessions-tui-1000"
+      },
+      {
+        "agent": "omp",
+        "repeat": 2,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0165-omp-new-sessions-tui-1000"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 2,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0166-smelt-new-sessions-tui-1000"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 2,
+        "question": "new-sessions",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 16,
+        "calls": null,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "id": "0167-opencode-new-sessions-tui-1000"
+      },
+      {
+        "agent": "omp",
+        "repeat": 0,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0168-omp-idle-tui-1000"
+      },
+      {
+        "agent": "fx",
+        "repeat": 0,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0169-fx-idle-tui-1000"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 0,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0170-smelt-idle-tui-1000"
+      },
+      {
+        "agent": "codex",
+        "repeat": 0,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0171-codex-idle-tui-1000"
+      },
+      {
+        "agent": "pi",
+        "repeat": 0,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0172-pi-idle-tui-1000"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 0,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0173-opencode-idle-tui-1000"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 0,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0174-claude-code-idle-tui-1000"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 1,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0175-claude-code-idle-tui-1000"
+      },
+      {
+        "agent": "codex",
+        "repeat": 1,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0176-codex-idle-tui-1000"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 1,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0177-smelt-idle-tui-1000"
+      },
+      {
+        "agent": "fx",
+        "repeat": 1,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0178-fx-idle-tui-1000"
+      },
+      {
+        "agent": "omp",
+        "repeat": 1,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0179-omp-idle-tui-1000"
+      },
+      {
+        "agent": "pi",
+        "repeat": 1,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0180-pi-idle-tui-1000"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 1,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0181-opencode-idle-tui-1000"
+      },
+      {
+        "agent": "omp",
+        "repeat": 2,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0182-omp-idle-tui-1000"
+      },
+      {
+        "agent": "opencode",
+        "repeat": 2,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0183-opencode-idle-tui-1000"
+      },
+      {
+        "agent": "smelt",
+        "repeat": 2,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0184-smelt-idle-tui-1000"
+      },
+      {
+        "agent": "codex",
+        "repeat": 2,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0185-codex-idle-tui-1000"
+      },
+      {
+        "agent": "fx",
+        "repeat": 2,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0186-fx-idle-tui-1000"
+      },
+      {
+        "agent": "pi",
+        "repeat": 2,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0187-pi-idle-tui-1000"
+      },
+      {
+        "agent": "claude-code",
+        "repeat": 2,
+        "question": "idle",
+        "frontend": "tui",
+        "rate": 1000,
+        "turns": 1,
+        "calls": 24,
+        "idle_seconds": 300,
+        "checkpoints": [
+          1
+        ],
+        "id": "0188-claude-code-idle-tui-1000"
+      }
+    ]
+  },
+  "machine": {
+    "hostname": "bench",
+    "cpu": "AMD Ryzen 9 7900X 12-Core Processor",
+    "kernel": "7.0.0-48-generic",
+    "python": "3.13.15",
+    "podman": "podman version 5.7.0",
+    "cpu_topology": "# The following is the parsable format, which can be fed to other\n# programs. Each different item in every column has an unique ID\n# starting usually from zero.\n# CPU,Core,Socket,Online\n0,0,0,Y\n1,1,0,Y\n2,2,0,Y\n3,3,0,Y\n4,4,0,Y\n5,5,0,Y\n6,6,0,Y\n7,7,0,Y\n8,8,0,Y\n9,9,0,Y\n10,10,0,Y\n11,11,0,Y\n"
+  },
+  "started_utc": "2026-12-25T05:15:29Z",
+  "commit": "f506bf46a5e28655bf19639a14cbb6b1abd788f4",
+  "replay": {
+    "tmux": "tmux 3.6",
+    "cpu": "2",
+    "replays": 5
+  }
+}
